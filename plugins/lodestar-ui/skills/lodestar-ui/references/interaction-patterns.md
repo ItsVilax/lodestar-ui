@@ -76,7 +76,7 @@ Reusable flow-level and state-level patterns. **Platform references govern the n
   - <1 s: subtle press/loading state; avoid flashing spinners.
   - 1–10 s: skeleton matching final layout or inline spinner/progress with context; keep UI interactive; disable only the triggering control.
   - >10 s: determinate progress with percentage/step, cancel/background option, and a notification/deep link when done.
-- **Skeletons vs spinners**: skeletons for content areas with known layout (reduce perceived wait + prevent layout shift); spinners for short action waits or unknown layout; don't show both in the same region; don't show a full-screen blocking spinner unless nothing else can be done.
+- **Skeletons vs spinners**: skeletons for content areas with known layout (reduce perceived wait + prevent layout shift); spinners for short action waits or unknown layout; don't show both in the same region; don't show a full-screen blocking spinner unless nothing else can be done. NN/g's *Skeleton Screens 101* distinguishes static/animated/frame-display skeletons, notes reduced perceived load, and cautions they are not automatically better than progress bars/spinners (NN/g, reviewed Sep 2026); see `motion-and-states.md` §2.3.
 - **Progress**: show real progress when measurable; avoid jumpy/fake progress; communicate steps for multi-step work; allow cancel; explain what's happening in plain language ("Exporting 128 photos…").
 - **Success**: immediate, specific, appropriately quiet ("Invite sent to anna@…"), with next step or undo; reserve celebration for meaningful milestones and respect reduced motion; don't use blocking modals for routine success.
 - **Background tasks**: continue when navigating away, show persistent status (badge/progress indicator), restore on return, notify via in-app center or notification only if important.
@@ -88,7 +88,7 @@ Reusable flow-level and state-level patterns. **Platform references govern the n
 
 ### Errors
 - **Prevent > detect > explain > recover.** Reduce errors with constraints, smart defaults, forgiving formats, previews, and confirmations for destructive actions.
-- **Message anatomy**: what happened (plain language) + why (if useful) + how to fix/next step + optional details/support code. Blameless, specific, no raw codes alone, no jargon. Announce to assistive tech.
+- **Message anatomy**: what happened (plain language) + why (if useful) + how to fix/next step + optional details/support code. Blameless, specific, no raw codes alone, no jargon. Announce to assistive tech. See NN/g error-message research (*Error Message Guidelines*, *Errors in Forms*, *Hostile Error Messages*, 2024–2026).
 - **Placement**: field-level errors next to the field (linked programmatically); form-level summary at top (links to fields); page/section errors in place with retry/back; full-page errors only when nothing can render.
 - **Always preserve user work**; never clear input; let users copy error details; offer support/contact if recovery is impossible.
 - **Common types**:
@@ -139,6 +139,8 @@ Choose the **least disruptive container** that fits the task:
 
 - **Action hierarchy**: one **primary** action per view/region (filled/prominent); **secondary** actions next (tonal/outline/default); **tertiary** actions low emphasis (text/subtle/icon); **destructive** actions styled with error color and separated from safe actions. Not every action needs a button — use overflow/context menus.
 - **Button labels**: specific verb + object ("Save draft", "Send invoice", "Delete 3 files"); avoid generic "Submit/OK/Yes" except simple acknowledgments; sentence case per platform style; equal visual weight for Cancel unless destructive; loading state swaps label/icon to spinner and prevents double submit while preserving width.
+- **Button states**: enabled, disabled, hover, focus, pressed must be visibly distinct; also define loading and selected where applicable (NN/g › *Button States: Communicate Interaction*, 2025/2026; `motion-and-states.md` §3).
+- **Links look like links**: textual links should be colored and underlined (or otherwise unmistakably affordant); don't style plain text as a button; links vs buttons use correct element (`web.md` §2; NN/g › *Guidelines for Visualizing Links*, reviewed 2026).
 - **Disabled buttons**: use sparingly; if disabled, explain why (helper text, tooltip, or enable and validate on click so users learn the requirement); don't rely on low contrast alone.
 - **Icon buttons**: only universal icons or with tooltip + accessible name; toggle state must be visible (pressed/selected) and programmatic; never icon-only for destructive or ambiguous actions.
 - **Menus**: group related items, separators between groups; icons + text; checkmarks for current option; destructive last in red; submenus only one level where avoidable; keyboard navigable; don't hide the only access to a core feature in an overflow menu.
@@ -155,10 +157,11 @@ Choose the **least disruptive container** that fits the task:
 - **Choose the format**: list (textual, scannable, sequential), grid/cards (visual items like products/media), table (dense comparison of attributes), feed (heterogeneous continuous content), board (tasks by status).
 - **Lists**: 1–3 lines per row, strong primary text + muted secondary metadata, optional leading visual, trailing chevron/meta; whole row tappable; selection mode with contextual actions; swipe actions with alternatives; virtualization for large data; preserve scroll position; pull-to-refresh only where the platform expects it.
 - **Tables**: meaningful column headers, sort indicators (`aria-sort`), sticky header for long tables, row hover, selection checkboxes + bulk action bar, pagination or virtualized load-more, right-aligned numbers, tabular figures, density options (comfortable/compact for desktop), clear empty/loading/error states. **Responsive**: prioritize columns, hide low-priority columns, allow labelled horizontal scroll with a visible scroll region, or transform rows into cards on small screens.
-- **Cards**: one subject per card; consistent internal hierarchy; image aspect ratio consistent; a single clear interactive target (whole card or explicit action, not nested competing click targets); limit actions per card (1 primary + overflow); skeleton loading; avoid cards inside cards.
+- **Cards**: one subject per card; consistent internal hierarchy; image aspect ratio consistent; a single clear interactive target (whole card or explicit action, not nested competing click targets); limit actions per card (1 primary + overflow); skeleton loading; avoid cards inside cards. Cards group related info; they are not a default for every piece of content (NN/g › *Cards: UI-Component Definition*; use tables/lists when comparison/scanning is primary).
 - **Selection & bulk actions**: clear selected styling + count; "Select all" scope must be explicit (this page vs all results); contextual action bar appears on selection; Cancel selection exits; bulk destructive actions confirmed and ideally undoable.
 - **Pagination vs infinite scroll**: pagination for search results/directories where position, back, and deep links matter; "Load more" for moderate lists; infinite scroll only for exploratory feeds — preserve position on return, provide a footer, don't trap keyboard/AT users, show a "back to top" or count.
 - **Loading lists**: skeleton rows for initial load, inline loader at the end for pagination, error state with retry per section.
+- **Carousels**: prefer a static hero/content block unless multiple slides are truly needed; if used: visible controls, pause/stop, no distracting auto-advance, keyboard/touch accessible, meaningful slide labels, and never put essential content only in later slides (NN/g › *Carousel Usability: Effective UI for Content Overload*, reviewed Aug 2026; WCAG 2.2.2).
 
 ---
 
@@ -211,8 +214,8 @@ Choose the **least disruptive container** that fits the task:
 
 - **Touch**: targets ≥24×24 CSS px (WCAG AA) and aim for 44–48 px (Apple 44 pt, Android 48 dp); spacing between targets; place frequent actions in easy thumb reach; standard gestures (tap, long-press, swipe) with visible affordances and alternatives; haptics for confirmation on supported platforms; avoid conflicts with system edge gestures; pull-to-refresh only in lists/feeds where expected.
 - **Pointer/desktop**: hover states, cursor changes, tooltips, context menus, double-click to open/edit, drag & drop, multi-select; hover-only reveals must not hide essential controls; hover content is hoverable/persistent/dismissible.
-- **Keyboard**: full operability, visible focus, logical tab order, arrows within composite widgets, Enter/Space, Esc to cancel/close, F6/pane cycling on Windows/macOS, skip links on web; don't steal OS/browser/AT shortcuts; manage focus on route/dialog/error/removal.
-- **Drag & drop**: grab affordance/cursor, drag preview, valid drop-target highlighting, auto-scroll, Esc cancels, **non-drag alternative** (buttons/move up-down/menus/keyboard) for accessibility (WCAG 2.5.7), announce changes.
+- **Keyboard**: full operability, visible focus, logical tab order, arrows within composite widgets, Enter/Space, Esc to cancel/close, F6/pane cycling on Windows/macOS, skip links on web; don't steal OS/browser/AT shortcuts; manage focus on route/dialog/error/removal. Power-user patterns (command palette, shortcuts, inline edit, panes): `power-user-patterns.md`; NN/g › *Keyboard Accessibility* (2025).
+- **Drag & drop**: grab affordance/cursor, drag preview, valid drop-target highlighting, auto-scroll, Esc cancels, **non-drag alternative** (buttons/move up-down/menus/keyboard) for accessibility (WCAG 2.5.7), announce changes; deep spec in `power-user-patterns.md` §5 and `complex-components.md` §3.
 - **Selection**: click + Shift-click range and Ctrl/Cmd-click toggle where expected; selected state + count; bulk action bar; clear exit from selection mode.
 
 ---
@@ -244,13 +247,13 @@ Choose the **least disruptive container** that fits the task:
 - [ ] Right container chosen (navigation vs dialog vs sheet vs popover vs inline) and platform-native pattern respected.
 - [ ] Every state designed: default, loading, empty (first-use/cleared/no-results/filtered/error), error, offline, permission-denied, long content, 200% text.
 - [ ] Back/cancel/exit routes work; state (scroll, filters, input) preserved; unsaved-work confirmation only when needed.
-- [ ] One primary action per view/region; button labels specific verbs; destructive actions explicit, separated, undoable or confirmed.
+- [ ] One primary action per view/region; button labels specific verbs; button states (hover/focus/pressed/disabled/loading/selected) distinct; links look like links; destructive actions explicit, separated, undoable or confirmed.
 - [ ] Forms: persistent labels, single column, validation on blur/submit, error association + focus, autosave/preservation, no redundant entry.
 - [ ] Feedback within 0.1–1 s; skeleton/progress rules followed; long tasks cancelable/backgrounded; success confirmed specifically.
 - [ ] Empty states explain + CTA; errors explain what/why/fix and preserve data.
 - [ ] Permissions primed in context; denial handled; no dark patterns.
 - [ ] Search/filters: suggestions, clear, no-results recovery, active filter chips, state preserved.
-- [ ] Lists/tables: selection, bulk actions, sort, pagination/load-more, responsive strategy, accessible semantics.
+- [ ] Lists/tables: selection, bulk actions, sort, pagination/load-more, responsive strategy, accessible semantics; carousels (if used) have controls/pause/no essential-only-late-slide content.
 - [ ] Settings: grouped, explained, consistent apply behavior, notifications granular, unsubscribe easy.
 - [ ] Destructive actions: undo-first, explicit confirmation, safe default, recovery path.
 - [ ] Touch targets, keyboard path, focus management, non-drag alternatives, reduced motion verified.

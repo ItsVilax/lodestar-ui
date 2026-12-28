@@ -320,7 +320,190 @@ default | hover | focus-visible | pressed | selected | disabled | read-only | lo
 ## 10. Agent self-check (when this skill is used)
 
 - [ ] Platform reference consulted before platform-specific claims.
-- [ ] Non-obvious rules cited (HIG / M3 / Fluent / WCAG SC / NN/g).
+- [ ] Non-obvious rules cited (HIG / M3 / Fluent / WCAG SC / NN/g / research / tool docs) with checked dates.
+- [ ] Sourced rules separated from authored *Synthesis*.
 - [ ] Assumptions and unknowns stated.
 - [ ] Accessibility and state coverage included in every deliverable.
-- [ ] No invented specs or features; freshness caveats where relevant.
+- [ ] Implementation/review claims backed by evidence (tool run, screenshot, test) or explicitly marked unverified.
+- [ ] No invented specs, features, benchmarks or protocol statuses; freshness caveats where relevant.
+- [ ] For generated UI: context pack used; anti-slop red flags (`production-craft.md` §5) checked; production gate §19 run; context/direction summary included.
+
+---
+
+## 11. Agentic & agent-facing checklist (details in `agentic-and-agent-facing.md`)
+
+- [ ] Agent use case justified; autonomy level (suggest → draft → act with approval → autonomous) chosen; per-tool/domain settings.
+- [ ] Policy decision made: should agents access this product, under what terms/permissions? Opt-outs legitimate.
+- [ ] Plan/scope preview, least privilege, contextual confirmations for consequential actions, receipts/audit, cancel/stop/undo, human escalation.
+- [ ] Prompt-injection defenses; untrusted content never treated as instructions; secrets not exposed.
+- [ ] Semantic HTML/native controls, names/roles/states, labels (no icon-only/ambiguous links), predictable navigation/forms, structure matches visual grouping.
+- [ ] Machine-readable states/errors; stable URLs; structured data; documented scoped API/MCP; explicit bot policy and accessible bot defenses.
+- [ ] Agent tasks tested (success, recovery, token/cost) alongside human usability and assistive-tech tests.
+- [ ] EU AI Act Art. 50 / applicable transparency duties verified live.
+
+---
+
+## 12. Offline & resilience checklist (details in `offline-and-resilience.md`)
+
+- [ ] States defined: online, slow/flaky, offline, reconnecting, stale data, update available, sync pending, conflict, failed.
+- [ ] State + remaining capabilities communicated; "device disconnected" vs "service/network down" distinguished; plain action-based copy.
+- [ ] Light data works offline by default; heavy data has findable save-for-offline with size/cost; offline library visible; storage/eviction explained.
+- [ ] Queued changes preserved; sync status visible; conflicts explained with non-destructive resolution; nothing silently lost.
+- [ ] No blocking modal spinners; skeleton/progress feedback; content stays browsable.
+- [ ] Multiple cues (label + icon + color); screen-reader announcements for state changes.
+- [ ] Low-bandwidth/low-end/slow-CPU paths tested; low-quality options; data-saving respected.
+
+---
+
+## 13. Data-dense UI checklist (details in `data-dense-ui.md`)
+
+- [ ] Container matches task (table vs cards vs detail); density mode appropriate and optionally adjustable.
+- [ ] Sort, selection (incl. indeterminate select-all), bulk action bar with count/scope, destructive confirm/undo, row menus, pagination/load-more/virtualization chosen deliberately.
+- [ ] Filters visible/removable with chips, clear-all, result counts; filter/sort/page preserved in URL/back; empty/no-results/error distinguished.
+- [ ] Long content, 200% text, RTL, locale formats, permission-limited views handled.
+- [ ] Real table/grid semantics + APG keyboard model; live announcements for sort/selection/loading/counts; targets adequate.
+- [ ] Charts answer a decision; correct type; accessible palette + non-color cues; title/timeframe/units/source; text/table alternative; empty/loading/partial/error/stale states.
+- [ ] Performance at scale verified; export scope explicit; async progress/notification.
+
+---
+
+## 14. Commerce, subscriptions & notifications checklist (details in `commerce-and-subscriptions.md`, `notifications-and-messaging.md`)
+
+### Checkout & payments
+- [ ] Total cost early (shipping/taxes/fees); guest checkout; cart preserved across errors/steps/devices; single-column mobile flow; persistent labels; autofill tokens.
+- [ ] Wallet buttons follow platform HIG; 3DS/SCA/auth steps explained, cancellable, retry-safe; payment failures explained without blame.
+- [ ] Errors inline + summary, focus first invalid, data preserved; double-submit prevented; confirmation/receipt clear.
+- [ ] Accessibility (WCAG 3.3.4 for financial data, targets, passkeys/password managers); no dark patterns (FTC/BEUC/OECD categories).
+
+### Subscriptions & unsubscribe
+- [ ] Price per billing period, renewal date, trial terms, cancellation policy clear before opt-in; consent unbundled/explicit.
+- [ ] Cancel/unsubscribe as easy as sign-up; visible one-click "Unsubscribe"; no login wall, feedback gate, shaming, pre-checked stay, resubscribe push, extra email; immediate or short-delay removal.
+- [ ] Optional feedback after completion; per-channel controls; marketing vs transactional consent separated.
+
+### Notifications
+- [ ] Channel chosen by urgency/expectation (SMS critical/time-sensitive; push non-urgent return-to-app; email detail/in-app history); local/cultural norms considered.
+- [ ] Headline states purpose, key facts front-loaded, deep link to exact destination, concise/localized.
+- [ ] Permission requested in context with value explanation; denial fallback; no nagging.
+- [ ] Platform channel/category rules; frequency caps/quiet hours/digests; transactional vs marketing separated; analytics monitored.
+
+---
+
+## 15. Identity, security, privacy & trust-and-safety checklist (details in `identity-security-and-trust.md`)
+
+- [ ] Passkeys first-class and explained; recovery without lockout; password managers/paste allowed; no arbitrary composition rules; throttling and breach checks.
+- [ ] OAuth/third-party sign-in follows RFC 9700; consent screen shows scope/data clearly.
+- [ ] Sessions/devices list, revoke, new sign-in notice, step-up re-auth for sensitive actions.
+- [ ] Account deletion/data export findable, explained, confirmed; no obstruction.
+- [ ] Permissions requested in context with value explanation; denial fallback; consent equal-weight, granular, withdrawable.
+- [ ] Safety by Design: provider responsibility, user empowerment, transparency/accountability addressed.
+- [ ] Report/block/mute/appeal flows reachable, low-friction, specific categories, status communicated, consequences explained, reporter not exposed.
+- [ ] Minors: age-appropriate defaults, data-minimal age assurance where required, parental tools; crisis resources localized/current.
+- [ ] Fraud/scam warnings specific; sensitive data masked; privacy notice plain-language; legal claims linked and dated.
+
+---
+
+## 16. Global design & input checklist (details in `global-and-input.md`)
+
+- [ ] No fixed-size text containers; 30–40% expansion and pseudo-locale tested; longest locales verified.
+- [ ] Locale APIs for dates/numbers/currency/plurals; ICU messages; no sentence concatenation; names/addresses/phones flexible.
+- [ ] Fonts cover scripts with fallbacks; CJK line-height comfortable; no tofu.
+- [ ] RTL: `dir` + logical CSS, mirrored directional icons, non-mirrored logos/media/numbers, bidi isolation for mixed text; tested in Arabic/Hebrew.
+- [ ] Fields: persistent labels, correct `type`/`inputmode`/`autocomplete`; paste/password managers/OTP autofill work; IME composition not broken.
+- [ ] Validation on blur/submit; error summary + inline text, focus first invalid, input preserved; plain-language errors.
+- [ ] Complex inputs (date/phone/address/password/CAPTCHA) accessible and locale-aware; drag has alternatives; drafts preserved; no redundant entry (WCAG 3.3.7).
+
+---
+
+## 17. Haptics, sound, voice & surfaces checklist (details in `haptics-sound-and-voice.md`, `surfaces-xr-auto-foldables.md`)
+
+- [ ] Every haptic/sound cue has a visual/accessible equivalent; UI works with all feedback off; system/user settings honored.
+- [ ] Haptics short, consistent, semantic, importance/frequency-scaled; platform constants prioritized; fallback for devices without rich haptics; no buzzy one-shots for UI.
+- [ ] Sounds purposeful, non-looping, mute/DND-aware, not startling; captions/transcripts for spoken content.
+- [ ] Voice: multimodal, short turns, discoverable suggestions, confirm consequential actions, repair ASR errors, barge-in/stop, privacy controls, inclusive speech.
+- [ ] XR: comfort/ergonomics (FOV, distance, posture, motion sickness, stable frame rate); multimodal input + visible hover/focus; accessibility; least immersion that works; opaque vs additive display colors.
+- [ ] Car: template-compliant, glanceable, voice-first, minimal text, no distracting interaction while moving, night mode, connection loss handled.
+- [ ] Foldables: postures/hinge, resize/multi-window, state restoration, adaptive panes, insets; tested across fold/unfold transitions.
+
+---
+
+## 18. Verification & AI evaluation checklist (details in `verification-and-ai-evaluation.md`)
+
+- [ ] Test matrix set: surfaces/viewports, themes (light/dark/HC), 200% text/zoom, long/RTL locales, inputs, states.
+- [ ] Automated: axe-core, Playwright/Storybook a11y, Accessibility Inspector audits, visual regression, token/style linting — results recorded.
+- [ ] Manual: keyboard, screen reader, zoom/reflow, contrast over rendered pixels, motion/reduced motion, forms, content, performance (p75 CWV).
+- [ ] Findings: observed facts separated from inferences; rule/source cited; severity assigned; unverified items marked.
+- [ ] AI-generated UI: task fit, design-system compliance, accessibility, state coverage, content truthfulness, robustness, human calibration of judges; full criteria re-run after changes.
+- [ ] Benchmarks treated as fidelity/quality proxies, not proof of usability; freshness/fact claims verified live or labeled.
+
+---
+
+## 19. Production-grade AI design gate (anti-slop; details in `production-craft.md`)
+
+### Context & direction
+- [ ] Context pack read/built before generation: organizing idea, product-specific design principles, tokens + rationale (DESIGN.md-style), real content/data, research synthesis, interaction standards, glossary, user/world models (NN/g 2026; Google Labs DESIGN.md); templates and mandatory sequence in `generation-playbook.md` §1–§5.
+- [ ] Token validation: `primary` + typography tokens present; references resolve; component foreground/background pairs ≥4.5:1; large text/UI ≥3:1 (DESIGN.md lint rules; WCAG 2.2).
+- [ ] One intentional direction + precise visual vocabulary/references; not vague "simple/clean/modern", not a pasted template, not an imitated brand (NN/g 2024–2026).
+- [ ] Brand expressed through color/type/imagery/motion, integrated not pasted; recognizable without the logo (Apple HIG Branding; IBM Design Language 2026).
+
+### Content, structure & hierarchy
+- [ ] Real content/data; no lorem ipsum, generic placeholder copy, fake metrics/logos/testimonials, or obvious AI copy/graphics that distract from the core value (NN/g 2025–2026).
+- [ ] Primary task/focus matches prominence; hierarchy matches content priority; one primary action per view/region; ≤3 type sizes; 30–50% scale difference for the key element (NN/g 2020–2025).
+- [ ] Related info grouped; flow logical general → specific; no wrong pattern from ambiguous nouns; no clutter, duplicate/repeated blocks, prominent low-density containers, or single-number cards (NN/g 2025).
+- [ ] Grid/alignment/key lines; spacing tokens; whitespace groups content and lets the eye rest; no crowded page (Carbon; NN/g 2023–2025).
+- [ ] Typography: disciplined family/weights; neutral running text; comfortable leading/line length; no excess styles (NN/g 2023–2025; Carbon).
+- [ ] Color: restrained palette, neutral-dominant + purposeful accent, consistent roles/states, contrast verified on rendered pixels; gradients/shadows/glass follow NN/g/Carbon rules (NN/g 2023–2026; Carbon; WCAG).
+- [ ] Imagery: purposeful, direct, inclusive, cropped intentionally, dark variants; AI images reviewed for purpose/representation/authenticity/errors/context/provenance and labeled where required (NN/g 2023–2026).
+- [ ] Motion: productive vs expressive; purposeful/responsive/meticulous/unobtrusive; duration/easing tokens; reduced-motion/static alternative; no blocking/looping/flashing (Carbon; WCAG 2.2.2/2.3.1).
+- [ ] Platform/native patterns & component system only; all states; accessibility; responsive/locale; performance; no dark patterns (see §1–§2, §6).
+
+### Verification
+- [ ] Self-critique against context + anti-slop red flags; fix; re-run full criteria after any change (NN/g 2026).
+- [ ] Inspect rendered artifact/screenshots + DOM/tools; record evidence, separate facts/inferences, severity (`verification-and-ai-evaluation.md`).
+- [ ] Visual/brand perception tested with users when risk warrants: 5-second, first-click, preference (detectable differences, limited elements changed, counterbalanced), open/closed word choice, 3–5 trait ratings; behavioral eyetracking/A-B as appropriate (NN/g 2024).
+- [ ] Prototype clearly framed as draft; no "polished mockup = validated design" claims; AI judges calibrated on human labels; multiple representative inputs/repeated runs/confidence intervals, not one output; no unverified claims (NN/g 2025–2026).
+- [ ] Anti-slop red flags all clear (`production-craft.md` §5); anchored generation rubric passed without blockers (`generation-playbook.md` §6–§9).
+
+---
+
+## 20. Marketing & public pages checklist (details in `marketing-and-public-pages.md`)
+
+- [ ] Purpose/audience/primary task clear above the fold; real content/examples/product visuals; no generic AI copy or fake proof.
+- [ ] Trust: real identity, pricing/terms, contact channels, policies, reviews; social proof genuine.
+- [ ] Hero text contrast over rendered image/scrim; carousel only if necessary with pause/controls/no essential info only in later slides.
+- [ ] Comparison/pricing tables honest/complete/scannable/mobile-accessible; total cost/renewal/cancellation up front.
+- [ ] FAQ/about/contact answer real questions; states (loading/empty/error/404/offline); WCAG AA + localization + performance; intentional non-template direction.
+
+## 21. Page archetype checklist (details in `page-archetypes.md`)
+
+- [ ] Archetype + rationale + filled page blueprint; primary task/action one; hierarchy matches content priority.
+- [ ] Archetype-specific blocks: auth (passkeys/recovery/errors/preserve input), onboarding (time-to-value/skippable/JIT), settings (grouped, consistent apply, explanations), dashboard (decision metrics/no vanity cards, empty vs populated, stale/partial), search (counts/no-results recovery), list-detail (scroll/filter/deep-link preservation), errors (blame-free recovery).
+- [ ] All states reachable in artifact; back/deep links/scroll/focus preserved; responsive compact↔expanded; safe areas.
+- [ ] Accessibility + no dark patterns + performance verified.
+
+## 22. Brand, type, color, imagery, motion checklist (details in `brand-and-art-direction.md`, `typography-craft.md`, `color-and-theming.md`, `iconography-and-imagery.md`, `motion-and-states.md`)
+
+- [ ] Brand: positioning/principles/organizing idea; logo lockups/clear space/misuse; distinctive assets; art-direction brief; passes "logo-covered" test; no copied brand.
+- [ ] Typography: semantic roles ≤3 visible sizes; licensed/subset fonts + fallbacks; micro-typography; numerals/OpenType; 200% text; script/RTL; no images of text.
+- [ ] Color: perceptual tonal ramps + roles; neutral-dominant accent; state layers; rendered-pixel contrast; dark/HC/forced-colors; colorblind-safe data viz; no color-only meaning.
+- [ ] Icons/imagery: one family/grid/stroke; recognizability/interpretation tested; named icon-only controls; purposeful/inclusive imagery; licensed/provenance; AI images audited/labeled; responsive/dark variants.
+- [ ] Motion/states: purpose test; productive vs expressive; transition pattern matches relationship; button states + focus visible/programmatically exposed; skeleton/loading choice; reduced motion; no autoplay/scroll-jack.
+
+## 23. Power-user & complex components checklist (details in `power-user-patterns.md`, `complex-components.md`)
+
+- [ ] Keyboard-only walk of core tasks; shortcuts follow conventions, discoverable/remappable, no AT conflicts; command palette (if any) isn't sole path.
+- [ ] Menus/context menus/toolbars keyboard + APG/platform behavior; destructive separated; context menus have visible alternative.
+- [ ] Inline edit, multi-select (scope + bulk bar), drag/drop (non-drag alternative WCAG 2.5.7 + announce), panes (keyboard resize/separator semantics), tabs (APG), undo/redo, optimistic rollback.
+- [ ] Complex components: native/APG complete; combobox/date picker/file upload/rich editor/grid/tree/slider/color picker/calendar/toast/tooltip/coach marks all have states + keyboard/AT + responsive/content rules.
+
+## 24. Design engineering checklist (details in `design-engineering.md`)
+
+- [ ] Layout Grid/Flex/container queries/logical properties; 320 px reflow + 200% text; safe areas/dvh; state/focus/scroll preserved.
+- [ ] LCP ≤2.5 s, INP ≤200 ms, CLS ≤0.1 (p75); hero not lazy-loaded; dimensions reserved; fonts licensed/subset/preload/fallback-metrics; third parties controlled.
+- [ ] SPA: URLs, titles, route focus/announcement, back/forward, scroll restoration, error boundaries, no theme flash; dialogs inert/focus return; forms autofill/IME/paste.
+- [ ] Advanced CSS/View Transitions/scroll-driven are progressive; reduced motion; native parity (Dynamic Type, semantics, insets, HC/dynamic color).
+
+## 25. E-commerce discovery & docs/email checklist (details in `ecommerce-product-discovery.md`, `documentation-and-devtools-ux.md`, `notifications-and-messaging.md` §7)
+
+- [ ] E-commerce: homepage/category path to products; PLP cards/filters/facets/URL state/mobile filter sheet; search suggestions/no-results; PDP media + buy box first (no main-section horizontal tabs), variants as buttons/swatches, size guide, in-scale images, real reviews incl. negative, shipping/returns linked from main content; no dark patterns; Baymard/WCAG checks.
+- [ ] Docs/DevTools: Diátaxis modes separated; task/API/changelog anatomy; copyable tested code; CLI streams/exit codes/errors/no-color/progress; IDE extension uses host tokens/commands/notifications/keyboard/AT; versioning/migration/search.
+- [ ] Email: sender/subject/preheader, one goal/CTA, responsive single-column, alt text/plain-text alternative, dark-mode/client/screen-reader tested, easy unsubscribe/preferences, no image-only or dark-pattern design.

@@ -1,6 +1,6 @@
 # UX Research & Measurement — Working Reference
 
-Sources: Nielsen Norman Group, Baymard Institute, Design Council, IDEO, GOV.UK Service Manual, Google HEART framework. Checked December 2026.
+Sources: Nielsen Norman Group (incl. *Testing Visual Design*, Dec 2024), Baymard Institute, Design Council, IDEO, GOV.UK Service Manual, Google HEART framework. Checked December 2026.
 
 ---
 
@@ -77,9 +77,9 @@ Sources: Nielsen Norman Group, Baymard Institute, Design Council, IDEO, GOV.UK S
 - Include people with disabilities and assistive technology; test on realistic devices/network/text sizes.
 
 ### Other evaluative methods
-- **First-click test / 5-second test**: quick perception and first-action checks, unmoderated, larger samples.
+- **First-click test / 5-second test**: quick perception and first-action checks, unmoderated, larger samples. 5-second test captures gut first impression (don't warn about the time limit; not for reading copy/details); first-click stops at the first click for a goal task (NN/g › *Testing Visual Design*, Dec 2024).
 - **Heuristic evaluation / cognitive walkthrough**: see §3.
-- **Desirability/preference tests**: semantic differential, not a substitute for behavior.
+- **Desirability/preference tests**: semantic differential / word-choice / 3–5 brand-trait ratings, not a substitute for behavior. Preference tests need differences immediately detectable to non-designers, limited elements changed per variant, counterbalanced/randomized order; run behavioral tasks before aesthetic questions (NN/g › *Testing Visual Design*, Dec 2024). Full visual-design test protocol in `production-craft.md` §4.
 - **Benchmarking**: repeat standard tasks/metrics across releases to track trends.
 - **Wizard-of-Oz / concierge prototypes**: humans fake the AI/back-end to test value and UX before building the model.
 - **Accessibility testing**: WCAG audit + manual AT testing + disabled participants (see `accessibility.md`).

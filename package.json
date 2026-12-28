@@ -1,7 +1,7 @@
 {
   "name": "lodestar-ui",
-  "version": "1.0.0",
-  "description": "Lodestar UI — a cross-platform UX/UI design knowledge base for AI agents (Apple HIG, Material 3, Fluent 2, Web, WCAG 2.2, AI UX, and more).",
+  "version": "1.3.0",
+  "description": "Lodestar UI — a cross-platform UX/UI design knowledge base for AI agents (Apple HIG, Material 3, Fluent 2, Web, WCAG 2.2, production craft & anti-slop, AI & agentic UX, verification, domain guides, and more).",
   "type": "module",
   "bin": {
     "lodestar-ui": "bin/lodestar-ui.mjs"

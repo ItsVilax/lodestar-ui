@@ -1,6 +1,6 @@
 # AI UX — Working Reference
 
-Scope: generative AI features, assistants/chatbots, copilots, agents, AI content generation, personalization. Sources: Apple HIG › Generative AI, Microsoft HAX Toolkit, Google PAIR Guidebook, IBM Design for AI / Carbon for AI, Shape of AI, Ant Design X, Fluent 2 Copilot UI kits. Checked December 2026.
+Scope: generative AI features, assistants/chatbots, copilots, agents, GenUI, AI content generation, personalization. Sources: Apple HIG › Generative AI, Microsoft HAX Toolkit, Google PAIR Guidebook, IBM Design for AI / Carbon for AI, Shape of AI, Ant Design X, Fluent 2 Copilot UI kits, NN/g 2025–2026 AI UX research. Checked December 2026.
 
 ---
 
@@ -32,10 +32,12 @@ Scope: generative AI features, assistants/chatbots, copilots, agents, AI content
 | **Conversational assistant (chat)** | Open-ended Q&A, exploration, multi-turn help | Support assistant, research helper | Single deterministic action, bulk data entry, quick settings |
 | **Copilot in context (side panel/inline)** | Assistance inside a workspace/document | Microsoft 365 Copilot, coding assistants | No access to context or no clear insertion point |
 | **Agent / autonomous workflow** | Delegating multi-step tasks with tools | Booking, file organization, research agents | Irreversible actions without confirmation/undo; unclear permissions |
+| **Generative UI (GenUI) controls** | Structured input inside a conversation (buttons, checkboxes, chips, small forms) that gathers context or lets users pick among finite options | Clarifying constraints, choosing output format/scope, selecting items before generation | Replacing real UI with brittle generated controls; hiding context/why asked; inaccessible widgets; no free-text fallback |
 
 - **Hybrid is normal**: chat + structured cards + buttons; suggestions in the composer; forms for parameters; direct manipulation for edits.
 - **Entry point**: place AI where the need arises (in context). Don't hide it behind a separate "AI" tab if the task lives elsewhere — and don't scatter AI across every screen.
 - **Autonomy**: default to the lowest autonomy that accomplishes the task (suggest → draft → act with approval → act autonomously with guardrails).
+- **GenUI (2026 evidence):** NN/g's *GenUI in Real Life: Buttons and Checkboxes* (Mar 2026) documents AI chats generating simple UI elements (Google AI Mode checkboxes, Claude buttons) to gather context, reduce typing/memory load, and personalize results — **context is critical**; *GenUI vs. Vibe Coding: Who's Designing?* (Mar 2026) distinguishes who decides to build and who benefits, warning about build-your-own-everything approaches. *Synthesis:* use GenUI only for finite, structured choices that actually change the next step; keep widgets accessible/keyboard-operable (use real controls/APG patterns), explain why each choice is asked, allow free-text/correction, never auto-apply consequential choices, and don't rely on AI-generated forms for complex/high-stakes data (use deterministic UI).
 
 ---
 
@@ -43,7 +45,7 @@ Scope: generative AI features, assistants/chatbots, copilots, agents, AI content
 
 - **First-run**: explain what it can and can't do (concrete examples, not hype), how data is used, how to get better results, how to correct it. Skippable and replayable in Help.
 - **Capability framing**: example prompts/tasks; expectations for accuracy, latency, knowledge freshness/cutoff, supported languages/file types, size limits.
-- **Label AI content** where confusion with human authorship could mislead (support replies, images, summaries, translations); never fake human identity/emotion.
+- **Label AI content** where confusion with human authorship could mislead (support replies, images, summaries, translations); never fake human identity/emotion. Disclosure decisions are context-dependent — use NN/g's *When Should You Disclose AI Use? The PACED Framework* (Sep 2026) alongside legal requirements (EU AI Act Art. 50; `identity-security-and-trust.md`).
 - **Show context/model** when relevant ("Using your company files", "Web search on", "Fast / Thinking model") via progressive disclosure — not clutter.
 - **Explain access requests** (files, screen, mic, account) before system prompts; honor denial with fallback.
 
@@ -192,7 +194,8 @@ Scope: generative AI features, assistants/chatbots, copilots, agents, AI content
 ## 14. AI feature checklist
 
 - [ ] Real user problem; interaction model deliberately chosen (least interactive that works); entry point in context.
-- [ ] Capabilities, limits, and data use disclosed; examples/starter prompts; easy dismissal/opt-out.
+- [ ] GenUI controls (if used): structured finite choices, real accessible controls, context/why explained, free-text fallback, no auto-apply of consequential choices; complex data stays deterministic.
+- [ ] Capabilities, limits, and data use disclosed per context/PACED + legal requirements; examples/starter prompts; easy dismissal/opt-out.
 - [ ] User control: edit prompt, stop, regenerate, accept/reject, copy/insert, undo; no auto-overwrite.
 - [ ] Streaming/loading states; Stop works; each failure (network, safety refusal, rate limit, timeout, insufficient context) has a recovery path.
 - [ ] Output structured, editable, grounded/cited; uncertainty honest; formatting sanitized.
@@ -204,3 +207,16 @@ Scope: generative AI features, assistants/chatbots, copilots, agents, AI content
 - [ ] Cost/latency: streaming, usage/cost visible where metered, rate-limit messaging, graceful degradation.
 - [ ] Model/version/behavior changes communicated; global controls/settings; no dark patterns.
 - [ ] Tested with real users including over-/under-reliance, diverse languages/disabilities, and red-teaming.
+
+---
+
+## 15. 2026 pointers: agentic UX, evaluation & agent-facing design
+
+- **Microsoft Learn › Design for agents** (updated Jul 2026, preview): three pillars — Responsible AI, accessibility & inclusion, human-centered design; foundational customization (icon/name/attribution) vs extended (dialogs, streamed responses).
+- **Microsoft Design › UX design for agents** (Apr 2025): agent-specific UX design principles; use with HAX (see §11).
+- **Google Cloud** (Dec 2026): *Agentic AI Responsible Use Guidelines* and agentic design-pattern architecture guidance.
+- **NN/g › AI Agents as Users** (Apr 2026): agents reach products via screenshots, accessibility tree, or direct API; accessibility semantics are the near-term foundation. Full detail and protocols: `agentic-and-agent-facing.md`.
+- **Clarifying questions** (Berkeley MIMS 2026; 30 participants): clarification raises trust/reliability but also cognitive overhead; timing mattered only in one case (Ask After → higher trust in text tasks); ask when uncertainty/irreversibility is high. See `verification-and-ai-evaluation.md` §4.
+- **Evaluation**: NN/g judge–evaluate–iterate loop with human-calibrated judges (F1 ≈ 0.8 reported as reliable); benchmarks (Design2Code/UIClip/DesignBench) measure fidelity, not usability. One output is not an evaluation: use multiple representative inputs, repeated runs, confidence intervals, and failure analysis (NN/g › *One AI Output Is an Example, Not an Evaluation*, Aug 2026). See `verification-and-ai-evaluation.md` §3 and `design-critique-and-redesign.md` §2.
+- **Chat & GenUI guidance (2026):** NN/g › *AI Chatbots Design Guidelines* (Apr 2026), *GenUI in Real Life: Buttons and Checkboxes* (Mar 2026), *GenUI vs. Vibe Coding* (Mar 2026), *Designing Use-Case Prompt Suggestions* (2025), *When Should You Disclose AI Use? The PACED Framework* (Sep 2026). Execution templates/rubric: `generation-playbook.md`.
+- **Regulatory**: EU AI Act Art. 50 transparency obligations + Dec 2026 guidelines; verify live text for jurisdiction/use case.

@@ -1,6 +1,6 @@
 # Design Systems — Working Reference
 
-What a design system is, token architecture, component documentation, governance, and how to learn from public systems. Canonical links are in `sources.md`.
+What a design system is, token architecture, component documentation, governance, and how to learn from public systems. Canonical links are in `sources.md` + `sources-extensions.md`; AI-friendly context in `production-craft.md` / `generation-playbook.md`.
 
 ---
 
@@ -51,7 +51,9 @@ It is **not just a UI kit**. A complete system includes:
 - Theme switching should be live and persistent; respect system preference by default.
 
 ### Format & pipeline
-- Use the **W3C Design Tokens (DTCG) format** as canonical source: `$type`, `$value`, `$description`, aliases `{group.token}`.
+- Use the **W3C DTCG Format Module 2025.10** (Oct 2025) as canonical source: `$type`, `$value`, `$description`, aliases `{group.token}`. See [designtokens.org](https://www.designtokens.org/TR/2025.10/format/).
+- **Agent-readable design context: Google Labs DESIGN.md** (open-sourced Apr 2026; alpha/draft, not a W3C standard). It combines YAML tokens (colors, typography, rounded, spacing, motion, components) with Markdown prose explaining what values are for and how to apply them, organized in a fixed section order: Overview → Colors → Typography → Layout → Elevation & Depth → Shapes → Motion & Micro-interaction → Voice & Content Strategy → Components → Do's and Don'ts. Token references use `{path.to.token}`; components may point to external files via `@path`; tokens are normative and prose supplies intent. Its linter warns when colors exist without a `primary` token ("agents will auto-generate one"), when typography tokens are missing ("agents will use default fonts"), and when component foreground/background pairs fail WCAG AA (4.5:1); it also checks broken references, orphaned tokens, section order, and unknown keys. Use DESIGN.md alongside DTCG (DTCG for token interchange; DESIGN.md for agent-facing visual identity + rationale) and export to DTCG/Tailwind where supported (Google Labs › DESIGN.md; NN/g › *UX-Context Design*, Jul 2026; see `production-craft.md` §2).
+- **UX context beyond visuals**: NN/g describes a "UX.md"-style context (a hypothesis, not a standard) alongside DESIGN.md: research synthesis as constraints, interaction standards, glossary, user models, and world/context-of-use models; curated, machine-readable, kept next to the product, and continuously updated as AI outputs reveal gaps (NN/g › *UX-Context Design*, Jul 2026).
 - Pipeline: Tokens Studio/Figma variables or JSON → build (Style Dictionary or custom) → CSS vars, Swift, Compose, XML, Tailwind, docs.
 - Version tokens with semver; deprecate with migration notes; publish changelog.
 
@@ -88,6 +90,9 @@ It is **not just a UI kit**. A complete system includes:
 - **Content**: document default copy, character limits, localization notes, error/empty copy; components must survive long/translated strings and 200% text.
 - **Versioning**: semver, changelog, deprecation warnings, migration guides/codemods, removal windows; no silent breaking changes.
 
+### Expert spec practice (Nathan Curtis)
+Nathan Curtis (EightShapes) — *Component Specifications* (2023) and *Spec-Driven UI Component Development* (2026): a spec captures what a component **is** and **does** — anatomy, variants, states, tokens/dimensions, behavior, content, accessibility, and code/tests — not just static redlines. Keep specs machine-readable where possible so design, code, docs and AI tooling stay aligned. See `design-critique-and-redesign.md` §5.
+
 ### Component documentation template
 1. **What it is / when to use / when not to use**
 2. Anatomy (annotated)
@@ -122,6 +127,7 @@ It is **not just a UI kit**. A complete system includes:
 - **Release management**: cadence, semver, changelog, deprecation policy, breaking-change windows, codemods, LTS where needed.
 - **Adoption**: measure component/token coverage, duplicate components, accessibility defects, docs coverage/satisfaction, contribution cycle time; provide office hours, migration support, champions, onboarding.
 - **Quality gates in CI**: lint/types, unit/interaction tests, axe accessibility, visual regression, bundle size, browser/device matrix, docs present, token-only styling rules.
+- **Enforcement is part of governance.** NN/g's *Your Design System Needs an Enforcer* (Mar 2026) argues consistency promises fail without someone actively enforcing rules and helping teams follow them; combine a clear owner/advocate with automated checks (tokens/lint/a11y/visual regression), contribution support, and adoption metrics — enforcement is guidance + guardrails, not policing. Maturity practices: NN/g › *Design System Maturity* (Jul 2026), *Lean Design System Teams* (May 2026), *Design Systems vs. Style Guides* (Apr 2026).
 
 ---
 
@@ -150,8 +156,9 @@ It is **not just a UI kit**. A complete system includes:
 ## 8. AI-friendly design systems (2026)
 
 - Expose **tokens as JSON** (DTCG), component metadata/manifests, docs as clean Markdown/HTML, examples with code, accessible names/states, and versioned changelogs.
+- Package **machine-readable + prose context** for agents: DESIGN.md-style tokens with rationale/do's and don'ts, component files, and UX context (research synthesis, interaction standards, glossary, user/world models) (Google Labs › DESIGN.md; NN/g › *UX-Context Design*, Jul 2026). Validate tokens and contrast in CI; missing `primary`/typography tokens silently push agents to auto-generate colors/default fonts (DESIGN.md lint rules).
 - Some systems provide **MCP servers or machine-readable docs** (e.g., Carbon MCP); clean docs + `llms.txt` help agents.
-- When AI generates UI: give it the system's tokens/components/rules (this skill), require token-only styling and platform-native components, and run accessibility/visual checks; don't let it invent ad-hoc components.
+- When AI generates UI: give it the system's tokens/components/rules (this skill), require token-only styling and platform-native components, and run accessibility/visual checks; don't let it invent ad-hoc components. NN/g's Nov 2026 study found AI-generated designs met more criteria when given synthesized findings + recommendations than raw comments, and its May 2025 tool review found prototype generators failed to integrate real design systems — context and verification remain your job (see `verification-and-ai-evaluation.md`, `production-craft.md`).
 
 ---
 
@@ -165,4 +172,6 @@ It is **not just a UI kit**. A complete system includes:
 - [ ] Versioning/semver/changelog/deprecation/migration policy in place.
 - [ ] Adoption measured; docs searchable, fresh, and feedback-driven.
 - [ ] Platform-native conventions/tokens respected; third-party systems extended via tokens, not forked.
-- [ ] Machine-readable docs/tokens exist for AI/agent consumption with guardrails.
+- [ ] Machine-readable docs/tokens exist for AI/agent consumption with guardrails (DTCG + DESIGN.md-style tokens/rationale + UX context; lint validates primary/typography tokens and contrast).
+- [ ] Enforcement/ownership in place: named steward/advocate, contribution help, CI gates, adoption/quality metrics, maturity plan (NN/g 2026).
+- [ ] Review new components/patterns via spec→code→tests→docs→visual review; no one-off components in core without demand/reuse case.
