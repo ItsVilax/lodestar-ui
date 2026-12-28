@@ -1,0 +1,29 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      DISABLE_TELEMETRY: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate skill, manifests and generated copies
+        run: node scripts/build.mjs --check
+
+      - name: Test installer CLI (dry run)
+        run: node bin/lodestar-ui.mjs install --project --dry-run --harness all
+
+      - name: Verify discovery with the open skills CLI
+        run: npx --yes skills@latest add ./ --list

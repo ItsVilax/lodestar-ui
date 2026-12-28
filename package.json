@@ -1,0 +1,53 @@
+{
+  "name": "lodestar-ui",
+  "version": "1.0.0",
+  "description": "Lodestar UI — a cross-platform UX/UI design knowledge base for AI agents (Apple HIG, Material 3, Fluent 2, Web, WCAG 2.2, AI UX, and more).",
+  "type": "module",
+  "bin": {
+    "lodestar-ui": "bin/lodestar-ui.mjs"
+  },
+  "files": [
+    "bin",
+    "catalog",
+    "plugins",
+    "skills",
+    "install.sh",
+    "install.ps1",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node scripts/build.mjs --check && node bin/lodestar-ui.mjs install --project --dry-run --harness all"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ItsVilax/lodestar-ui.git"
+  },
+  "homepage": "https://github.com/ItsVilax/lodestar-ui#readme",
+  "bugs": {
+    "url": "https://github.com/ItsVilax/lodestar-ui/issues"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "opencode",
+    "antigravity",
+    "deepseek-harness",
+    "hermes-agent",
+    "ux",
+    "ui",
+    "design-system",
+    "accessibility",
+    "wcag",
+    "ai-ux"
+  ],
+  "author": "ItsVilax",
+  "license": "MIT"
+}

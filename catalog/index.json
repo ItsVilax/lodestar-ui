@@ -1,0 +1,25 @@
+{
+  "skills": [
+    {
+      "name": "lodestar-ui",
+      "version": "1.0.0",
+      "files": [
+        "SKILL.md",
+        "references/accessibility.md",
+        "references/ai-ux.md",
+        "references/apple-hig.md",
+        "references/checklists.md",
+        "references/content-ux-writing.md",
+        "references/design-systems.md",
+        "references/interaction-patterns.md",
+        "references/material-android.md",
+        "references/microsoft-fluent.md",
+        "references/other-platforms.md",
+        "references/research-methods.md",
+        "references/sources.md",
+        "references/visual-design.md",
+        "references/web.md"
+      ]
+    }
+  ]
+}

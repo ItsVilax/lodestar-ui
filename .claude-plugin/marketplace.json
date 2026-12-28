@@ -1,0 +1,23 @@
+{
+  "name": "lodestar",
+  "description": "The marketplace for Lodestar UI — a cross-platform UX/UI design knowledge base for AI agents.",
+  "owner": {
+    "name": "ItsVilax"
+  },
+  "plugins": [
+    {
+      "name": "lodestar-ui",
+      "displayName": "Lodestar UI",
+      "source": "./plugins/lodestar-ui",
+      "description": "Cross-platform UX/UI design knowledge base for AI agents: Apple HIG, Material 3 / M3 Expressive, Fluent 2, Web, WCAG 2.2, UX writing, AI UX, and more.",
+      "category": "design",
+      "tags": [
+        "ux",
+        "ui",
+        "design",
+        "accessibility",
+        "ai-ux"
+      ]
+    }
+  ]
+}
