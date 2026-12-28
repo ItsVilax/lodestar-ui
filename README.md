@@ -28,7 +28,7 @@ One `SKILL.md` core + **14 deep-dive references** (~3,100 lines, ~39,000 words):
 
 ## Install
 
-### Option 1 — Universal Agent Skills CLI (recommended · 78+ harnesses)
+### Option 1 вЂ” Universal Agent Skills CLI (recommended В· 78+ harnesses)
 
 Works with **Claude Code, Codex, OpenCode, Antigravity, Hermes Agent, Cursor, Gemini CLI, GitHub Copilot, Cline, Windsurf, Zed, Roo Code, Amp, Kiro, Warp, Qwen Code** and [70+ more](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Requires Node.js 22.20+.
 
@@ -49,16 +49,16 @@ npx skills add ItsVilax/lodestar-ui -a claude-code -y
 - Windows tip: add `--copy` if symlinks are unavailable (`npx skills add ItsVilax/lodestar-ui -g -a claude-code --copy -y`).
 - Update: `npx skills update -g`. Remove: `npx skills remove lodestar-ui -g -a claude-code`.
 
-### Option 2 — One-line installers (all major harnesses + DeepSeek Harness)
+### Option 2 вЂ” One-line installers (all major harnesses + DeepSeek Harness)
 
 Self-contained installers (no Node.js required) download the latest Lodestar UI from GitHub and copy the skill into every supported harness, **including DeepSeek Harness (DSH)**, which the universal `skills` CLI does not cover yet.
 
 ```bash
 # macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/ItsVilax/lodestar-ui/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/ItsVilax/lodestar-ui/refs/heads/main/install.sh | sh
 
 # Windows PowerShell
-irm https://raw.githubusercontent.com/ItsVilax/lodestar-ui/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/ItsVilax/lodestar-ui/refs/heads/main/install.ps1 | iex
 ```
 
 Default: global install for **Claude Code, Codex, OpenCode, Google Antigravity, DeepSeek Harness (DSH), Hermes Agent**, and the universal `.agents/skills` directory (shared by Codex and other tools).
@@ -73,21 +73,21 @@ Default: global install for **Claude Code, Codex, OpenCode, Google Antigravity, 
 | Hermes Agent | `~/.hermes/skills/lodestar-ui` |
 
 ```bash
-# macOS / Linux — choose harnesses, project scope, custom dirs, or preview
-curl -fsSL https://raw.githubusercontent.com/ItsVilax/lodestar-ui/main/install.sh | sh -s -- --harness claude-code,codex,opencode,dsh
-curl -fsSL https://raw.githubusercontent.com/ItsVilax/lodestar-ui/main/install.sh | sh -s -- --project --harness all
-curl -fsSL https://raw.githubusercontent.com/ItsVilax/lodestar-ui/main/install.sh | sh -s -- --dir ./my-skills --dry-run
+# macOS / Linux вЂ” choose harnesses, project scope, custom dirs, or preview
+curl -fsSL https://raw.githubusercontent.com/ItsVilax/lodestar-ui/refs/heads/main/install.sh | sh -s -- --harness claude-code,codex,opencode,dsh
+curl -fsSL https://raw.githubusercontent.com/ItsVilax/lodestar-ui/refs/heads/main/install.sh | sh -s -- --project --harness all
+curl -fsSL https://raw.githubusercontent.com/ItsVilax/lodestar-ui/refs/heads/main/install.sh | sh -s -- --dir ./my-skills --dry-run
 ```
 
 ```powershell
-# Windows — download install.ps1 for flags, or preset options via environment variables
+# Windows вЂ” download install.ps1 for flags, or preset options via environment variables
 .\install.ps1 --project --harness opencode,claude-code
-$env:LODESTAR_HARNESS = 'claude-code,dsh'; irm https://raw.githubusercontent.com/ItsVilax/lodestar-ui/main/install.ps1 | iex
+$env:LODESTAR_HARNESS = 'claude-code,dsh'; irm https://raw.githubusercontent.com/ItsVilax/lodestar-ui/refs/heads/main/install.ps1 | iex
 ```
 
 Re-run the installer any time to update; re-running also cleanly replaces previous copies.
 
-**Advanced — Node CLI** (same logic, plus `status`, `remove`, `harnesses`):
+**Advanced вЂ” Node CLI** (same logic, plus `status`, `remove`, `harnesses`):
 
 ```bash
 # npm 12+ requires --allow-git=all for GitHub packages; omit it on older npm
@@ -97,7 +97,7 @@ npx -y --allow-git=all github:ItsVilax/lodestar-ui status
 npx -y --allow-git=all github:ItsVilax/lodestar-ui remove --harness claude-code
 ```
 
-### Option 3 — Claude Code native plugin marketplace
+### Option 3 вЂ” Claude Code native plugin marketplace
 
 ```bash
 # One command from your shell (adds the marketplace and installs the plugin)
@@ -113,20 +113,20 @@ Or inside Claude Code:
 
 The plugin is namespaced, so invoke it as `/lodestar-ui:lodestar-ui`. If you prefer the plain `/lodestar-ui` command, use Option 1 or 2 instead (skill-only install into `~/.claude/skills/lodestar-ui`).
 
-### Option 4 — OpenCode remote catalog (auto-synced via `opencode.jsonc`)
+### Option 4 вЂ” OpenCode remote catalog (auto-synced via `opencode.jsonc`)
 
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
   "skills": [
-    "https://raw.githubusercontent.com/ItsVilax/lodestar-ui/main/catalog/"
+    "https://raw.githubusercontent.com/ItsVilax/lodestar-ui/refs/heads/main/catalog/"
   ]
 }
 ```
 
 OpenCode fetches `catalog/index.json`, then `catalog/lodestar-ui/*` (all 15 files). The entry carries a `version`; bumping it refreshes cached copies. You can also install with Option 1 / 2 (`-a opencode`).
 
-### Option 5 — Manual copy
+### Option 5 вЂ” Manual copy
 
 Copy `skills/lodestar-ui/` into your harness's skills directory:
 
@@ -146,16 +146,16 @@ Universal          ~/.agents/skills/lodestar-ui/
 
 | Harness | Easiest install | Global location | Notes |
 |---|---|---|---|
-| **Claude Code** | `npx skills add ItsVilax/lodestar-ui -g -a claude-code -y` · or plugin · or one-line installer | `~/.claude/skills/lodestar-ui` | Plugin → `/lodestar-ui:lodestar-ui`; skill → `/lodestar-ui` |
-| **OpenAI Codex** | `npx skills add ItsVilax/lodestar-ui -g -a codex -y` · or one-line installer | `~/.agents/skills/lodestar-ui` | Loads from cross-tool `.agents/skills` |
-| **OpenCode** | `npx skills add ItsVilax/lodestar-ui -g -a opencode -y` · or remote catalog · or one-line installer | `~/.config/opencode/skills/lodestar-ui` (native) / `~/.agents/skills/lodestar-ui` | Auto-invoked; mention `lodestar-ui` |
-| **Google Antigravity** | `npx skills add ItsVilax/lodestar-ui -g -a antigravity -y` · or one-line installer | `~/.gemini/config/skills/lodestar-ui` | Workspace scope: `.agents/skills/lodestar-ui`; invoke `/lodestar-ui` |
+| **Claude Code** | `npx skills add ItsVilax/lodestar-ui -g -a claude-code -y` В· or plugin В· or one-line installer | `~/.claude/skills/lodestar-ui` | Plugin в†’ `/lodestar-ui:lodestar-ui`; skill в†’ `/lodestar-ui` |
+| **OpenAI Codex** | `npx skills add ItsVilax/lodestar-ui -g -a codex -y` В· or one-line installer | `~/.agents/skills/lodestar-ui` | Loads from cross-tool `.agents/skills` |
+| **OpenCode** | `npx skills add ItsVilax/lodestar-ui -g -a opencode -y` В· or remote catalog В· or one-line installer | `~/.config/opencode/skills/lodestar-ui` (native) / `~/.agents/skills/lodestar-ui` | Auto-invoked; mention `lodestar-ui` |
+| **Google Antigravity** | `npx skills add ItsVilax/lodestar-ui -g -a antigravity -y` В· or one-line installer | `~/.gemini/config/skills/lodestar-ui` | Workspace scope: `.agents/skills/lodestar-ui`; invoke `/lodestar-ui` |
 | **DeepSeek Harness (DSH)** | One-line installer (`install.sh` / `install.ps1`) | `~/.dsh/skills/lodestar-ui` | Project: `.dsh/skills/lodestar-ui`; DSH also reads `.agents/skills` |
-| **Hermes Agent** | `npx skills add ItsVilax/lodestar-ui -g -a hermes-agent -y` · or one-line installer | `~/.hermes/skills/lodestar-ui` | Invoke `/lodestar-ui` or browse `/skills` |
+| **Hermes Agent** | `npx skills add ItsVilax/lodestar-ui -g -a hermes-agent -y` В· or one-line installer | `~/.hermes/skills/lodestar-ui` | Invoke `/lodestar-ui` or browse `/skills` |
 | **Cursor** | `npx skills add ItsVilax/lodestar-ui -g -a cursor -y` | `~/.agents/skills/lodestar-ui` | Via open `skills` CLI |
 | **Gemini CLI** | `npx skills add ItsVilax/lodestar-ui -g -a gemini-cli -y` | `~/.agents/skills/lodestar-ui` | Via open `skills` CLI |
 | **GitHub Copilot** | `npx skills add ItsVilax/lodestar-ui -g -a github-copilot -y` | `~/.agents/skills/lodestar-ui` | Via open `skills` CLI |
-| **Cline, Windsurf, Zed, Amp, Roo Code, Kiro, Warp, Qwen Code, …** | `npx skills add ItsVilax/lodestar-ui -g -a <agent> -y` | per agent | Full agent IDs: [skills docs](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) |
+| **Cline, Windsurf, Zed, Amp, Roo Code, Kiro, Warp, Qwen Code, вЂ¦** | `npx skills add ItsVilax/lodestar-ui -g -a <agent> -y` | per agent | Full agent IDs: [skills docs](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) |
 | **Everything else** | `npx skills add ItsVilax/lodestar-ui -g --agent '*' -y` | per agent | Installs to all 78 supported agents |
 
 ---
@@ -200,7 +200,7 @@ Design an approval flow for an AI agent that can send emails and edit files.
 | `references/research-methods.md` | Heuristics, qualitative/quantitative methods, test scripts, HEART/SUS/SEQ, A/B testing, synthesis |
 | `references/design-systems.md` | Token architecture, component specs, documentation, governance, learning from public systems, AI-friendly systems |
 | `references/checklists.md` | Universal design review, WCAG release gate, forms, navigation, AI, platform-fit checklists, spec/handoff templates |
-| `references/sources.md` | Canonical links to every source, what changed in 2025–2026, update guide |
+| `references/sources.md` | Canonical links to every source, what changed in 2025вЂ“2026, update guide |
 
 Also included: `.claude-plugin/marketplace.json` + `plugins/lodestar-ui/` (Claude Code plugin), `catalog/` (OpenCode HTTP catalog), `bin/lodestar-ui.mjs` (installer CLI), `install.sh`, `install.ps1`.
 
@@ -210,27 +210,27 @@ Also included: `.claude-plugin/marketplace.json` + `plugins/lodestar-ui/` (Claud
 
 ```text
 lodestar-ui/
-├── skills/lodestar-ui/            # canonical skill source (edit here)
-│   ├── SKILL.md
-│   └── references/*.md
-├── plugins/lodestar-ui/           # Claude Code plugin (generated copy + manifest + icon)
-│   ├── .claude-plugin/plugin.json
-│   ├── assets/icon.png
-│   └── skills/lodestar-ui/…
-├── catalog/                       # OpenCode HTTP catalog (generated copy)
-│   ├── index.json
-│   └── lodestar-ui/…
-├── .claude-plugin/marketplace.json
-├── bin/lodestar-ui.mjs            # installer CLI
-├── scripts/build.mjs              # validation + sync
-├── install.sh / install.ps1       # one-line installers
-├── assets/icon.png
-├── package.json
-├── CHANGELOG.md
-└── LICENSE
+в”њв”Ђв”Ђ skills/lodestar-ui/            # canonical skill source (edit here)
+в”‚   в”њв”Ђв”Ђ SKILL.md
+в”‚   в””в”Ђв”Ђ references/*.md
+в”њв”Ђв”Ђ plugins/lodestar-ui/           # Claude Code plugin (generated copy + manifest + icon)
+в”‚   в”њв”Ђв”Ђ .claude-plugin/plugin.json
+в”‚   в”њв”Ђв”Ђ assets/icon.png
+в”‚   в””в”Ђв”Ђ skills/lodestar-ui/вЂ¦
+в”њв”Ђв”Ђ catalog/                       # OpenCode HTTP catalog (generated copy)
+в”‚   в”њв”Ђв”Ђ index.json
+в”‚   в””в”Ђв”Ђ lodestar-ui/вЂ¦
+в”њв”Ђв”Ђ .claude-plugin/marketplace.json
+в”њв”Ђв”Ђ bin/lodestar-ui.mjs            # installer CLI
+в”њв”Ђв”Ђ scripts/build.mjs              # validation + sync
+в”њв”Ђв”Ђ install.sh / install.ps1       # one-line installers
+в”њв”Ђв”Ђ assets/icon.png
+в”њв”Ђв”Ђ package.json
+в”њв”Ђв”Ђ CHANGELOG.md
+в””в”Ђв”Ђ LICENSE
 ```
 
-The `plugins/lodestar-ui/skills/lodestar-ui/` and `catalog/lodestar-ui/` directories are **generated** from `skills/lodestar-ui/` by `npm run build` — never edit them by hand.
+The `plugins/lodestar-ui/skills/lodestar-ui/` and `catalog/lodestar-ui/` directories are **generated** from `skills/lodestar-ui/` by `npm run build` вЂ” never edit them by hand.
 
 ---
 
@@ -247,8 +247,8 @@ npx skills add ./ --list           # verify discovery by the open skills CLI
 
 Validation enforced by `scripts/build.mjs`:
 
-- Agent Skills frontmatter: `name: lodestar-ui`, `description` ≤ 1024 chars.
-- Antigravity portability limits: `SKILL.md` body ≤ 24,000 bytes; every file ≤ 800 lines and ≤ 45 KiB.
+- Agent Skills frontmatter: `name: lodestar-ui`, `description` в‰¤ 1024 chars.
+- Antigravity portability limits: `SKILL.md` body в‰¤ 24,000 bytes; every file в‰¤ 800 lines and в‰¤ 45 KiB.
 - Claude plugin/marketplace manifests match the package version.
 - Plugin and catalog copies are byte-identical to `skills/lodestar-ui/`.
 
@@ -265,10 +265,10 @@ Publishing the prepared npm package (`npm publish` once authenticated) enables `
 
 ## Sources & freshness
 
-Lodestar UI is a curated synthesis of public design guidelines; every source is linked in `references/sources.md` (checked **December 2026**). It does not reproduce proprietary documentation — it encodes principles, thresholds, and decision rules in original words, with citations. For release-specific details, the skill instructs agents to verify live sources.
+Lodestar UI is a curated synthesis of public design guidelines; every source is linked in `references/sources.md` (checked **December 2026**). It does not reproduce proprietary documentation вЂ” it encodes principles, thresholds, and decision rules in original words, with citations. For release-specific details, the skill instructs agents to verify live sources.
 
 Update cadence: after Apple WWDC, Google I/O, Microsoft Build, and W3C/WAI changes.
 
 ## License
 
-[MIT](LICENSE) © 2026 ItsVilax
+[MIT](LICENSE) В© 2026 ItsVilax

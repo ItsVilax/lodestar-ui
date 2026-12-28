@@ -1,6 +1,6 @@
 # Lodestar UI installer for Windows PowerShell 5.1+. No Node.js required.
 #
-#   irm https://raw.githubusercontent.com/ItsVilax/lodestar-ui/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/ItsVilax/lodestar-ui/refs/heads/main/install.ps1 | iex
 #
 # For flags, download this file and run it, or use the Node CLI:
 #   .\install.ps1 --harness claude-code,codex,dsh
@@ -8,7 +8,7 @@
 #   .\install.ps1 --dir .\my-skills --dry-run
 #
 # You can also preset options through environment variables when using "irm | iex":
-#   $env:LODESTAR_HARNESS='claude-code,dsh'; irm https://raw.githubusercontent.com/ItsVilax/lodestar-ui/main/install.ps1 | iex
+#   $env:LODESTAR_HARNESS='claude-code,dsh'; irm https://raw.githubusercontent.com/ItsVilax/lodestar-ui/refs/heads/main/install.ps1 | iex
 $ErrorActionPreference = 'Stop'
 
 $Repo = 'ItsVilax/lodestar-ui'

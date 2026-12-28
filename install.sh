@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 # Lodestar UI installer for macOS / Linux. No Node.js required (uses curl/wget + tar).
 #
-#   curl -fsSL https://raw.githubusercontent.com/ItsVilax/lodestar-ui/main/install.sh | sh
-#   curl -fsSL https://raw.githubusercontent.com/ItsVilax/lodestar-ui/main/install.sh | sh -s -- --harness claude-code,codex,dsh
+#   curl -fsSL https://raw.githubusercontent.com/ItsVilax/lodestar-ui/refs/heads/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/ItsVilax/lodestar-ui/refs/heads/main/install.sh | sh -s -- --harness claude-code,codex,dsh
 #   ./install.sh --project --harness opencode,claude-code --dir ./my-skills
 set -eu
 
@@ -36,8 +36,8 @@ Harnesses:
   "all" installs: claude-code, codex, opencode, antigravity, dsh, hermes, agents
 
 Examples:
-  curl -fsSL https://raw.githubusercontent.com/ItsVilax/lodestar-ui/main/install.sh | sh
-  curl -fsSL https://raw.githubusercontent.com/ItsVilax/lodestar-ui/main/install.sh | sh -s -- --harness claude-code,codex
+  curl -fsSL https://raw.githubusercontent.com/ItsVilax/lodestar-ui/refs/heads/main/install.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/ItsVilax/lodestar-ui/refs/heads/main/install.sh | sh -s -- --harness claude-code,codex
   ./install.sh --project --harness opencode
   ./install.sh --dir ./my-skills
 EOF
