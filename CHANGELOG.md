@@ -6,6 +6,7 @@ All notable changes to Lodestar UI are documented here. The format follows [Keep
 
 ### Added
 - Initial public release of **Lodestar UI** (formerly built as `ux-ui-design` in a private project).
+- Published on npm as [`lodestar-ui`](https://www.npmjs.com/package/lodestar-ui): `npx -y lodestar-ui install`.
 - `skills/lodestar-ui/SKILL.md` — core operating model: priority order, universal design laws, cross-platform quick reference, playbooks, decision shortcuts, red flags, deliverable conventions.
 - 14 deep-dive references: Apple HIG (Liquid Glass, iPhone Duo, Generative AI), Material 3 / M3 Expressive / Android, Fluent 2 / Windows 11, other platforms, Web, accessibility (WCAG 2.2), visual design, interaction patterns, UX writing, AI UX, research methods, design systems, checklists, and sources (checked December 2026).
 - Installers and distribution channels:
