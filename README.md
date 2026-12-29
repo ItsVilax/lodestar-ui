@@ -59,37 +59,39 @@ Plenty of agents can produce a decent-looking screen. Lodestar UI is about the d
 
 ## See it in action
 
-Real outputs, not mockups. Four isolated subagents received two identical briefs: one arm loaded Lodestar UI, the other was told not to use any skill or read the repository. Nothing in the HTML files was edited afterwards. The exact prompts, raw files, screenshots and method are in [`examples/`](examples/README.md).
+Same prompt, same model, fresh context — and **no design jargon or hints in the brief**. Four subagents received two ordinary requests: a landing page for PulseBoard and a dashboard for Relay. One arm loaded Lodestar UI; the other was told not to use any skill or read the repository. Nothing in the HTML files was edited afterwards.
 
-### 1 · Landing page: Tidewater (a fictional finance app for freelancers)
+The difference is deliberately shown the way a regular visitor would experience it: numbered callouts point to concrete things on the screen, and the tables below explain why they matter in plain language. Prompts, raw files, screenshots and limits are in [`examples/`](examples/README.md).
 
-<p align="center">
-  <a href="examples/compare/landing-page-comparison.png"><img src="examples/compare/landing-page-comparison.png" alt="Side-by-side comparison of the Tidewater landing page: without the skill on the left, with Lodestar UI on the right" width="100%" /></a>
-</p>
-
-| | Without the skill | With Lodestar UI |
-|---|---|---|
-| **What it does well** | A polished editorial page with an interactive-looking forecast widget, three pricing tiers, a seven-question FAQ and a working sign-up demo. | A coherent "Harbor Ledger" direction: a worked sample year with chart and data table, two transparent plans, a grouped FAQ, and real dialog/focus states. |
-| **Proof & honesty** | Invents a "Trusted by 8,400+ freelancers & solo studios" strip with six fictional client logos, a member testimonial and a "Most popular" badge; the data looks real. | No invented logos, testimonials or ratings. Figures are marked "Sample data"; a "What Tidewater doesn't do" section and a demo-only form/dialog explain the limits. |
-| **Verification** | Semantic landmarks, focus states, reduced motion and layouts at 1440/768/390px checked; no automated accessibility audit reported. | Axe-core 4.14.1: **0 violations** at 1440px and 390px (dialogs/details open); no horizontal overflow at 1440/1024/768/390/360/320px; one network request — the document itself. |
-
-Full-size: [without skill](examples/landing-page/without-skill.png) · [with Lodestar UI](examples/landing-page/with-skill.png) · full pages: [without](examples/landing-page/without-skill-full.jpg) / [with](examples/landing-page/with-skill-full.jpg) · source HTML in [`examples/landing-page/`](examples/landing-page/).
-
-### 2 · Support dashboard: Kestrel (a fictional SaaS support team)
+### 1 · PulseBoard landing page: does it earn your trust?
 
 <p align="center">
-  <a href="examples/compare/dashboard-comparison.png"><img src="examples/compare/dashboard-comparison.png" alt="Side-by-side comparison of the Kestrel support dashboard: without the skill on the left, with Lodestar UI on the right" width="100%" /></a>
+  <a href="examples/compare/pulseboard-comparison.png"><img src="examples/compare/pulseboard-comparison.png" alt="Side-by-side comparison of the PulseBoard landing page: without the skill on the left, with Lodestar UI on the right. Callout 1 marks invented ratings and logos on the left versus a Sample data label on the right; callout 2 marks a generic insight versus a concrete action list." width="100%" /></a>
 </p>
 
-| | Without the skill | With Lodestar UI |
-|---|---|---|
-| **What it does well** | A strong dark-sidebar ops console with a "Three calls for you right now" decision panel, live tabs/filters, team workload, a native ticket drawer and expandable metric methodology. | A calm "ops room, not a scoreboard": a 3-ticket SLA alert, decision-first priority queue, resolution SLA and response-rate context, light/dark themes, and one reconciled 72-ticket dataset behind every count. |
-| **Data honesty & detail** | Metrics include targets, sample sizes and definitions — but the interface presents them as live ("Data as of 09:42 GMT") with no demo label. | Visible "Demo data" / "Demo workspace" labels; caveats such as "treat as directional, not a census"; "How these are calculated" details; totals reconcile across tabs, export and workload. |
-| **Craft check** | The queue table shows a column-header collision ("PRIORITYCONVERSATION") at 1440px in the captured view. | Table headers render cleanly at 1440px; 28 interactive buttons, 11 media queries, working tabs/search/filters, row selection, bulk assign with validation and Undo. |
+| # | What a regular visitor notices | Without the skill | With Lodestar UI |
+|---|---|---|---|
+| **1** | **Can I believe the proof?** | Five stars — “4.9/5 from 380+ owners” — plus “Trusted by 2,400+ shops, studios & cafés”, six client logos and a green **Live** badge. All of it is invented for a fictional product. | No invented ratings, reviews or client logos. The dashboard is stamped **Sample data**, and the footer states that PulseBoard is fictional and every figure is an example. |
+| **2** | **Does the preview show real value?** | A nice-looking revenue chart and one generic one-line tip: “Repeat orders are up 22%”. | A worked “Monday brief” that says what changed and why, then gives concrete next steps — “Reorder oat milk by Wednesday”, “Move $60 of Saturday's ad budget” — with $340 at stake. |
+| | **Is the pricing clear?** | Three plans behind a monthly/annual switch; renewal and data-ownership details are scattered further down. | Both prices side by side (e.g. $29/mo or $24/mo billed annually), USD per business before tax, 14-day trial, cancellation and export terms in plain words. |
 
-Full-size: [without skill](examples/dashboard/without-skill.png) · [with Lodestar UI](examples/dashboard/with-skill.png) · full pages: [without](examples/dashboard/without-skill-full.jpg) / [with](examples/dashboard/with-skill-full.jpg) · source HTML in [`examples/dashboard/`](examples/dashboard/).
+Full-size: [without skill](examples/pulseboard/without-skill.png) · [with Lodestar UI](examples/pulseboard/with-skill.png) · full pages: [without](examples/pulseboard/without-skill-full.jpg) / [with](examples/pulseboard/with-skill-full.jpg) · source HTML in [`examples/pulseboard/`](examples/pulseboard/).
 
-**The honest takeaway:** both arms produced usable, attractive pages — the baseline was not a strawman. The skill's difference is mostly rigor: honest data provenance instead of invented proof, decisions traced to named rules, and a self-critique and verification loop. This is one run per arm, not a benchmark; read the prompts, agent reports and limits in [`examples/README.md`](examples/README.md).
+### 2 · Relay support dashboard: a wall of numbers or a place to act?
+
+<p align="center">
+  <a href="examples/compare/relay-comparison.png"><img src="examples/compare/relay-comparison.png" alt="Side-by-side comparison of the Relay support dashboard: without the skill on the left, with Lodestar UI on the right. Callout 1 marks a generic greeting versus a clear '7 tickets need attention' header; callout 2 marks bare KPI cards versus metrics with targets and sample sizes; callout 3 marks unlabelled demo data versus visible Sample data and Demo workspace labels." width="100%" /></a>
+</p>
+
+| # | What a regular visitor notices | Without the skill | With Lodestar UI |
+|---|---|---|---|
+| **1** | **What should I do first?** | “Good morning, Maya” and four big average numbers; the actual queue starts below them. | The header says it outright: **“7 tickets need attention right now.”** The ticket queue is the main thing on screen, with breached and urgent tickets at the top. |
+| **2** | **Do the numbers mean anything?** | “128 open tickets”, “2m 14s”, “94.2%”, “91.2%” with green/red arrows — but no targets, no sample sizes, no “compared to what?” for most of them. | Every metric carries a target, a period and a sample: “2m 34s · Target ≤ 4m · 168 replies today”; “92% · Target ≥ 90% · 214 of 376 replies”; “94.6% · Target ≥ 95% · 159 of 168 met”. |
+| **3** | **Is this real data?** | A named workspace, team and agents are presented as a live operation; nothing says the data is a demo. | **Sample data** sits beside the title, and the sidebar says “Demo workspace — sample data only, no live customer records.” |
+
+Both dashboards fit on one screen at 1440×1000. Without being asked, the skill arm also added a working dark theme and high-contrast support: [see the bonus dark-mode comparison](examples/compare/relay-dark-comparison.png).
+
+**The honest takeaway:** the baseline is not a strawman — it is a competent, attractive page. The skill changes what the page *does*: it replaces made-up proof with honest sample data, turns numbers into decisions with targets and context, and checks its own work (for PulseBoard: axe-core 0 violations at 1440px and 390px, no horizontal overflow down to 320px, form validation/loading/success states tested). One run per arm is a demonstration, not a benchmark; read the prompts, agent reports and limits in [`examples/README.md`](examples/README.md).
 
 ---
 

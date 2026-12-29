@@ -59,37 +59,39 @@ Wiele agentów potrafi wygenerować przyzwoicie wyglądający ekran. W Lodestar 
 
 ## Zobacz, jak to działa
 
-Prawdziwe wyniki, a nie mockupy. Cztery odizolowane subagenty otrzymały dwa identyczne briefy: jedna grupa pracowała z wczytanym Lodestar UI, druga miała nie korzystać z żadnego skilla ani nie zaglądać do repozytorium. Później niczego nie edytowano w plikach HTML. Dokładne prompty, surowe pliki, zrzuty ekranu i opis metody znajdują się w [`examples/`](examples/README.md).
+Ten sam prompt, ten sam model, świeży kontekst — i **żadnego żargonu projektowego ani podpowiedzi w briefie**. Cztery subagenty otrzymały dwa zwykłe polecenia: stronę landingową dla PulseBoard i dashboard dla Relay. Jedna grupa miała wczytany Lodestar UI; druga miała nie korzystać z żadnego skilla ani nie zaglądać do repozytorium. Później niczego nie edytowano w plikach HTML.
 
-### 1 · Strona landingowa: Tidewater (fikcyjna aplikacja finansowa dla freelancerów)
+Różnicę celowo pokazano tak, jak zobaczyłby ją zwykły odwiedzający stronę: numerowane oznaczenia wskazują konkretne elementy na ekranie, a tabele poniżej wyjaśniają prostym językiem, dlaczego mają znaczenie. Prompty, surowe pliki, zrzuty ekranu i ograniczenia znajdują się w [`examples/`](examples/README.md).
 
-<p align="center">
-  <a href="examples/compare/landing-page-comparison.png"><img src="examples/compare/landing-page-comparison.png" alt="Porównanie obok siebie strony landingowej Tidewater: po lewej bez skilla, po prawej z Lodestar UI" width="100%" /></a>
-</p>
-
-| | Bez skilla | Z Lodestar UI |
-|---|---|---|
-| **Co robi dobrze** | Dopracowana strona w stylu redakcyjnym z wyglądającym na interaktywny widżetem prognozy, trzema progami cenowymi, FAQ z siedmioma pytaniami i działającym demo rejestracji. | Spójny kierunek „Harbor Ledger”: rozpisany przykładowy rok z wykresem i tabelą danych, dwa przejrzyste plany, pogrupowane FAQ oraz rzeczywiste stany dialogów i focus. |
-| **Dowody i uczciwość** | Wymyśla pasek „Zaufało nam 8 400+ freelancerów i jednoosobowych studiów” z sześcioma fikcyjnymi logotypami klientów, opinią członka i plakietką „Najpopularniejszy”; dane wyglądają na prawdziwe. | Żadnych wymyślonych logotypów, opinii ani ocen. Liczby są oznaczone jako „Dane przykładowe”; sekcja „Czego Tidewater nie robi” oraz wyłącznie demonstracyjny formularz/okno dialogowe wyjaśniają ograniczenia. |
-| **Weryfikacja** | Sprawdzono semantyczne punkty orientacyjne (landmarki), stany focus, ograniczony ruch i układy przy 1440/768/390 px; nie zgłoszono automatycznego audytu dostępności. | Axe-core 4.14.1: **0 naruszeń** przy 1440 i 390 px (otwarte okna dialogowe i sekcje szczegółów); brak przepełnienia w poziomie przy 1440/1024/768/390/360/320 px; jedno żądanie sieciowe — sam dokument. |
-
-W pełnym rozmiarze: [bez skilla](examples/landing-page/without-skill.png) · [z Lodestar UI](examples/landing-page/with-skill.png) · pełne strony: [bez](examples/landing-page/without-skill-full.jpg) / [z](examples/landing-page/with-skill-full.jpg) · źródłowy HTML w [`examples/landing-page/`](examples/landing-page/).
-
-### 2 · Dashboard wsparcia: Kestrel (fikcyjny zespół wsparcia SaaS)
+### 1 · Strona landingowa PulseBoard: czy zdobywa twoje zaufanie?
 
 <p align="center">
-  <a href="examples/compare/dashboard-comparison.png"><img src="examples/compare/dashboard-comparison.png" alt="Porównanie obok siebie dashboardu wsparcia Kestrel: po lewej bez skilla, po prawej z Lodestar UI" width="100%" /></a>
+  <a href="examples/compare/pulseboard-comparison.png"><img src="examples/compare/pulseboard-comparison.png" alt="Porównanie obok siebie strony landingowej PulseBoard: po lewej bez skilla, po prawej z Lodestar UI. Oznaczenie 1 wskazuje po lewej wymyślone oceny i logotypy, a po prawej etykietę „Dane przykładowe”; oznaczenie 2 zestawia ogólną wskazówkę z konkretną listą działań." width="100%" /></a>
 </p>
 
-| | Bez skilla | Z Lodestar UI |
-|---|---|---|
-| **Co robi dobrze** | Solidna konsola operacyjna z ciemnym paskiem bocznym, panelem decyzyjnym „Trzy połączenia czekają na ciebie teraz”, działającymi na żywo kartami i filtrami, obciążeniem zespołu, natywną szufladą zgłoszenia oraz rozwijaną metodyką metryk. | Spokojny kierunek „sala operacyjna, a nie tablica wyników”: alert SLA dla 3 zgłoszeń, kolejka priorytetów nastawiona na decyzje, kontekst SLA rozwiązań i wskaźnika odpowiedzi, motywy jasny/ciemny oraz jeden uzgodniony zbiór 72 zgłoszeń stojący za każdym licznikiem. |
-| **Uczciwość danych i szczegółowość** | Metryki zawierają cele, wielkości próby i definicje — ale interfejs przedstawia je jako dane na żywo („Dane na dzień 09:42 GMT”) bez oznaczenia, że to demo. | Widoczne oznaczenia „Dane demonstracyjne” / „Przestrzeń robocza demo”; zastrzeżenia typu „traktuj jako wartości orientacyjne, a nie pełny spis”; rozwijane szczegóły „Jak to jest obliczane”; sumy zgadzają się między kartami, eksportem i obciążeniem. |
-| **Kontrola jakości wykonania** | W tabeli kolejki nagłówki kolumn nachodzą na siebie („PRIORITYCONVERSATION”) przy 1440 px na zarejestrowanym widoku. | Nagłówki tabeli renderują się bezbłędnie przy 1440 px; 28 interaktywnych przycisków, 11 zapytań medialnych (media queries), działające karty/wyszukiwanie/filtry, zaznaczanie wierszy, zbiorcze przypisywanie z walidacją i cofaniem. |
+| # | Co zauważa zwykły odwiedzający | Bez skilla | Z Lodestar UI |
+|---|---|---|---|
+| **1** | **Czy mogę uwierzyć w dowody?** | Pięć gwiazdek — „4,9/5 od 380+ właścicieli” — plus „Zaufało nam 2 400+ sklepów, studiów i kawiarni”, sześć logotypów klientów i zielona plakietka **Na żywo**. Wszystko to wymyślono dla fikcyjnego produktu. | Żadnych wymyślonych ocen, recenzji ani logotypów klientów. Dashboard jest opatrzony pieczątką **Dane przykładowe**, a stopka informuje, że PulseBoard jest fikcyjny, a każda liczba to przykład. |
+| **2** | **Czy podgląd pokazuje realną wartość?** | Ładnie wyglądający wykres przychodów i jedna ogólna, jednolinijkowa wskazówka: „Powtórne zamówienia wzrosły o 22%”. | Rozpisany „Poniedziałkowy brief”, który mówi, co się zmieniło i dlaczego, a potem podaje konkretne kolejne kroki — „Ponów zamówienie mleka owsianego do środy”, „Przenieś 60 $ z sobotniego budżetu reklamowego” — a na szali jest 340 $. |
+| | **Czy cennik jest jasny?** | Trzy plany za przełącznikiem miesięcznie/rocznie; szczegóły odnowienia i własności danych są porozrzucane niżej na stronie. | Obie ceny obok siebie (np. 29 $/mies. lub 24 $/mies. przy rozliczeniu rocznym), kwoty w USD na firmę przed podatkiem, 14-dniowy okres próbny, warunki anulowania i eksportu wyrażone prostym językiem. |
 
-W pełnym rozmiarze: [bez skilla](examples/dashboard/without-skill.png) · [z Lodestar UI](examples/dashboard/with-skill.png) · pełne strony: [bez](examples/dashboard/without-skill-full.jpg) / [z](examples/dashboard/with-skill-full.jpg) · źródłowy HTML w [`examples/dashboard/`](examples/dashboard/).
+W pełnym rozmiarze: [bez skilla](examples/pulseboard/without-skill.png) · [z Lodestar UI](examples/pulseboard/with-skill.png) · pełne strony: [bez](examples/pulseboard/without-skill-full.jpg) / [z](examples/pulseboard/with-skill-full.jpg) · źródłowy HTML w [`examples/pulseboard/`](examples/pulseboard/).
 
-**Uczciwy wniosek:** obie grupy wygenerowały użyteczne, atrakcyjne strony — grupa bazowa nie była chochołem. Różnica, którą wnosi skill, polega głównie na rygorze: uczciwym pochodzeniu danych zamiast wymyślonych dowodów, decyzjach powiązanych z nazwanymi regułami oraz pętli samokrytyki i weryfikacji. To jeden przebieg na grupę, a nie benchmark; przeczytaj prompty, raporty agentów i ograniczenia w [`examples/README.md`](examples/README.md).
+### 2 · Dashboard wsparcia Relay: ściana liczb czy miejsce do działania?
+
+<p align="center">
+  <a href="examples/compare/relay-comparison.png"><img src="examples/compare/relay-comparison.png" alt="Porównanie obok siebie dashboardu wsparcia Relay: po lewej bez skilla, po prawej z Lodestar UI. Oznaczenie 1 wskazuje ogólne powitanie kontra czytelny nagłówek „7 zgłoszeń wymaga uwagi”; oznaczenie 2 zestawia gołe karty KPI z metrykami zawierającymi cele i wielkości próby; oznaczenie 3 zestawia nieoznaczone dane demo z widocznymi etykietami „Dane przykładowe” i „Przestrzeń robocza demo”." width="100%" /></a>
+</p>
+
+| # | Co zauważa zwykły odwiedzający | Bez skilla | Z Lodestar UI |
+|---|---|---|---|
+| **1** | **Od czego zacząć?** | „Dzień dobry, Maya” i cztery duże, uśrednione wskaźniki; właściwa kolejka zaczyna się dopiero pod nimi. | Nagłówek mówi wprost: **„7 zgłoszeń wymaga natychmiastowej uwagi.”** Głównym elementem na ekranie jest kolejka zgłoszeń, a na górze znajdują się zgłoszenia z naruszonym SLA i pilne. |
+| **2** | **Czy te liczby coś znaczą?** | „128 otwartych zgłoszeń”, „2 min 14 s”, „94,2%”, „91,2%” ze zielonymi/czerwonymi strzałkami — ale bez celów, bez wielkości próby i bez odpowiedzi na pytanie „w porównaniu z czym?” w przypadku większości z nich. | Każda metryka ma cel, okres i próbę: „2 min 34 s · Cel ≤ 4 min · 168 odpowiedzi dziś”; „92% · Cel ≥ 90% · 214 z 376 odpowiedzi”; „94,6% · Cel ≥ 95% · 159 z 168 spełnionych”. |
+| **3** | **Czy to prawdziwe dane?** | Nazwana przestrzeń robocza, zespół i konsultanci są przedstawieni jako operacja na żywo; nic nie mówi, że dane są demonstracyjne. | **Dane przykładowe** widnieją obok tytułu, a pasek boczny głosi: „Przestrzeń robocza demo — wyłącznie dane przykładowe, żadnych prawdziwych danych klientów.” |
+
+Oba dashboardy mieszczą się na jednym ekranie przy 1440×1000. Grupa ze skillem dodała też, choć nikt o to nie prosił, działający ciemny motyw i obsługę wysokiego kontrastu: [zobacz dodatkowe porównanie trybu ciemnego](examples/compare/relay-dark-comparison.png).
+
+**Uczciwy wniosek:** grupa bazowa nie jest chochołem — to kompetentna, atrakcyjna strona. Skill zmienia to, co strona *robi*: zastępuje wymyślone dowody uczciwymi danymi przykładowymi, zamienia liczby w decyzje z celami i kontekstem oraz sam sprawdza swoją pracę (dla PulseBoard: axe-core 0 naruszeń przy 1440 i 390 px, brak przepełnienia w poziomie aż do 320 px, przetestowane stany walidacji, ładowania i sukcesu formularza). Jeden przebieg na grupę to demonstracja, a nie benchmark; przeczytaj prompty, raporty agentów i ograniczenia w [`examples/README.md`](examples/README.md).
 
 ---
 

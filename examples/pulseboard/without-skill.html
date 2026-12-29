@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulseBoard — Know what’s working. Before lunch.</title>
+<meta name="description" content="PulseBoard is the calm analytics dashboard for small businesses. Bring your sales, traffic, and customer data into one clear view — and know what to do next.">
+<meta name="theme-color" content="#F3EFE4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='10' fill='%2310231D'/%3E%3Cpath d='M6.5 19h5l2.7-7.4 4.6 12.4 3-8.6h3.2' fill='none' stroke='%23C9F158' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='27' cy='15.4' r='2.4' fill='%23F25A2B'/%3E%3C/svg%3E">
+<style>
+/* ============ Tokens & reset ============ */
+:root{
+  --paper:#F3EFE4;
+  --paper-deep:#EAE4D6;
+  --surface:#FFFCF5;
+  --surface-2:#F7F3E9;
+  --ink:#10231D;
+  --ink-2:#1C3A31;
+  --muted:#4D5F58;
+  --line:rgba(16,35,29,.14);
+  --line-strong:rgba(16,35,29,.28);
+  --accent:#F25A2B;
+  --accent-display:#E64A1B;
+  --accent-deep:#B8370F;
+  --accent-soft:#FBE4D8;
+  --lime:#C9F158;
+  --lime-soft:#E8F3CD;
+  --teal:#1E7B6A;
+  --teal-soft:#DCEDE7;
+  --gold:#D99A2B;
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,monospace;
+  --shadow-sm:0 1px 2px rgba(16,35,29,.05),0 16px 34px -22px rgba(16,35,29,.24);
+  --shadow-lg:0 30px 60px -24px rgba(16,35,29,.34),0 10px 22px -14px rgba(16,35,29,.18);
+  --section-gap:clamp(66px,8vw,104px);
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.6;
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:clip;
+}
+ul,ol{list-style:none;padding:0}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{display:block;max-width:100%}
+::selection{background:var(--lime);color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.proof-panel :focus-visible,.plan-featured :focus-visible,.site-footer :focus-visible{outline-color:var(--lime)}
+#product,#how-it-works,#integrations,#customers,#pricing,#faq,#trial{scroll-margin-top:92px}
+
+.container{width:100%;max-width:1260px;margin-inline:auto;padding-inline:clamp(20px,4vw,40px)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:12px;left:12px;z-index:300;padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--paper);font-weight:700;font-size:.9rem;text-decoration:none;transform:translateY(-180%);transition:transform .2s ease}
+.skip-link:focus{transform:none}
+
+/* ============ Shared ============ */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.76rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-2);margin-bottom:16px;line-height:1.3;
+}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--accent);flex:none}
+.h2{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(2.3rem,4.1vw,3.5rem);line-height:1.04;letter-spacing:-.022em;
+  color:var(--ink);text-wrap:balance;
+}
+.h2 em{font-style:italic;color:var(--accent-display)}
+.section-lead{font-size:1.02rem;line-height:1.68;color:var(--muted);max-width:38ch}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 22px;border-radius:999px;border:1.5px solid transparent;
+  font-family:var(--font-sans);font-size:.95rem;font-weight:700;letter-spacing:-.01em;line-height:1.15;
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:transform .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn svg{width:17px;height:17px;flex:none}
+.btn .arr{transition:transform .2s ease}
+.btn:hover .arr{transform:translateX(3px)}
+.btn-primary{background:var(--accent);color:#1A120C;box-shadow:0 10px 24px -12px rgba(196,60,17,.65),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-primary:hover{background:#FF6C3F;transform:translateY(-1px)}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:#1D3D33;transform:translateY(-1px)}
+.btn-lime{background:var(--lime);color:var(--ink);box-shadow:0 16px 30px -18px rgba(201,241,88,.5)}
+.btn-lime:hover{background:#D8FA79;transform:translateY(-1px)}
+.btn-outline-dark{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn-outline-dark:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px)}
+.btn-lg{padding:16px 26px;font-size:1rem}
+.btn-block{width:100%}
+.btn:active{transform:translateY(0)}
+.btn-quiet{
+  display:inline-flex;align-items:center;gap:10px;padding:8px 6px;border-radius:10px;
+  color:var(--ink);font-weight:700;font-size:.95rem;text-decoration:none;
+}
+.btn-quiet .play{
+  width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid var(--line-strong);
+  display:grid;place-items:center;transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+}
+.btn-quiet .play svg{width:15px;height:15px}
+.btn-quiet .quiet-text{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:rgba(16,35,29,.32);transition:color .2s ease,text-decoration-color .2s ease}
+.btn-quiet:hover{color:var(--accent-deep)}
+.btn-quiet:hover .play{background:var(--ink);border-color:var(--ink);color:var(--lime)}
+.btn-quiet:hover .quiet-text{text-decoration-color:var(--accent)}
+
+/* ============ Header ============ */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(243,239,228,.86);
+  -webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);
+  border-bottom:1px solid transparent;
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+.site-header.scrolled{border-bottom-color:var(--line);box-shadow:0 10px 30px -24px rgba(16,35,29,.35)}
+.nav{position:relative;display:flex;align-items:center;gap:12px;height:74px}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;flex:none;
+  text-decoration:none;color:var(--ink);font-weight:800;font-size:1.28rem;letter-spacing:-.035em;line-height:1;
+  border-radius:10px;
+}
+.brand-mark{width:34px;height:34px;flex:none}
+.nav-menu{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav-menu a:not(.btn){
+  display:block;padding:9px 14px;border-radius:999px;
+  font-size:.92rem;font-weight:650;color:var(--ink);text-decoration:none;
+  transition:background-color .2s ease;
+}
+.nav-menu a:not(.btn):hover{background:rgba(16,35,29,.07)}
+.nav-cta{flex:none;padding:10px 18px;font-size:.88rem}
+.cta-short{display:none}
+.menu-btn{
+  display:none;position:relative;width:44px;height:44px;flex:none;padding:0;
+  border-radius:50%;border:1px solid var(--line-strong);background:transparent;
+  align-items:center;justify-content:center;
+}
+.menu-btn span{position:absolute;left:50%;top:50%;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .22s ease}
+.menu-btn span:first-child{transform:translate(-50%,calc(-50% - 4px))}
+.menu-btn span:last-child{transform:translate(-50%,calc(-50% + 4px))}
+.menu-btn[aria-expanded="true"] span:first-child{transform:translate(-50%,-50%) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:last-child{transform:translate(-50%,-50%) rotate(-45deg)}
+
+/* ============ Hero ============ */
+.hero{position:relative;padding:clamp(44px,5.6vw,76px) 0 clamp(46px,5.6vw,70px);isolation:isolate}
+.hero::before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.8;
+  background-image:radial-gradient(rgba(16,35,29,.13) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 42%,rgba(0,0,0,.75) 100%);
+  mask-image:linear-gradient(90deg,transparent 42%,rgba(0,0,0,.75) 100%);
+}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(36px,4.4vw,64px);align-items:center}
+.hero-copy{position:relative;z-index:2}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;padding:6px 13px 6px 10px;margin-bottom:22px;
+  border-radius:999px;border:1px solid var(--line);background:rgba(255,252,245,.72);
+  font-size:.79rem;font-weight:700;letter-spacing:.005em;color:var(--ink);line-height:1.4;
+}
+.hero-badge .dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(30,123,106,.16)}
+.hero h1{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(2.75rem,3.95vw,3.85rem);line-height:1.01;letter-spacing:-.028em;
+  color:var(--ink);margin-bottom:22px;
+}
+.hero h1 em{font-style:italic;color:var(--accent-display)}
+.hero-lede{font-size:clamp(1rem,1.25vw,1.1rem);line-height:1.66;color:var(--muted);max-width:34rem;margin-bottom:26px;text-wrap:pretty}
+.hero-lede strong{color:var(--ink);font-weight:650}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:16px}
+.hero-meta{display:flex;flex-wrap:wrap;row-gap:4px;font-size:.8rem;font-weight:550;color:var(--muted);margin-bottom:26px}
+.hero-meta li{white-space:nowrap}
+.hero-meta li + li::before{content:"·";margin:0 9px;color:#85928C}
+.hero-proof{display:flex;align-items:center;gap:13px}
+.avatars{display:flex;padding-left:7px;flex:none}
+.avatars span{
+  width:32px;height:32px;margin-left:-7px;border-radius:50%;border:2px solid var(--paper);
+  display:grid;place-items:center;font-size:.6rem;font-weight:800;letter-spacing:.02em;line-height:1;
+}
+.avatars span:nth-child(1){background:var(--ink);color:var(--lime)}
+.avatars span:nth-child(2){background:var(--accent);color:#1A120C}
+.avatars span:nth-child(3){background:var(--teal-soft);color:#125749}
+.avatars span:nth-child(4){background:#F1DDB0;color:#5C440B}
+.proof-rating{display:flex;align-items:center;gap:7px;font-size:.78rem;line-height:1.2}
+.proof-rating .stars{color:#C77A08;font-size:.8rem;letter-spacing:1.5px;line-height:1}
+.proof-rating strong{font-weight:750;color:var(--ink)}
+.proof-rating .rating-src{color:var(--muted)}
+.proof-copy p{font-size:.8rem;line-height:1.4;color:var(--muted);margin-top:3px}
+
+/* --- Hero visual / dashboard --- */
+.hero-visual{position:relative;z-index:1;padding-bottom:66px;isolation:isolate}
+.hero-visual::after{
+  content:"";position:absolute;z-index:-2;top:2%;right:-16%;width:440px;height:440px;pointer-events:none;
+  background:radial-gradient(circle,rgba(201,241,88,.55),rgba(201,241,88,0) 68%);
+}
+.visual-backdrop{
+  position:absolute;z-index:-1;inset:22px -12px 50px 24px;border-radius:30px;
+  background:linear-gradient(150deg,#1E4237 0%,#0D1F1A 100%);
+  transform:rotate(2.3deg);box-shadow:0 30px 60px -34px rgba(16,35,29,.55);
+}
+.hero-spark{position:absolute;z-index:4;top:-10px;left:-16px;width:46px;height:46px;transform:rotate(-10deg);filter:drop-shadow(0 8px 12px rgba(16,35,29,.18))}
+.dash{
+  position:relative;z-index:2;padding:20px 20px 18px;border-radius:24px;
+  background:var(--surface);border:1px solid rgba(16,35,29,.12);
+  box-shadow:0 34px 68px -30px rgba(16,35,29,.48),0 12px 24px -16px rgba(16,35,29,.22);
+}
+.dash-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.dash-title{display:flex;align-items:center;gap:7px;min-width:0;font-size:.85rem;white-space:nowrap}
+.dash-mark{width:25px;height:25px;flex:none}
+.dash-title strong{font-weight:750;letter-spacing:-.015em}
+.dash-slash{color:#98A49F}
+.dash-ws{color:var(--muted);font-weight:550;overflow:hidden;text-overflow:ellipsis}
+.dash-controls{display:flex;align-items:center;gap:6px;flex:none}
+.dash-select{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;
+  border:1px solid var(--line);background:#FBF8F0;font-size:.7rem;font-weight:650;color:var(--ink);white-space:nowrap;
+}
+.dash-select svg{width:11px;height:11px;color:var(--muted)}
+.dash-live{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;
+  background:var(--teal-soft);color:#125749;font-size:.69rem;font-weight:750;white-space:nowrap;
+}
+.dash-live i{width:6px;height:6px;border-radius:50%;background:#18866F;animation:livePulse 2.4s ease-out infinite}
+.dash-label{display:block;font-size:.69rem;font-weight:700;letter-spacing:.055em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.dash-overview{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.dash-rev-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:5px 0 3px}
+.dash-revenue{font-family:var(--font-display);font-weight:400;font-size:2.35rem;line-height:1;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.delta{
+  display:inline-flex;align-items:center;gap:2px;padding:3px 7px;border-radius:999px;
+  background:var(--teal-soft);color:#125749;font-size:.69rem;font-weight:750;line-height:1.2;
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.dash-sub{display:block;font-size:.73rem;color:var(--muted);font-weight:500}
+.dash-legend{display:flex;gap:12px;padding-bottom:3px;font-size:.68rem;color:var(--muted);font-weight:550;white-space:nowrap}
+.dash-legend span{display:inline-flex;align-items:center;gap:5px}
+.dash-legend i{display:inline-block;width:14px;height:2px;border-radius:2px}
+.lg-now{background:var(--accent)}
+.lg-prev{height:0 !important;border-top:2px dashed rgba(16,35,29,.42);background:none}
+.chart{position:relative;margin-top:10px}
+.chart-canvas{position:relative;height:184px}
+.chart-canvas svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chart-marker{position:absolute;left:75.4%;top:27.4%;bottom:5.3%;border-left:1px dashed rgba(16,35,29,.3)}
+.chart-dot{
+  position:absolute;left:75.4%;top:27.4%;z-index:2;width:11px;height:11px;border-radius:50%;
+  background:var(--accent);border:2.5px solid var(--surface);transform:translate(-50%,-50%);
+  box-shadow:0 0 0 4px rgba(242,90,43,.17);
+}
+.chart-tip{
+  position:absolute;z-index:3;left:75.4%;top:-4px;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 10px 7px;border-radius:10px;
+  background:var(--ink);color:var(--paper);line-height:1.2;white-space:nowrap;
+  box-shadow:0 10px 20px -8px rgba(16,35,29,.45);
+}
+.chart-tip::after{content:"";position:absolute;left:50%;bottom:-3px;width:8px;height:8px;border-radius:1px;background:var(--ink);transform:translateX(-50%) rotate(45deg)}
+.chart-tip span{font-size:.6rem;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:rgba(243,239,228,.7)}
+.chart-tip strong{font-size:.78rem;font-weight:750;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.chart-x{display:flex;justify-content:space-between;padding-top:7px;font-size:.67rem;font-weight:550;color:var(--muted);font-variant-numeric:tabular-nums}
+.dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}
+.dash-stat{min-width:0;padding:10px 11px;border-radius:13px;background:#F8F4EA;border:1px solid rgba(16,35,29,.07)}
+.dash-stat .stat-line{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px}
+.dash-stat strong{font-size:.98rem;font-weight:750;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.dash-stat .delta{font-size:.61rem;padding:2px 5px;gap:1px}
+.dash-stat .dash-label{font-size:.61rem;letter-spacing:.05em}
+.pulse-note{display:flex;align-items:center;gap:9px;margin-top:13px;padding:10px 12px;border-radius:14px;background:#EDF5DA;border:1px solid rgba(16,35,29,.09)}
+.pulse-badge{flex:none;width:26px;height:26px;border-radius:9px;background:var(--ink);color:var(--lime);display:grid;place-items:center}
+.pulse-badge svg{width:14px;height:14px}
+.pulse-note p{flex:1;min-width:0;font-size:.78rem;line-height:1.45;color:var(--ink)}
+.pulse-note strong{font-weight:750}
+.pulse-arrow{flex:none;color:var(--accent-deep);font-weight:750;font-size:.95rem;line-height:1}
+.float-digest{
+  position:absolute;z-index:5;right:-8px;bottom:0;width:274px;display:flex;align-items:flex-start;gap:11px;
+  padding:13px 15px;border-radius:18px;background:var(--surface);border:1px solid var(--line);
+  box-shadow:0 24px 44px -22px rgba(16,35,29,.45),0 6px 14px -8px rgba(16,35,29,.2);
+  transform:rotate(-1.2deg);
+}
+.float-icon{flex:none;width:34px;height:34px;border-radius:11px;background:var(--lime);color:var(--ink);display:grid;place-items:center}
+.float-icon svg{width:18px;height:18px}
+.float-label{display:block;font-size:.66rem;font-weight:750;letter-spacing:.055em;text-transform:uppercase;color:var(--accent-deep);line-height:1.3;margin-bottom:3px}
+.float-digest p{font-size:.81rem;line-height:1.45;color:var(--ink)}
+.float-digest strong{font-weight:750}
+
+/* ============ Logo strip ============ */
+.logo-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,252,245,.35);padding:25px 0}
+.logo-row{display:flex;align-items:center;gap:20px 36px;flex-wrap:wrap}
+.logo-label{flex:none;font-size:.72rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.logo-list{display:flex;align-items:center;justify-content:space-between;flex:1;flex-wrap:wrap;gap:14px 30px}
+.logo-list li{color:var(--ink);opacity:.72;white-space:nowrap;line-height:1.2;transition:opacity .2s ease}
+.logo-list li:hover{opacity:1}
+.logo-serif{font-family:var(--font-display);font-style:italic;font-weight:700;font-size:1.3rem;letter-spacing:-.01em}
+.logo-tracked{font-size:.83rem;font-weight:800;letter-spacing:.17em}
+.logo-bold{font-size:.95rem;font-weight:800;letter-spacing:.035em}
+.logo-regular{font-family:var(--font-display);font-weight:400;font-size:1.3rem;letter-spacing:.005em}
+.logo-sans{font-size:1.13rem;font-weight:650;letter-spacing:-.035em}
+.logo-caps{font-family:var(--font-display);font-size:1.14rem;font-weight:700;letter-spacing:.09em}
+
+/* ============ Features ============ */
+.features{padding:clamp(66px,8vw,104px) 0 clamp(48px,6vw,76px)}
+.section-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.78fr);gap:clamp(28px,6vw,88px);align-items:end;margin-bottom:clamp(32px,4vw,48px)}
+.section-head .h2{margin-bottom:0}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.span-7{grid-column:span 7}
+.span-5{grid-column:span 5}
+.span-4{grid-column:span 4}
+.feature{
+  position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;
+  padding:clamp(22px,2.5vw,32px);border-radius:26px;background:var(--surface);border:1px solid var(--line);
+  transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease;
+}
+@media (hover:hover){
+  .feature:hover{border-color:var(--line-strong);box-shadow:var(--shadow-sm);transform:translateY(-2px)}
+}
+.feature h3{font-size:clamp(1.18rem,1.55vw,1.38rem);font-weight:750;line-height:1.25;letter-spacing:-.025em;color:var(--ink);margin-bottom:10px}
+.feature > p{font-size:.95rem;line-height:1.62;color:var(--muted);margin-bottom:22px}
+.feature-visual{margin-top:auto}
+
+/* Channel card */
+.channels{padding:18px 18px 14px;border-radius:18px;background:var(--surface-2);border:1px solid rgba(16,35,29,.08)}
+.channels-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:.79rem;font-weight:750;color:var(--ink)}
+.channels-head span:last-child{font-weight:600;color:var(--muted);font-size:.74rem}
+.channel-row{display:grid;grid-template-columns:minmax(106px,128px) minmax(0,1fr) 64px;align-items:center;gap:12px;padding:7px 0}
+.channel-name{display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:600;color:var(--ink);white-space:nowrap}
+.channel-name i{width:8px;height:8px;flex:none;border-radius:50%}
+.channel-track{height:8px;border-radius:99px;background:rgba(16,35,29,.08);overflow:hidden}
+.channel-track span{display:block;height:100%;border-radius:inherit}
+.channel-val{display:flex;flex-direction:column;align-items:flex-end;line-height:1.3;font-variant-numeric:tabular-nums}
+.channel-val strong{font-size:.82rem;font-weight:750}
+.channel-val small{font-size:.69rem;font-weight:500;color:var(--muted)}
+
+/* Insight card */
+.insights{display:grid;gap:8px}
+.insight{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border-radius:14px;background:var(--surface-2);border:1px solid rgba(16,35,29,.07)}
+.insight-icon{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center}
+.insight-icon svg{width:16px;height:16px}
+.insight-icon.lime{background:var(--lime);color:var(--ink)}
+.insight-icon.peach{background:var(--accent-soft);color:var(--accent-deep)}
+.insight-icon.mint{background:var(--teal-soft);color:#176555}
+.insight-body{min-width:0}
+.insight-body p{font-size:.86rem;line-height:1.45;font-weight:500;color:var(--ink)}
+.insight-body strong{font-weight:750}
+.insight-body > span{display:block;margin-top:4px;font-size:.69rem;font-weight:600;letter-spacing:.01em;color:var(--muted)}
+
+/* Digest card visual */
+.digest{padding:15px;border-radius:18px;background:var(--surface-2);border:1px solid rgba(16,35,29,.08)}
+.digest-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:.78rem;font-weight:750;line-height:1.2}
+.digest-mark{width:24px;height:24px;flex:none;border-radius:8px;background:var(--ink);color:var(--lime);display:grid;place-items:center}
+.digest-mark svg{width:13px;height:13px}
+.digest-time{margin-left:auto;font-size:.71rem;font-weight:600;color:var(--muted)}
+.digest-card{padding:13px 14px;border-radius:13px;background:var(--surface);border:1px solid rgba(16,35,29,.08);box-shadow:0 6px 16px -12px rgba(16,35,29,.18)}
+.digest-hi{font-family:var(--font-display);font-weight:400;font-size:1.06rem;letter-spacing:-.01em;line-height:1.25;margin-bottom:5px}
+.digest-text{font-size:.82rem;line-height:1.5;color:#3E5148}
+.digest-text strong{color:var(--ink);font-weight:750}
+.digest-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:11px;font-size:.69rem;font-weight:650}
+.digest-chip{padding:4px 8px;border-radius:999px;background:var(--lime);color:var(--ink);font-weight:750;line-height:1.3}
+.digest-link{color:var(--accent-deep);font-weight:750}
+
+/* Alert card visual */
+.alert{padding:16px;border-radius:18px;background:#FBE7DC;border:1px solid rgba(196,60,17,.14)}
+.alert-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:.7rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-deep);line-height:1.2}
+.alert-dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--accent);animation:alertPulse 2.6s ease-out infinite}
+.alert-time{margin-left:auto;font-size:.68rem;font-weight:600;letter-spacing:0;text-transform:none;color:#744F41}
+.alert-title{font-size:.96rem;font-weight:750;line-height:1.35;letter-spacing:-.015em;color:var(--ink);margin-bottom:6px}
+.alert-text{font-size:.83rem;line-height:1.5;color:#5C4237}
+.alert-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;font-size:.71rem;font-weight:700}
+.alert-action{color:var(--accent-deep)}
+.alert-pill{padding:4px 9px;border-radius:999px;background:rgba(255,253,248,.72);border:1px solid rgba(196,60,17,.16);color:#5C4237;font-weight:650}
+
+/* Report card visual */
+.report{padding:16px;border-radius:18px;background:var(--surface-2);border:1px solid rgba(16,35,29,.08)}
+.report-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:11px}
+.report-kicker{display:block;margin-bottom:2px;font-size:.67rem;font-weight:750;letter-spacing:.085em;text-transform:uppercase;color:var(--accent-deep);line-height:1.3}
+.report-head strong{display:block;font-size:.95rem;font-weight:750;letter-spacing:-.015em;line-height:1.25}
+.report-badge{padding:3px 6px;border-radius:6px;border:1px solid rgba(16,35,29,.25);font-family:var(--font-mono);font-size:.63rem;font-weight:700;color:var(--muted);line-height:1.4}
+.report-rows{padding:4px 13px;border-radius:13px;background:var(--surface);border:1px solid rgba(16,35,29,.08)}
+.report-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;gap:7px;padding:9px 0}
+.report-row + .report-row{border-top:1px dashed rgba(16,35,29,.15)}
+.report-row span{font-size:.76rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.report-row strong{font-size:.85rem;font-weight:750;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.report-row em{font-style:normal;font-size:.66rem;font-weight:750;padding:2px 6px;border-radius:999px;background:var(--teal-soft);color:#125749;white-space:nowrap;line-height:1.4}
+.report-foot{display:flex;align-items:center;gap:10px;margin-top:12px}
+.stack{display:flex}
+.stack span{width:24px;height:24px;margin-left:-5px;border-radius:50%;border:2px solid var(--surface-2);display:grid;place-items:center;font-size:.56rem;font-weight:800;line-height:1}
+.stack span:first-child{margin-left:0;background:var(--ink);color:var(--paper)}
+.stack span:nth-child(2){background:var(--accent-soft);color:var(--accent-deep)}
+.stack span:nth-child(3){background:var(--lime);color:var(--ink)}
+.report-note{font-size:.71rem;font-weight:600;color:var(--muted);line-height:1.3}
+
+/* Integrations */
+.integrations{margin-top:46px;padding-top:34px;border-top:1px solid var(--line);text-align:center}
+.int-label{font-size:.75rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;line-height:1.4}
+.int-list{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.int-list li{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 13px 6px 8px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);font-size:.83rem;font-weight:650;color:var(--ink);line-height:1.3;
+  box-shadow:0 1px 0 rgba(16,35,29,.04);
+}
+.int-mark{
+  width:22px;height:22px;flex:none;border-radius:7px;display:grid;place-items:center;
+  background:var(--m,var(--ink));color:var(--t,#fff);font-size:.57rem;font-weight:800;letter-spacing:-.02em;line-height:1;
+}
+.int-note{margin-top:18px;font-size:.82rem;line-height:1.55;color:var(--muted)}
+.int-note a{color:var(--ink);font-weight:650;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.int-note a:hover{color:var(--accent-deep)}
+
+/* ============ Setup / How it works ============ */
+.setup{padding:0 0 var(--section-gap)}
+.setup-panel{
+  position:relative;overflow:hidden;padding:clamp(26px,4.6vw,56px);border-radius:32px;
+  background:#E4EFCB;border:1px solid rgba(16,35,29,.12);
+}
+.setup-panel::after{
+  content:"";position:absolute;right:-90px;top:-110px;width:300px;height:300px;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(16,35,29,.13);box-shadow:0 0 0 32px rgba(16,35,29,.038),0 0 0 64px rgba(16,35,29,.027);
+}
+.setup-head{
+  position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.74fr);
+  gap:clamp(22px,5vw,64px);align-items:end;margin-bottom:clamp(28px,3.6vw,42px);
+}
+.setup-head .h2{max-width:12em}
+.setup-head .section-lead{color:#35483F;max-width:36ch}
+.steps{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(16,35,29,.18)}
+.step{padding:26px 30px 0 0}
+.step + .step{padding-left:30px;border-left:1px solid rgba(16,35,29,.16)}
+.step:last-child{padding-right:0}
+.step-num{
+  display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-bottom:15px;
+  border-radius:50%;border:1px solid rgba(16,35,29,.28);background:rgba(255,253,248,.35);
+  font-family:var(--font-display);font-style:italic;font-size:1.35rem;line-height:1;color:var(--accent-deep);
+}
+.step h3{font-size:1.12rem;font-weight:750;line-height:1.3;letter-spacing:-.02em;color:var(--ink);margin-bottom:8px}
+.step p{font-size:.93rem;line-height:1.64;color:#35483F}
+
+/* ============ Proof / testimonial ============ */
+.proof{padding:0 0 var(--section-gap)}
+.proof-panel{
+  position:relative;overflow:hidden;isolation:isolate;padding:clamp(26px,5vw,64px);border-radius:32px;color:var(--paper);
+  background:
+    radial-gradient(820px 420px at 100% 0%,rgba(242,90,43,.24),transparent 62%),
+    radial-gradient(680px 400px at 0% 100%,rgba(201,241,88,.11),transparent 62%),
+    var(--ink);
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr);gap:clamp(30px,5vw,64px);align-items:start;
+}
+.proof-panel::before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(243,239,228,.16) 1px,transparent 1.2px);background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(135deg,transparent 35%,#000 100%);
+  mask-image:linear-gradient(135deg,transparent 35%,#000 100%);
+}
+.proof .eyebrow{color:var(--lime)}
+.proof .eyebrow::before{background:var(--lime)}
+.proof blockquote{
+  font-family:var(--font-display);font-weight:400;font-size:clamp(1.45rem,2.5vw,2.25rem);
+  line-height:1.28;letter-spacing:-.012em;color:var(--paper);margin-bottom:30px;text-wrap:pretty;
+}
+.proof blockquote em{font-style:italic;color:var(--lime)}
+.quote-person{display:flex;align-items:center;gap:13px}
+.quote-avatar{width:46px;height:46px;flex:none;border-radius:50%;background:var(--accent);color:#1A120C;display:grid;place-items:center;font-size:.76rem;font-weight:800;letter-spacing:.02em}
+.quote-meta strong{display:block;font-size:.94rem;font-weight:750;line-height:1.35}
+.quote-meta span{display:block;margin-top:2px;font-size:.82rem;line-height:1.4;color:rgba(243,239,228,.68)}
+.proof-side{border-left:1px solid rgba(243,239,228,.16);padding-left:clamp(24px,4vw,48px)}
+.stat{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid rgba(243,239,228,.14)}
+.stat strong{display:block;margin-bottom:5px;font-family:var(--font-display);font-weight:400;font-size:clamp(2.1rem,3.1vw,2.85rem);line-height:1;letter-spacing:-.02em;color:var(--lime)}
+.stat span{display:block;max-width:25ch;font-size:.86rem;line-height:1.48;color:rgba(243,239,228,.72)}
+.proof-foot{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:.79rem;line-height:1.4;color:rgba(243,239,228,.72)}
+.proof-foot .stars{color:#F4C152;font-size:.85rem;letter-spacing:2px;line-height:1}
+
+/* ============ Pricing ============ */
+.pricing{padding:0 0 var(--section-gap)}
+.pricing-head{display:flex;flex-direction:column;align-items:center;max-width:740px;margin:0 auto 32px;text-align:center}
+.pricing-head .h2{margin-bottom:16px}
+.pricing-head .section-lead{max-width:60ch;text-align:center}
+.billing-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:34px}
+.billing-toggle{
+  display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;
+  background:#E7E1D3;border:1px solid rgba(16,35,29,.09);
+}
+.bill-btn{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 17px;border:0;border-radius:999px;
+  background:transparent;color:var(--ink);font-size:.86rem;font-weight:700;letter-spacing:-.005em;line-height:1.3;
+  white-space:nowrap;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease;
+}
+.bill-btn:hover{background:rgba(255,252,245,.6)}
+.bill-btn.is-active{background:var(--ink);color:var(--paper);box-shadow:0 6px 14px -8px rgba(16,35,29,.5)}
+.bill-btn.is-active:hover{background:var(--ink)}
+.save-pill{padding:2px 7px;border-radius:999px;background:var(--lime);color:var(--ink);font-size:.65rem;font-weight:800;letter-spacing:.01em;line-height:1.45}
+.billing-status{font-size:.79rem;line-height:1.45;color:var(--muted);text-align:center}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;max-width:1120px;margin:0 auto}
+.plan{
+  display:flex;flex-direction:column;min-width:0;padding:clamp(24px,2.6vw,34px);
+  border-radius:28px;background:var(--surface);border:1px solid var(--line);
+}
+.plan-badge{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;padding:5px 11px;
+  border-radius:999px;border:1px solid var(--line-strong);font-size:.67rem;font-weight:750;
+  letter-spacing:.055em;text-transform:uppercase;line-height:1.4;color:var(--muted);
+}
+.plan-badge svg{width:12px;height:12px}
+.plan h3{font-family:var(--font-display);font-weight:400;font-size:1.85rem;line-height:1.05;letter-spacing:-.015em;margin-bottom:7px}
+.plan-desc{min-height:2.9em;margin-bottom:20px;font-size:.9rem;line-height:1.56;color:var(--muted)}
+.plan-price{display:flex;align-items:baseline;gap:2px;line-height:1}
+.plan-currency{font-family:var(--font-display);font-size:1.5rem;font-weight:400;align-self:flex-start;margin-top:3px}
+.plan-amount{font-family:var(--font-display);font-weight:400;font-size:clamp(3rem,4vw,3.75rem);line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.plan-per{margin-left:3px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.plan-bill-detail{min-height:1.5em;margin:9px 0 22px;font-size:.77rem;line-height:1.5;color:var(--muted)}
+.plan .btn{width:100%}
+.plan-trial{margin:9px 0 22px;font-size:.74rem;font-weight:550;line-height:1.4;text-align:center;color:var(--muted)}
+.plan-rule{height:1px;margin:0 0 18px;background:var(--line)}
+.plan-includes{margin-bottom:13px;font-size:.78rem;font-weight:750;letter-spacing:-.005em;color:var(--ink);line-height:1.4}
+.plan-features{display:grid;gap:11px}
+.plan-features li{display:flex;align-items:flex-start;gap:10px;font-size:.89rem;line-height:1.48;color:#31443D}
+.plan-features .check{flex:none;width:19px;height:19px;margin-top:1px;border-radius:50%;display:grid;place-items:center;background:var(--lime-soft);color:var(--ink)}
+.plan-features .check svg{width:11px;height:11px}
+.plan-featured{
+  position:relative;margin-top:-14px;margin-bottom:-14px;color:var(--paper);border-color:var(--ink);
+  background:radial-gradient(460px 260px at 100% 0%,rgba(242,90,43,.34),transparent 68%),var(--ink);
+  box-shadow:0 30px 60px -30px rgba(16,35,29,.6);
+}
+.plan-featured .plan-badge{border-color:transparent;background:var(--lime);color:var(--ink)}
+.plan-featured .plan-desc,.plan-featured .plan-per,.plan-featured .plan-bill-detail,.plan-featured .plan-trial{color:rgba(243,239,228,.7)}
+.plan-featured .plan-includes{color:var(--lime)}
+.plan-featured .plan-rule{background:rgba(243,239,228,.16)}
+.plan-featured .plan-features li{color:rgba(243,239,228,.9)}
+.plan-featured .plan-features .check{background:rgba(201,241,88,.16);color:var(--lime)}
+.plans-note{max-width:640px;margin:32px auto 0;text-align:center;font-size:.82rem;line-height:1.6;color:var(--muted)}
+
+/* ============ FAQ ============ */
+.faq{padding:0 0 var(--section-gap)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:start}
+.faq-intro .h2{margin-bottom:16px}
+.faq-intro p{max-width:33ch;font-size:.97rem;line-height:1.68;color:var(--muted)}
+.faq-intro a{color:var(--ink);font-weight:650;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.faq-intro a:hover{color:var(--accent-deep)}
+.faq-list{border-top:1px solid var(--line-strong)}
+.faq-item{border-bottom:1px solid var(--line-strong)}
+.faq-item summary{
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:21px 0;cursor:pointer;color:var(--ink);
+  font-size:clamp(1rem,1.25vw,1.1rem);font-weight:700;letter-spacing:-.018em;line-height:1.35;
+  transition:color .2s ease;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:var(--accent-deep)}
+.faq-item summary:focus-visible{outline-offset:4px}
+.faq-icon{
+  position:relative;flex:none;width:30px;height:30px;border-radius:50%;
+  border:1px solid var(--line-strong);
+  transition:transform .25s ease,background-color .25s ease,border-color .25s ease;
+}
+.faq-icon::before,.faq-icon::after{
+  content:"";position:absolute;left:50%;top:50%;width:11px;height:1.7px;border-radius:2px;
+  background:var(--ink);transform:translate(-50%,-50%);transition:background-color .2s ease;
+}
+.faq-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-item[open] .faq-icon{transform:rotate(45deg);background:var(--ink);border-color:var(--ink)}
+.faq-item[open] .faq-icon::before,.faq-item[open] .faq-icon::after{background:var(--lime)}
+.faq-answer{max-width:64ch;padding:0 46px 23px 0;font-size:.95rem;line-height:1.68;color:var(--muted)}
+
+/* ============ Trial CTA ============ */
+.trial{padding:0 0 var(--section-gap)}
+.trial-panel{
+  position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(30px,5vw,64px);align-items:center;padding:clamp(24px,4.6vw,60px);border-radius:32px;
+  background:var(--accent);color:var(--ink);box-shadow:0 30px 60px -34px rgba(196,60,17,.55);
+}
+.trial-panel::before{
+  content:"";position:absolute;top:-130px;right:-90px;width:340px;height:340px;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(16,35,29,.14);box-shadow:0 0 0 34px rgba(16,35,29,.045),0 0 0 68px rgba(16,35,29,.03);
+}
+.trial-wave{position:absolute;left:0;right:0;bottom:-6px;width:100%;height:160px;opacity:.22;pointer-events:none;color:var(--ink)}
+.trial-copy,.trial-form{position:relative;z-index:1}
+.trial .eyebrow{color:var(--ink);margin-bottom:14px}
+.trial .eyebrow::before{background:var(--ink)}
+.trial h2{
+  max-width:12em;margin-bottom:16px;font-family:var(--font-display);font-weight:400;
+  font-size:clamp(2.05rem,3.6vw,3.25rem);line-height:1.04;letter-spacing:-.025em;color:var(--ink);text-wrap:balance;
+}
+.trial h2 em{font-style:italic;color:#FFF7E8}
+.trial-lede{max-width:36rem;margin-bottom:20px;font-size:1rem;line-height:1.62;font-weight:500;color:var(--ink)}
+.trial-list{display:grid;gap:9px}
+.trial-list li{display:flex;align-items:flex-start;gap:9px;font-size:.89rem;font-weight:650;line-height:1.42;color:var(--ink)}
+.trial-list .check{flex:none;width:20px;height:20px;margin-top:0;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center}
+.trial-list .check svg{width:11px;height:11px}
+.trial-form{
+  padding:clamp(20px,2.5vw,30px);border-radius:24px;background:var(--surface);color:var(--ink);
+  border:1px solid rgba(16,35,29,.1);box-shadow:0 28px 50px -22px rgba(16,35,29,.42);
+}
+.form-kicker{display:block;margin-bottom:6px;font-size:.67rem;font-weight:750;letter-spacing:.085em;text-transform:uppercase;color:var(--accent-deep);line-height:1.4}
+.trial-form h3{font-family:var(--font-display);font-weight:400;font-size:clamp(1.45rem,1.8vw,1.7rem);line-height:1.15;letter-spacing:-.015em;margin-bottom:18px}
+.field{margin-bottom:14px}
+.field label{display:block;margin-bottom:6px;font-size:.78rem;font-weight:700;line-height:1.3;color:var(--ink)}
+.field input,.field select{
+  width:100%;height:46px;padding:0 13px;border-radius:12px;border:1.5px solid rgba(16,35,29,.24);
+  background:#FFFDF8;color:var(--ink);font-size:.92rem;font-weight:550;
+  appearance:none;-webkit-appearance:none;transition:border-color .2s ease,box-shadow .2s ease;
+}
+.field input::placeholder{color:#5F6E68;opacity:1}
+.field input:focus-visible,.field select:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 3.5px rgba(16,35,29,.15)}
+.select-wrap{position:relative}
+.select-wrap svg{position:absolute;right:13px;top:50%;width:15px;height:15px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.trial-form .btn{height:48px;margin-top:4px;padding:0 18px}
+.trial-form .btn[disabled]{opacity:.68;cursor:default;transform:none;box-shadow:none}
+.trial-form .btn[disabled] svg{display:none}
+.form-note{margin-top:10px;font-size:.74rem;line-height:1.5;color:var(--muted);text-align:center}
+.form-success{display:flex;align-items:flex-start;gap:10px;margin-top:13px;padding:12px 13px;border-radius:14px;background:var(--lime-soft);border:1px solid rgba(16,35,29,.16);color:var(--ink)}
+.form-success[hidden]{display:none}
+.form-success svg{flex:none;width:20px;height:20px;margin-top:1px;color:var(--ink)}
+.form-success strong{display:block;margin-bottom:2px;font-size:.86rem;font-weight:750;line-height:1.35}
+.form-success p{font-size:.8rem;line-height:1.5;color:#31443D}
+
+/* ============ Footer ============ */
+.site-footer{padding:clamp(48px,6vw,72px) 0 26px;background:var(--ink);color:var(--paper)}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.footer-brand .brand{color:var(--paper);margin-bottom:16px}
+.footer-brand p{max-width:34ch;font-size:.9rem;line-height:1.65;color:rgba(243,239,228,.68)}
+.footer-status{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:.77rem;font-weight:600;color:rgba(243,239,228,.74)}
+.status-dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(201,241,88,.15)}
+.footer-col h4{margin-bottom:15px;font-size:.71rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,239,228,.58);line-height:1.4}
+.footer-col ul{display:grid;gap:10px}
+.footer-col a{font-size:.9rem;color:rgba(243,239,228,.86);text-decoration:none;transition:color .2s ease}
+.footer-col a:hover{color:var(--lime)}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;
+  margin-top:clamp(36px,5vw,54px);padding-top:22px;border-top:1px solid rgba(243,239,228,.14);
+  font-size:.78rem;line-height:1.5;color:rgba(243,239,228,.62);
+}
+.footer-bottom a{color:rgba(243,239,228,.88);font-weight:600;text-decoration:none}
+.footer-bottom a:hover{color:var(--lime)}
+
+/* ============ Animations ============ */
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(24,134,111,.5)}70%{box-shadow:0 0 0 6px rgba(24,134,111,0)}100%{box-shadow:0 0 0 0 rgba(24,134,111,0)}}
+@keyframes alertPulse{0%{box-shadow:0 0 0 0 rgba(242,90,43,.5)}70%{box-shadow:0 0 0 6px rgba(242,90,43,0)}100%{box-shadow:0 0 0 0 rgba(242,90,43,0)}}
+
+/* ============ Responsive ============ */
+@media (max-width:1080px){
+  .hero-visual::after{right:-8%;width:360px;height:360px}
+}
+@media (max-width:1000px){
+  .hero{padding-top:42px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:46px}
+  .hero-copy{max-width:740px}
+  .hero h1{font-size:clamp(2.75rem,7.2vw,4.15rem)}
+  .hero-visual{width:100%;max-width:650px;margin-inline:auto;padding-bottom:0}
+  .visual-backdrop{inset:16px -8px 14px 18px;border-radius:26px}
+  .float-digest{position:relative;right:auto;bottom:auto;width:min(100%,330px);margin:14px 0 0 auto;transform:none}
+  .hero-spark{top:-10px;left:-7px;width:38px;height:38px}
+}
+@media (max-width:980px){
+  .section-head{grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+  .section-lead{max-width:58ch}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .span-7,.span-5{grid-column:span 2}
+  .span-4{grid-column:span 1}
+  .span-4:last-child{grid-column:span 2}
+  .span-4:last-child .report{max-width:480px}
+  .setup-head{grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+  .setup-head .h2{max-width:14em}
+  .setup-head .section-lead{max-width:52ch}
+  .proof-panel{grid-template-columns:minmax(0,1fr);gap:30px}
+  .proof-side{border-left:0;border-top:1px solid rgba(243,239,228,.16);padding-left:0;padding-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px}
+  .stat{padding-bottom:0;margin-bottom:0;border-bottom:0}
+  .proof-foot{grid-column:1 / -1;padding-top:18px;border-top:1px solid rgba(243,239,228,.14)}
+}
+@media (max-width:940px){
+  .pricing-grid{grid-template-columns:minmax(0,540px);justify-content:center}
+  .plan-featured{margin-top:0;margin-bottom:0}
+  .faq-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .faq-intro p{max-width:52ch}
+  .trial-panel{grid-template-columns:minmax(0,1fr);gap:30px}
+  .trial h2{max-width:15em}
+}
+@media (max-width:900px){
+  .menu-btn{display:inline-flex}
+  .nav{height:68px;gap:8px}
+  .nav-cta{margin-left:auto;padding:10px 16px;font-size:.86rem}
+  .nav-menu{
+    display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:120;
+    margin:0;padding:10px;flex-direction:column;align-items:stretch;gap:2px;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);
+  }
+  .nav-menu.is-open{display:flex}
+  .nav-menu a:not(.btn){padding:13px 14px;border-radius:12px;font-size:1rem;font-weight:650}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step{padding:22px 0 0}
+  .step + .step{padding-left:0;border-left:0;border-top:1px solid rgba(16,35,29,.16);margin-top:22px}
+  .step:first-child{padding-top:24px}
+  .step-num{width:36px;height:36px;font-size:1.2rem;margin-bottom:12px}
+}
+@media (max-width:800px){
+  .bento{grid-template-columns:minmax(0,1fr)}
+  .span-7,.span-5,.span-4,.span-4:last-child{grid-column:auto}
+  .span-4:last-child .report{max-width:none}
+  .logo-row{flex-direction:column;gap:16px}
+  .logo-list{justify-content:center;gap:12px 26px;width:100%}
+  .proof-side{grid-template-columns:minmax(0,1fr);gap:20px}
+  .stat{padding-bottom:18px;border-bottom:1px solid rgba(243,239,228,.14)}
+  .proof-foot{padding-top:2px;border-top:0}
+  .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 28px}
+  .footer-brand{grid-column:1 / -1}
+}
+@media (max-width:560px){
+  .brand{font-size:1.18rem;gap:8px}
+  .brand-mark{width:31px;height:31px}
+  .cta-long{display:none}
+  .cta-short{display:inline}
+  .nav-cta{padding:9px 15px;font-size:.84rem}
+  .menu-btn{width:42px;height:42px}
+  .hero{padding-top:34px}
+  .hero-grid{gap:36px}
+  .hero h1{font-size:clamp(2.25rem,10vw,2.9rem)}
+  .hero-lede{font-size:1rem}
+  .hero-actions{gap:10px}
+  .hero-actions .btn-primary{width:100%}
+  .hero-actions .btn-quiet{padding-left:2px}
+  .hero-meta{font-size:.77rem}
+  .hero-proof{align-items:flex-start;gap:11px}
+  .avatars span{width:29px;height:29px;font-size:.55rem}
+  .proof-rating{flex-wrap:wrap;row-gap:2px}
+  .dash{padding:16px 15px 15px;border-radius:20px}
+  .visual-backdrop{inset:12px -4px 12px 12px;border-radius:22px}
+  .dash-ws,.dash-slash{display:none}
+  .dash-revenue{font-size:1.95rem}
+  .dash-legend{display:none}
+  .chart-canvas{height:160px}
+  .chart-tip{top:-6px}
+  .chart-x{font-size:.62rem}
+  .dash-stats{gap:7px}
+  .dash-stat{padding:9px 8px}
+  .dash-stat strong{font-size:.9rem}
+  .pulse-note{padding:9px 10px;gap:8px}
+  .pulse-note p{font-size:.75rem}
+  .float-digest{width:100%;padding:12px 13px}
+  .logo-list{gap:11px 22px}
+  .logo-list li{font-size:1.02rem}
+  .logo-serif,.logo-regular{font-size:1.16rem}
+  .logo-tracked{font-size:.74rem}
+  .logo-caps{font-size:1.02rem}
+  .logo-bold{font-size:.86rem}
+  .logo-sans{font-size:1.02rem}
+  .h2{font-size:clamp(2.05rem,9vw,2.7rem)}
+  .feature{padding:22px 20px;border-radius:22px}
+  .channel-row{grid-template-columns:94px minmax(0,1fr) 56px;gap:8px}
+  .channel-name{font-size:.78rem;gap:6px}
+  .channel-val strong{font-size:.78rem}
+  .channel-val small{font-size:.65rem}
+  .channels{padding:15px 14px 12px}
+  .report-row span{font-size:.72rem}
+  .report-row strong{font-size:.8rem}
+  .report-row em{font-size:.62rem;padding:2px 5px}
+  .report-rows{padding:4px 11px}
+  .step{padding-top:20px}
+  .setup-panel::after{right:-160px;top:-140px}
+  .proof-panel{padding:26px 22px;border-radius:26px}
+  .pricing-head{margin-bottom:24px}
+  .billing-wrap{margin-bottom:28px}
+  .bill-btn{padding:8px 13px;font-size:.81rem}
+  .plan{padding:24px 22px;border-radius:24px}
+  .faq-answer{padding-right:0}
+  .faq-item summary{padding:18px 0;gap:12px}
+  .trial-panel{padding:24px 20px;border-radius:26px}
+  .trial-form{padding:20px 18px;border-radius:20px}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media (max-width:380px){
+  .hero-meta li + li::before{margin:0 6px}
+  .dash{padding:14px 12px}
+  .dash-select{padding:4px 7px;font-size:.65rem}
+  .dash-live{padding:4px 7px;font-size:.65rem}
+  .dash-title{font-size:.8rem}
+  .trial-panel{padding:22px 16px}
+  .trial-form{padding:18px 15px}
+  .proof-panel{padding:24px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ Header ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="PulseBoard home">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+          <rect width="34" height="34" rx="10" fill="#10231D"/>
+          <path d="M6.5 19h5l2.7-7.4 4.6 12.4 3-8.6h3.2" fill="none" stroke="#C9F158" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="27" cy="15.4" r="2.4" fill="#F25A2B"/>
+        </svg>
+        <span>PulseBoard</span>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#product">What it does</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <a class="btn btn-dark nav-cta" href="#trial">
+        <span class="cta-long">Start free trial</span>
+        <span class="cta-short">Start free</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="navMenu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ Hero ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="hero-badge"><span class="dot" aria-hidden="true"></span>Analytics made for small businesses</span>
+        <h1 id="hero-title">Know what’s working.<br><em>Before lunch.</em></h1>
+        <p class="hero-lede">PulseBoard brings your sales, traffic, and customer data into one calm dashboard — then tells you <strong>what changed</strong>, why it matters, and <strong>what to do next</strong>. Built for owners, not analysts.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#trial">Start free 14-day trial
+            <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn-quiet" href="#product">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+            <span class="quiet-text">See how it works</span>
+          </a>
+        </div>
+
+        <ul class="hero-meta" aria-label="Trial details">
+          <li>No credit card</li>
+          <li>4-minute setup</li>
+          <li>Cancel anytime</li>
+        </ul>
+
+        <div class="hero-proof">
+          <div class="avatars" aria-hidden="true"><span>MO</span><span>DR</span><span>JP</span><span>AL</span></div>
+          <div class="proof-copy">
+            <div class="proof-rating">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <strong>4.9/5</strong><span class="rating-src">from 380+ owners</span>
+            </div>
+            <p>Trusted by 2,400+ shops, studios &amp; cafés</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-backdrop" aria-hidden="true"></div>
+        <svg class="hero-spark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M24 2c1.7 12.5 7.5 18.3 20 20-12.5 1.7-18.3 7.5-20 20-1.7-12.5-7.5-18.3-20-20 12.5-1.7 18.3-7.5 20-20Z" fill="#F25A2B"/>
+        </svg>
+
+        <div class="dash" role="img" aria-label="PulseBoard dashboard preview for Marlow Coffee. Net revenue over the last 30 days is $48,290, up 24.8% from $38,690. Orders are 1,284, up 18.2%. Average order value is $37.60, up 2.4%. Returning customers are 32.1%, up 6.1 points. A Pulse insight reads: repeat orders are up 22%, your Tuesday email is working.">
+          <div class="dash-head">
+            <div class="dash-title">
+              <svg class="dash-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#10231D"/><path d="M6.5 19h5l2.7-7.4 4.6 12.4 3-8.6h3.2" fill="none" stroke="#C9F158" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="15.4" r="2.4" fill="#F25A2B"/></svg>
+              <strong>Overview</strong>
+              <span class="dash-slash">/</span>
+              <span class="dash-ws">Marlow Coffee</span>
+            </div>
+            <div class="dash-controls">
+              <span class="dash-select">Last 30 days
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+              <span class="dash-live"><i></i>Live</span>
+            </div>
+          </div>
+
+          <div class="dash-overview">
+            <div>
+              <span class="dash-label">Net revenue</span>
+              <div class="dash-rev-row">
+                <span class="dash-revenue">$48,290</span>
+                <span class="delta">↑ 24.8%</span>
+              </div>
+              <span class="dash-sub">vs. $38,690 last period</span>
+            </div>
+            <div class="dash-legend" aria-hidden="true">
+              <span><i class="lg-now"></i>This period</span>
+              <span><i class="lg-prev"></i>Last period</span>
+            </div>
+          </div>
+
+          <div class="chart">
+            <div class="chart-canvas">
+              <svg viewBox="0 0 520 190" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F25A2B" stop-opacity=".3"/>
+                    <stop offset="100%" stop-color="#F25A2B" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g stroke="rgba(16,35,29,.09)" stroke-width="1" vector-effect="non-scaling-stroke">
+                  <line x1="0" y1="24" x2="520" y2="24"/>
+                  <line x1="0" y1="72" x2="520" y2="72"/>
+                  <line x1="0" y1="120" x2="520" y2="120"/>
+                  <line x1="0" y1="168" x2="520" y2="168"/>
+                </g>
+                <path d="M0 146 C 40 142 60 148 92 138 C 130 126 150 134 184 124 C 220 114 240 122 276 112 C 312 102 330 110 364 98 C 400 86 424 94 456 82 C 484 72 500 68 520 64" fill="none" stroke="rgba(16,35,29,.36)" stroke-width="1.8" stroke-dasharray="5 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                <path d="M0 132 C 24 132 28 116 52 118 C 76 120 86 132 108 120 C 132 108 140 94 164 100 C 188 106 198 88 220 84 C 244 80 254 98 278 88 C 302 78 312 62 336 66 C 358 70 370 50 392 52 C 416 54 426 34 450 38 C 472 42 490 26 520 30 L520 180 L0 180 Z" fill="url(#chartFill)"/>
+                <path d="M0 132 C 24 132 28 116 52 118 C 76 120 86 132 108 120 C 132 108 140 94 164 100 C 188 106 198 88 220 84 C 244 80 254 98 278 88 C 302 78 312 62 336 66 C 358 70 370 50 392 52 C 416 54 426 34 450 38 C 472 42 490 26 520 30" fill="none" stroke="#F25A2B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <span class="chart-marker"></span>
+              <span class="chart-dot"></span>
+              <div class="chart-tip"><span>May 12</span><strong>$2,410</strong></div>
+            </div>
+            <div class="chart-x" aria-hidden="true"><span>Apr 15</span><span>Apr 22</span><span>Apr 29</span><span>May 6</span><span>May 15</span></div>
+          </div>
+
+          <div class="dash-stats">
+            <div class="dash-stat">
+              <span class="dash-label">Orders</span>
+              <div class="stat-line"><strong>1,284</strong><span class="delta">↑ 18.2%</span></div>
+            </div>
+            <div class="dash-stat">
+              <span class="dash-label">Avg. order</span>
+              <div class="stat-line"><strong>$37.60</strong><span class="delta">↑ 2.4%</span></div>
+            </div>
+            <div class="dash-stat">
+              <span class="dash-label">Returning</span>
+              <div class="stat-line"><strong>32.1%</strong><span class="delta">↑ 6.1 pts</span></div>
+            </div>
+          </div>
+
+          <div class="pulse-note">
+            <span class="pulse-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2 4.6 13.4h6L9.9 22l8.9-11.8h-6.1L13.2 2Z"/></svg></span>
+            <p><strong>Pulse found:</strong> Repeat orders are up 22% — your Tuesday email is working.</p>
+            <span class="pulse-arrow" aria-hidden="true">→</span>
+          </div>
+        </div>
+
+        <div class="float-digest" role="img" aria-label="Sample Morning Digest at 7 a.m.: Yesterday you did $2,140 in sales across 58 orders. Best hour: 12 to 1 p.m.">
+          <span class="float-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.5 12H2.3M21.7 12h-2.2M6.7 6.7 5.2 5.2M18.8 18.8l-1.5-1.5M17.3 6.7l1.5-1.5M5.2 18.8l1.5-1.5"/></svg>
+          </span>
+          <div>
+            <span class="float-label">Morning Digest · 7:00 AM</span>
+            <p>Yesterday: <strong>$2,140</strong> in sales, 58 orders. Best hour: 12–1pm.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Logo strip ============ -->
+<section class="logo-strip" aria-label="Businesses using PulseBoard">
+  <div class="container logo-row">
+    <p class="logo-label">Powering clearer decisions at</p>
+    <ul class="logo-list">
+      <li class="logo-serif">Marlow Coffee</li>
+      <li class="logo-tracked">FERN &amp; FOLD</li>
+      <li class="logo-bold">OAKLINE BIKES</li>
+      <li class="logo-regular">Studio Nori</li>
+      <li class="logo-sans">Hearth Supply</li>
+      <li class="logo-caps">PETAL &amp; PINE</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ Features ============ -->
+<section class="features" id="product" aria-labelledby="product-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">What PulseBoard does</span>
+        <h2 class="h2" id="product-title">Less time reporting.<br><em>More time knowing.</em></h2>
+      </div>
+      <p class="section-lead">Your sales, traffic, and customer data already tell a story. PulseBoard pulls it into one calm place, translates it into plain English, and points you to the next right move — before your second coffee.</p>
+    </div>
+
+    <div class="bento">
+      <!-- A -->
+      <article class="feature span-7">
+        <h3>Every channel. One clear picture.</h3>
+        <p>Connect your store, payment processor, and marketing tools once. PulseBoard keeps every number in sync — no CSV exports, no duplicate spreadsheets, no “which figure is right?” meetings.</p>
+        <div class="feature-visual">
+          <div class="channels" role="img" aria-label="Revenue by channel over the last 30 days: Online store 54%, $26,078; Marketplace 21%, $10,141; In-person 17%, $8,209; Wholesale 8%, $3,862. Total $48,290.">
+            <div class="channels-head"><span>Revenue by channel</span><span>Last 30 days · $48,290</span></div>
+            <div class="channel-row">
+              <span class="channel-name"><i style="background:#F25A2B"></i>Online store</span>
+              <div class="channel-track"><span style="width:54%;background:#F25A2B"></span></div>
+              <span class="channel-val"><strong>54%</strong><small>$26,078</small></span>
+            </div>
+            <div class="channel-row">
+              <span class="channel-name"><i style="background:#10231D"></i>Marketplace</span>
+              <div class="channel-track"><span style="width:21%;background:#10231D"></span></div>
+              <span class="channel-val"><strong>21%</strong><small>$10,141</small></span>
+            </div>
+            <div class="channel-row">
+              <span class="channel-name"><i style="background:#1E7B6A"></i>In-person</span>
+              <div class="channel-track"><span style="width:17%;background:#1E7B6A"></span></div>
+              <span class="channel-val"><strong>17%</strong><small>$8,209</small></span>
+            </div>
+            <div class="channel-row">
+              <span class="channel-name"><i style="background:#D99A2B"></i>Wholesale</span>
+              <div class="channel-track"><span style="width:8%;background:#D99A2B"></span></div>
+              <span class="channel-val"><strong>8%</strong><small>$3,862</small></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- B -->
+      <article class="feature span-5">
+        <h3>Insights in plain English.</h3>
+        <p>No charts to decode. Pulse writes short, specific observations about your business — and tells you why they happened.</p>
+        <div class="feature-visual">
+          <div class="insights" role="img" aria-label="Sample Pulse insights: Repeat orders are up 22%, your Tuesday email is working. TikTok traffic converted 2.1 times better than paid social this week. Refund rate fell to 1.8%, your lowest in 90 days.">
+            <div class="insight">
+              <span class="insight-icon lime" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              <div class="insight-body">
+                <p>Repeat orders are up <strong>22%</strong> — your Tuesday email is working.</p>
+                <span>Revenue · 2h ago</span>
+              </div>
+            </div>
+            <div class="insight">
+              <span class="insight-icon peach" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.5c.8 5 3.3 7.5 8.2 8.3-4.9.8-7.4 3.3-8.2 8.3-.8-5-3.3-7.5-8.2-8.3 4.9-.8 7.4-3.3 8.2-8.3Z"/></svg></span>
+              <div class="insight-body">
+                <p>TikTok traffic converted <strong>2.1×</strong> better than paid social this week.</p>
+                <span>Marketing · Yesterday</span>
+              </div>
+            </div>
+            <div class="insight">
+              <span class="insight-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 5 6.1v4.8c0 4.4 2.9 7.7 7 9.7 4.1-2 7-5.3 7-9.7V6.1l-7-2.9Z"/><path d="m9 12 2.1 2.1L15.2 10"/></svg></span>
+              <div class="insight-body">
+                <p>Refund rate fell to <strong>1.8%</strong> — your lowest in 90 days.</p>
+                <span>Operations · Monday</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- C -->
+      <article class="feature span-4">
+        <h3>Mornings, handled.</h3>
+        <p>A 30-second email lands at 7 a.m. with yesterday’s numbers and one thing worth your attention today.</p>
+        <div class="feature-visual">
+          <div class="digest" role="img" aria-label="Sample Morning Digest email: Good morning, Maya. Yesterday you did $2,140 in sales across 58 orders, up 14% versus last Tuesday. Best hour was 12 to 1 p.m., led by the Cold Brew Bundle.">
+            <div class="digest-head">
+              <span class="digest-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 3.5 10 2.2-6H21"/></svg></span>
+              <span>Morning Digest</span>
+              <span class="digest-time">7:00 AM</span>
+            </div>
+            <div class="digest-card">
+              <p class="digest-hi">Good morning, Maya.</p>
+              <p class="digest-text">Yesterday you did <strong>$2,140</strong> in sales across <strong>58 orders</strong>. Best hour: 12–1pm, led by the Cold Brew Bundle.</p>
+            </div>
+            <div class="digest-foot">
+              <span class="digest-chip">↑ 14% vs. last Tuesday</span>
+              <span class="digest-link">Open dashboard →</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- D -->
+      <article class="feature span-4">
+        <h3>Know when something shifts.</h3>
+        <p>If checkout slows or a post takes off, Pulse pings you while you can still do something about it.</p>
+        <div class="feature-visual">
+          <div class="alert" role="img" aria-label="Sample live alert from 12 minutes ago: Sales are running 2.4 times above a normal Wednesday. Instagram traffic is converting fast. Put the Cold Brew Bundle front and center while it lasts.">
+            <div class="alert-head">
+              <span class="alert-dot" aria-hidden="true"></span>
+              <span>Live alert</span>
+              <span class="alert-time">12 min ago</span>
+            </div>
+            <p class="alert-title">Sales are running 2.4× above a normal Wednesday.</p>
+            <p class="alert-text">Instagram traffic is converting fast. Put the Cold Brew Bundle front and center while it lasts.</p>
+            <div class="alert-foot">
+              <span class="alert-action">View in Pulse →</span>
+              <span class="alert-pill">Online store</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- E -->
+      <article class="feature span-4">
+        <h3>Numbers everyone trusts.</h3>
+        <p>Share a live link or schedule a PDF recap for your partner, accountant, or bookkeeper. One set of numbers, zero “final_v7” files.</p>
+        <div class="feature-visual">
+          <div class="report" role="img" aria-label="Sample April recap report, ready to share as a PDF: Net revenue $44,180, up 19%; Gross margin 61.2%, up 2.4 points. Shared with your accountant.">
+            <div class="report-head">
+              <div>
+                <span class="report-kicker">April recap</span>
+                <strong>Ready to share</strong>
+              </div>
+              <span class="report-badge">PDF</span>
+            </div>
+            <div class="report-rows">
+              <div class="report-row"><span>Net revenue</span><strong>$44,180</strong><em>↑ 19%</em></div>
+              <div class="report-row"><span>Gross margin</span><strong>61.2%</strong><em>↑ 2.4 pts</em></div>
+            </div>
+            <div class="report-foot">
+              <div class="stack" aria-hidden="true"><span>MO</span><span>DR</span><span>+1</span></div>
+              <span class="report-note">Shared with your accountant</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="integrations" id="integrations">
+      <p class="int-label">Works with the tools you already pay for</p>
+      <ul class="int-list">
+        <li><span class="int-mark" style="--m:#5B8E3E">S</span>Shopify</li>
+        <li><span class="int-mark" style="--m:#7F54B3">W</span>WooCommerce</li>
+        <li><span class="int-mark" style="--m:#635BFF">St</span>Stripe</li>
+        <li><span class="int-mark" style="--m:#1E1E1E">Sq</span>Square</li>
+        <li><span class="int-mark" style="--m:#0A3D91">P</span>PayPal</li>
+        <li><span class="int-mark" style="--m:#C13584">Ig</span>Instagram</li>
+        <li><span class="int-mark" style="--m:#161616">TT</span>TikTok Shop</li>
+        <li><span class="int-mark" style="--m:#E37400;--t:#10231D">GA</span>Google Analytics 4</li>
+        <li><span class="int-mark" style="--m:#232426">K</span>Klaviyo</li>
+        <li><span class="int-mark" style="--m:#FFE01B;--t:#10231D">M</span>Mailchimp</li>
+        <li><span class="int-mark" style="--m:#2CA01C;--t:#10231D">Qb</span>QuickBooks</li>
+        <li><span class="int-mark" style="--m:#13B5EA;--t:#10231D">X</span>Xero</li>
+      </ul>
+      <p class="int-note">Read-only connections, encrypted in transit and at rest. <a href="#faq">How we keep your data safe →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ How it works ============ -->
+<section class="setup" id="how-it-works" aria-labelledby="setup-title">
+  <div class="container">
+    <div class="setup-panel">
+      <div class="setup-head">
+        <div>
+          <span class="eyebrow">How it works</span>
+          <h2 class="h2" id="setup-title">From scattered tabs to <em>clarity.</em></h2>
+        </div>
+        <p class="section-lead">No implementation project, no onboarding fee. Most owners connect their first tools and see their first real insight before their coffee cools.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3>Connect your tools</h3>
+          <p>Link Shopify, Stripe, Square, Instagram, and more with secure one-click connections. Most owners finish in under four minutes — no code, no CSV wrangling.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3>Get your baseline</h3>
+          <p>We import up to 12 months of history and build your dashboard automatically. Sales are matched and deduplicated across channels, ready to compare.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3>Know your next move</h3>
+          <p>Every morning, get the three numbers that matter and one clear recommendation. Share it with your team and get back to running the business.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Testimonial ============ -->
+<section class="proof" id="customers" aria-labelledby="proof-title">
+  <div class="container">
+    <div class="proof-panel">
+      <div class="proof-main">
+        <span class="eyebrow" id="proof-title">From the people who run the place</span>
+        <blockquote>“I used to spend Sunday nights wrestling Shopify and Square exports. Now I open PulseBoard with my coffee and know <em>exactly where to put my attention</em> that week.”</blockquote>
+        <div class="quote-person">
+          <span class="quote-avatar" aria-hidden="true">MO</span>
+          <div class="quote-meta">
+            <strong>Maya Okafor</strong>
+            <span>Founder, Marlow Coffee · 3 cafés in Portland, Oregon</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proof-side">
+        <div class="stat">
+          <strong>6 hrs</strong>
+          <span>saved every month on reporting and spreadsheet wrangling</span>
+        </div>
+        <div class="stat">
+          <strong>22%</strong>
+          <span>growth in repeat orders since switching to PulseBoard</span>
+        </div>
+        <div class="stat">
+          <strong>4 min</strong>
+          <span>to connect all three café locations and her online store</span>
+        </div>
+        <p class="proof-foot"><span class="stars" aria-hidden="true">★★★★★</span>4.9/5 average from 380+ owners</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Pricing ============ -->
+<section class="pricing" id="pricing" aria-labelledby="pricing-title">
+  <div class="container">
+    <div class="pricing-head">
+      <span class="eyebrow">Simple pricing</span>
+      <h2 class="h2" id="pricing-title">Pricing that <em>pays for itself.</em></h2>
+      <p class="section-lead">Start free for 14 days. Pick a plan when you’re ready — every tier includes your full dashboard, secure connections, and real human support.</p>
+    </div>
+
+    <div class="billing-wrap">
+      <div class="billing-toggle" role="group" aria-label="Billing period">
+        <button class="bill-btn is-active" type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
+        <button class="bill-btn" type="button" data-billing="annual" aria-pressed="false">Annual <span class="save-pill">Save 20%</span></button>
+      </div>
+      <p class="billing-status" id="billingStatus" aria-live="polite">Monthly billing selected. Switch or cancel anytime.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Starter -->
+      <article class="plan" aria-labelledby="plan-starter">
+        <span class="plan-badge">Best for solo owners</span>
+        <h3 id="plan-starter">Starter</h3>
+        <p class="plan-desc">A clear first view of your business — without the spreadsheet stitching.</p>
+        <div class="plan-price">
+          <span class="plan-currency">$</span><span class="plan-amount price" data-monthly="19" data-annual="15">19</span><span class="plan-per">/month</span>
+        </div>
+        <p class="plan-bill-detail" data-monthly="Billed monthly. Cancel anytime." data-annual="$180 billed yearly — save $48.">Billed monthly. Cancel anytime.</p>
+        <a class="btn btn-outline-dark" href="#trial" data-plan="Starter">Start free trial
+          <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="plan-trial">14 days free · No credit card</p>
+        <div class="plan-rule" aria-hidden="true"></div>
+        <p class="plan-includes">Core dashboard essentials:</p>
+        <ul class="plan-features">
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>1 workspace with 3 data sources</span></li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>Core dashboard &amp; 30-day history</span></li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>Daily 7 a.m. Morning Digest</span></li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>Hourly data refresh</span></li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>Email support within 1 business day</span></li>
+        </ul>
+      </article>
+
+      <!-- Growth -->
+      <article class="plan plan-featured" aria-labelledby="plan-growth">
+        <span class="plan-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.9 5.6 3.7 8.4 9.3 9.3-5.6.9-8.4 3.7-9.3 9.3-.9-5.6-3.7-8.4-9.3-9.3 5.6-.9 8.4-3.7 9.3-9.3Z"/></svg>
+          Most popular
+        </span>
+        <h3 id="plan-growth">Growth</h3>
+        <p class="plan-desc">Everything you need to spot what’s working and double down on it.</p>
+        <div class="plan-price">
+          <span class="plan-currency">$</span><span class="plan-amount price" data-monthly="49" data-annual="39">49</span><span class="plan-per">/month</span>
+        </div>
+        <p class="plan-bill-detail" data-monthly="Billed monthly. Cancel anytime." data-annual="$468 billed yearly — save $120.">Billed monthly. Cancel anytime.</p>
+        <a class="btn btn-lime" href="#trial" data-plan="Growth">Start free trial
+          <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="plan-trial">14 days free · No credit card</p>
+        <div class="plan-rule" aria-hidden="true"></div>
+        <p class="plan-includes">Everything in Starter, plus:</p>
+        <ul class="plan-features">
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>10 data sources &amp; 12-month history</span></li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>Real-time dashboard &amp; smart alerts</span></li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>Plain-English Pulse insights</span></li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>Morning Digest + Monday recap</span></li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>Up to 3 team seats</span></li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>Priority chat support, same day</span></li>
+        </ul>
+      </article>
+
+      <!-- Pro -->
+      <article class="plan" aria-labelledby="plan-pro">
+        <span class="plan-badge">Best for growing teams</span>
+        <h3 id="plan-pro">Pro</h3>
+        <p class="plan-desc">Deeper reporting for teams with more channels and bigger plans.</p>
+        <div class="plan-price">
+          <span class="plan-currency">$</span><span class="plan-amount price" data-monthly="99" data-annual="79">99</span><span class="plan-per">/month</span>
+        </div>
+        <p class="plan-bill-detail" data-monthly="Billed monthly. Cancel anytime." data-annual="$948 billed yearly — save $240.">Billed monthly. Cancel anytime.</p>
+        <a class="btn btn-outline-dark" href="#trial" data-plan="Pro">Start free trial
+          <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="plan-trial">14 days free · No credit card</p>
+        <div class="plan-rule" aria-hidden="true"></div>
+        <p class="plan-includes">Everything in Growth, plus:</p>
+        <ul class="plan-features">
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>25 data sources &amp; 24-month history</span></li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>Custom goals, cohorts &amp; LTV reports</span></li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>Scheduled PDF recaps &amp; API access</span></li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>Up to 10 team seats</span></li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>Dedicated onboarding call</span></li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>4-hour priority support</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="plans-note">Prices in USD. Every plan starts with a 14-day free trial — no credit card, no setup fees, cancel anytime. You can switch plans whenever you like.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="faq-grid">
+      <div class="faq-intro">
+        <span class="eyebrow">Before you ask</span>
+        <h2 class="h2" id="faq-title">Good questions, <em>straight answers.</em></h2>
+        <p>Still weighing something up? Email <a href="mailto:hello@pulseboard.app">hello@pulseboard.app</a> and a real person on our team will reply within one business day — no bots, no sales script.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Do I need a data team or any technical skills?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer"><p>Not at all. PulseBoard was built for owners, not analysts. If you can connect an app with a password, you can set up PulseBoard. Most customers link their first two tools in under four minutes, and the dashboard builds itself.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Which tools does PulseBoard connect to?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer"><p>Out of the box, you can connect Shopify, WooCommerce, Wix, Squarespace, Stripe, Square, PayPal, Instagram, TikTok Shop, Google Analytics 4, Klaviyo, Mailchimp, QuickBooks, Xero, and Etsy. That’s 18 native integrations in total, with read-only access for every one. Growth and Pro plans also include webhooks for anything custom.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How fresh is the data?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer"><p>Starter refreshes hourly. Growth and Pro update in real time, usually within 60 seconds of a sale or visit. Every Morning Digest is compiled at 7 a.m. in your local time zone, so yesterday is always complete when you read it.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is my customers’ data safe?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer"><p>Yes. Connections are read-only, data is encrypted in transit and at rest, and we never sell or share your data. Payment card details never touch our servers — we read transaction totals directly from your processor. You can disconnect a source or delete your workspace at any time, no phone call required.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What happens after my 14-day trial?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer"><p>We’ll email you three days before it ends. If you add a card, your workspace, history, and connections carry over exactly as they are. If you don’t, your account simply pauses — nothing is charged, and you can pick up where you left off for 60 days.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I switch plans or cancel later?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer"><p>Anytime, from your billing page. Upgrades apply immediately and we prorate the difference; downgrades and cancellations take effect at the end of your current billing period. Annual plans can be cancelled for a full refund within the first 30 days.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Trial CTA ============ -->
+<section class="trial" id="trial" aria-labelledby="trial-title">
+  <div class="container">
+    <div class="trial-panel">
+      <svg class="trial-wave" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M-20 110 H300 L350 70 L405 138 L470 28 L535 110 H760 L812 82 L862 128 L925 48 L985 110 H1220" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      </svg>
+
+      <div class="trial-copy">
+        <span class="eyebrow">Start your free trial</span>
+        <h2 id="trial-title">Your next good decision is <em>already in your data.</em></h2>
+        <p class="trial-lede">Join 2,400+ small businesses who traded Sunday-night spreadsheets for a clearer Monday morning. Free for 14 days — and you can have your first dashboard before lunch.</p>
+        <ul class="trial-list">
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>Full access to everything in Growth for 14 days</span></li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>No credit card required, no setup fees</span></li>
+          <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></span><span>We’ll import up to 12 months of history for you</span></li>
+        </ul>
+      </div>
+
+      <form class="trial-form" id="trialForm" aria-labelledby="form-title">
+        <span class="form-kicker">14-day free trial</span>
+        <h3 id="form-title">Start seeing your numbers clearly.</h3>
+
+        <div class="field">
+          <label for="email">Work email</label>
+          <input type="email" id="email" name="email" placeholder="maya@marlowcoffee.com" autocomplete="email" inputmode="email" required>
+        </div>
+
+        <div class="field">
+          <label for="plan">Preferred plan</label>
+          <div class="select-wrap">
+            <select id="plan" name="plan">
+              <option value="Starter" data-monthly="Starter — $19/mo" data-annual="Starter — $15/mo (annual)">Starter — $19/mo</option>
+              <option value="Growth" data-monthly="Growth — $49/mo" data-annual="Growth — $39/mo (annual)" selected>Growth — $49/mo</option>
+              <option value="Pro" data-monthly="Pro — $99/mo" data-annual="Pro — $79/mo (annual)">Pro — $99/mo</option>
+            </select>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+
+        <button class="btn btn-dark btn-block" type="submit">
+          <span class="btn-label">Create my workspace</span>
+          <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="form-note">No credit card. We’ll email a setup link — it takes about four minutes.</p>
+
+        <div class="form-success" id="formSuccess" role="status" tabindex="-1" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7 5.3-5.6"/></svg>
+          <div>
+            <strong>You’re in!</strong>
+            <p id="successCopy">Check your inbox for your setup link.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="PulseBoard home">
+          <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+            <rect width="34" height="34" rx="10" fill="#C9F158"/>
+            <path d="M6.5 19h5l2.7-7.4 4.6 12.4 3-8.6h3.2" fill="none" stroke="#10231D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="27" cy="15.4" r="2.4" fill="#F25A2B"/>
+          </svg>
+          <span>PulseBoard</span>
+        </a>
+        <p>The calm analytics dashboard for small businesses. Know what’s working — and what to do next.</p>
+        <span class="footer-status"><span class="status-dot" aria-hidden="true"></span>All systems operational</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#product">What it does</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#integrations">Integrations</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get started</h4>
+        <ul>
+          <li><a href="#trial">Start free 14-day trial</a></li>
+          <li><a href="#customers">Customer stories</a></li>
+          <li><a href="mailto:hello@pulseboard.app">hello@pulseboard.app</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 PulseBoard, Inc. Built in Portland, Oregon for small businesses with big plans.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  /* Header state */
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* Mobile menu */
+  const menuBtn = document.getElementById('menuBtn');
+  const navMenu = document.getElementById('navMenu');
+  const closeMenu = () => {
+    navMenu.classList.remove('is-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Open menu');
+  };
+  if (menuBtn && navMenu) {
+    menuBtn.addEventListener('click', () => {
+      const open = !navMenu.classList.contains('is-open');
+      navMenu.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    navMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navMenu.classList.contains('is-open')) {
+        closeMenu();
+        menuBtn.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (navMenu.classList.contains('is-open') && !navMenu.contains(event.target) && !menuBtn.contains(event.target)) {
+        closeMenu();
+      }
+    });
+  }
+
+  /* Billing toggle */
+  const billingButtons = Array.from(document.querySelectorAll('[data-billing]'));
+  const priceEls = Array.from(document.querySelectorAll('.price'));
+  const billDetails = Array.from(document.querySelectorAll('.plan-bill-detail'));
+  const planSelect = document.getElementById('plan');
+  const planOptions = planSelect ? Array.from(planSelect.options) : [];
+  const billingStatus = document.getElementById('billingStatus');
+
+  const setBilling = (mode) => {
+    const annual = mode === 'annual';
+    billingButtons.forEach((btn) => {
+      const active = btn.dataset.billing === mode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    priceEls.forEach((el) => { el.textContent = annual ? el.dataset.annual : el.dataset.monthly; });
+    billDetails.forEach((el) => { el.textContent = annual ? el.dataset.annual : el.dataset.monthly; });
+    planOptions.forEach((opt) => { opt.textContent = annual ? opt.dataset.annual : opt.dataset.monthly; });
+    if (billingStatus) {
+      billingStatus.textContent = annual
+        ? 'Annual billing selected — save 20% on every plan. Switch or cancel anytime.'
+        : 'Monthly billing selected. Switch or cancel anytime.';
+    }
+  };
+  billingButtons.forEach((btn) => btn.addEventListener('click', () => setBilling(btn.dataset.billing)));
+
+  /* Pricing CTAs pre-select plan in trial form */
+  document.querySelectorAll('[data-plan]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (planSelect) planSelect.value = link.dataset.plan;
+    });
+  });
+
+  /* Trial form (demo only — no network request) */
+  const trialForm = document.getElementById('trialForm');
+  if (trialForm) {
+    trialForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!trialForm.checkValidity()) {
+        trialForm.reportValidity();
+        return;
+      }
+      const emailInput = document.getElementById('email');
+      const email = emailInput.value.trim();
+      const planName = planSelect ? planSelect.value : 'Growth';
+      const success = document.getElementById('formSuccess');
+      const successCopy = document.getElementById('successCopy');
+      const submitBtn = trialForm.querySelector('button[type="submit"]');
+
+      if (successCopy) {
+        successCopy.textContent = 'Your ' + planName + ' trial setup link is on its way to ' + email + '. Check your inbox to connect your first tool.';
+      }
+      if (success) {
+        success.hidden = false;
+        success.focus({ preventScroll: true });
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        success.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+      }
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        const label = submitBtn.querySelector('.btn-label');
+        if (label) label.textContent = 'Setup link sent';
+      }
+    });
+  }
+
+  /* FAQ: keep one answer open at a time */
+  const faqItems = Array.from(document.querySelectorAll('.faq-list details'));
+  faqItems.forEach((item) => {
+    item.addEventListener('toggle', () => {
+      if (item.open) {
+        faqItems.forEach((other) => { if (other !== item) other.open = false; });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

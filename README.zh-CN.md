@@ -59,37 +59,39 @@ irm https://raw.githubusercontent.com/ItsVilax/lodestar-ui/refs/heads/main/insta
 
 ## 实际效果
 
-真实产出，不是样稿。四个彼此隔离的 subagent 收到了两份完全相同的任务简报：一组加载了 Lodestar UI，另一组则被要求不要使用任何 skill，也不得读取本仓库。之后没有对 HTML 文件做任何编辑。完整的提示词、原始文件、截图和方法见 [`examples/`](examples/README.md)。
+相同的提示词、相同的模型、全新的上下文——而且**任务简报中没有任何设计术语或暗示**。四个 subagent 收到了两个普通的请求：为 PulseBoard 做一个落地页，为 Relay 做一个仪表盘。一组加载了 Lodestar UI；另一组则被要求不要使用任何 skill，也不得读取本仓库。之后没有对 HTML 文件做任何编辑。
 
-### 1 · 落地页：Tidewater（一个虚构的、面向自由职业者的财务应用）
+差异有意按照普通访客的真实体验方式来呈现：带编号的标注指向屏幕上的具体细节，下面的表格则用平实的语言解释这些细节为何重要。提示词、原始文件、截图和局限性说明见 [`examples/`](examples/README.md)。
 
-<p align="center">
-  <a href="examples/compare/landing-page-comparison.png"><img src="examples/compare/landing-page-comparison.png" alt="Tidewater 落地页的并排对比：左侧为未使用 skill，右侧为使用 Lodestar UI" width="100%" /></a>
-</p>
-
-| | 未使用 skill | 使用 Lodestar UI |
-|---|---|---|
-| **做得好的地方** | 一个精致的杂志编辑风格页面，带有一个看起来可交互的预测组件、三档定价、含七个问题的 FAQ，以及可正常使用的注册演示。 | 统一的“Harbor Ledger”方向：一个配有图表和数据表的完整示例年度、两档清晰透明的方案、分组整理的 FAQ，以及真实的对话框/焦点状态。 |
-| **佐证与诚实性** | 凭空编造了一条“深受 8,400+ 自由职业者与小工作室信赖”的展示条，配上六个虚构客户 logo、一条用户评价和一个“最受欢迎”徽章；数据看起来很真。 | 没有虚构 logo、评价或评分。数据标注为“示例数据”；“Tidewater 不做什么”一节以及仅用于演示的表单/对话框明确说明了能力边界。 |
-| **验证情况** | 检查了语义化地标、焦点状态、减弱动态效果，以及 1440/768/390px 下的布局；未报告自动化无障碍审计结果。 | Axe-core 4.14.1：在 1440px 和 390px 下（对话框/details 处于打开状态时）**0 项违规**；在 1440/1024/768/390/360/320px 下均无水平溢出；仅一次网络请求——就是文档本身。 |
-
-大图：[未使用 skill](examples/landing-page/without-skill.png) · [使用 Lodestar UI](examples/landing-page/with-skill.png) · 完整页面：[未使用](examples/landing-page/without-skill-full.jpg) / [使用](examples/landing-page/with-skill-full.jpg) · 源 HTML 位于 [`examples/landing-page/`](examples/landing-page/)。
-
-### 2 · 客服支持仪表盘：Kestrel（一个虚构的 SaaS 客服团队）
+### 1 · PulseBoard 落地页：它能赢得你的信任吗？
 
 <p align="center">
-  <a href="examples/compare/dashboard-comparison.png"><img src="examples/compare/dashboard-comparison.png" alt="Kestrel 客服支持仪表盘的并排对比：左侧为未使用 skill，右侧为使用 Lodestar UI" width="100%" /></a>
+  <a href="examples/compare/pulseboard-comparison.png"><img src="examples/compare/pulseboard-comparison.png" alt="PulseBoard 落地页的并排对比：左侧为未使用 skill，右侧为使用 Lodestar UI。标注 1 指出左侧虚构的评分和 logo，对照右侧的“示例数据”标签；标注 2 指出泛泛而谈的洞察，对照具体的行动清单。" width="100%" /></a>
 </p>
 
-| | 未使用 skill | 使用 Lodestar UI |
-|---|---|---|
-| **做得好的地方** | 一个扎实的深色侧边栏运维控制台，带有“现在有三通来电等你处理”决策面板、可实时使用的标签页/筛选器、团队工作量、原生工单抽屉，以及可展开的指标计算方法说明。 | 沉静的“运维指挥室，而非记分牌”风格：一条针对 3 张工单的 SLA 预警、决策优先的优先级队列、解决时效 SLA 与响应率上下文、浅色/深色主题，以及所有计数背后共用同一份核对一致的 72 张工单数据集。 |
-| **数据诚实度与细节** | 指标中包含了目标值、样本量和定义——但界面把它们呈现为实时数据（“数据截至 09:42 GMT”），没有任何演示标注。 | 清晰可见的“演示数据”/“演示工作区”标签；诸如“仅作趋势参考，并非全量普查”这类说明；“这些数据如何计算”的详情；总计在标签页、导出内容与工作量视图之间保持一致。 |
-| **工艺检查** | 在截取画面中，1440px 宽度下队列表格出现了列头文字重叠（“PRIORITYCONVERSATION”）。 | 1440px 下表格表头渲染整洁；包含 28 个可交互按钮、11 个媒体查询，可用的标签页/搜索/筛选、行选择、带校验的批量分配以及撤销功能。 |
+| # | 普通访客会注意到什么 | 未使用 skill | 使用 Lodestar UI |
+|---|---|---|---|
+| **1** | **这些证明可信吗？** | 五星——“4.9/5，来自 380+ 位店主”——外加“深受 2,400+ 家店铺、工作室和咖啡馆信赖”、六个客户 logo 和一个绿色的 **实时** 徽章。这一切都是为一个虚构产品编造出来的。 | 没有虚构的评分、评价或客户 logo。仪表盘上标有 **示例数据**，页脚也说明 PulseBoard 是虚构的，每个数字都只是示例。 |
+| **2** | **预览能体现真实价值吗？** | 一张看起来不错的营收图表和一句泛泛而谈的建议：“复购订单增长了 22%”。 | 一份完整演示的“周一简报”，说明发生了什么变化以及原因，然后给出具体的下一步行动——“周三前补订燕麦奶”“从周六广告预算中挪出 $60”——涉及金额 $340。 |
+| | **定价是否清楚？** | 三档方案藏在一个月付/年付切换开关后面；续费和数据归属的细节则散落在更下方。 | 两种价格并排展示（例如 $29/mo，或按年计费 $24/mo），以美元计价、按企业计费、不含税，14 天试用，取消与导出条款用直白的语言写明。 |
 
-大图：[未使用 skill](examples/dashboard/without-skill.png) · [使用 Lodestar UI](examples/dashboard/with-skill.png) · 完整页面：[未使用](examples/dashboard/without-skill-full.jpg) / [使用](examples/dashboard/with-skill-full.jpg) · 源 HTML 位于 [`examples/dashboard/`](examples/dashboard/)。
+大图：[未使用 skill](examples/pulseboard/without-skill.png) · [使用 Lodestar UI](examples/pulseboard/with-skill.png) · 完整页面：[未使用](examples/pulseboard/without-skill-full.jpg) / [使用](examples/pulseboard/with-skill-full.jpg) · 源 HTML 位于 [`examples/pulseboard/`](examples/pulseboard/)。
 
-**坦率地说：** 两组都产出了可用且美观的页面——基线版本并不是一个不堪一击的陪衬。这个 skill 的不同之处主要在于严谨程度：诚实地标明数据来源，而非编造佐证；决策可追溯到具名规则；以及自我评审与验证的循环。这只是每组各运行一次，并非基准测试；提示词、agent 报告和局限性说明见 [`examples/README.md`](examples/README.md)。
+### 2 · Relay 客服支持仪表盘：数字墙，还是行动的地方？
+
+<p align="center">
+  <a href="examples/compare/relay-comparison.png"><img src="examples/compare/relay-comparison.png" alt="Relay 客服支持仪表盘的并排对比：左侧为未使用 skill，右侧为使用 Lodestar UI。标注 1 指出泛泛的问候语，对照清晰的“7 张工单需要处理”页头；标注 2 指出只有裸数字的 KPI 卡片，对照带目标和样本量的指标；标注 3 指出未标注的演示数据，对照清晰可见的“示例数据”和“演示工作区”标签。" width="100%" /></a>
+</p>
+
+| # | 普通访客会注意到什么 | 未使用 skill | 使用 Lodestar UI |
+|---|---|---|---|
+| **1** | **我应该先做什么？** | 一句“早上好，Maya”加四个醒目的大号平均数值；真正的队列从它们下面才开始。 | 页头直接挑明：**“现在有 7 张工单需要处理。”** 工单队列是屏幕上的主体，已超时和紧急的工单排在最前面。 |
+| **2** | **这些数字有意义吗？** | “128 张未关闭工单”“2m 14s”“94.2%”“91.2%”，配上绿色/红色箭头——但大多数数字既没有目标值，也没有样本量，更没有说明“是在跟什么相比？”。 | 每个指标都附有目标、统计周期和样本：“2m 34s · 目标 ≤ 4m · 今日 168 条回复”；“92% · 目标 ≥ 90% · 376 条回复中有 214 条”；“94.6% · 目标 ≥ 95% · 168 条中有 159 条达标”。 |
+| **3** | **这是真实数据吗？** | 有具体名称的工作区、团队和客服人员，看起来像在实时运营；没有任何地方说明这是演示数据。 | 标题旁标有 **示例数据**，侧边栏也写着“演示工作区——仅含示例数据，不含任何真实客户记录。” |
+
+两个仪表盘都能在 1440×1000 的单屏内完整显示。使用 skill 的一组还主动加入了可用的深色主题和高对比度支持：[查看附带的深色模式对比](examples/compare/relay-dark-comparison.png)。
+
+**坦率地说：** 基线并不是一个刻意示弱的稻草人——它是一张扎实、好看的页面。这个 skill 改变的是页面*真正做的事*：用诚实的示例数据取代编造的佐证，把数字变成有目标、有上下文支撑的决策，并且会检查自己的产出（以 PulseBoard 为例：在 1440px 和 390px 下 axe-core 0 项违规，低至 320px 仍无水平溢出，并测试了表单的校验、加载和成功状态）。每组仅运行一次，这只是一次演示，而非基准测试；提示词、agent 报告和局限性说明见 [`examples/README.md`](examples/README.md)。
 
 ---
 

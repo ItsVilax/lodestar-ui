@@ -1,0 +1,2586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulseBoard — Know what changed in your business last week</title>
+<meta name="description" content="PulseBoard turns sales, foot traffic, bookings and ad spend into one plain-English Monday brief for small-business owners. 14-day free trial, no card required.">
+<meta name="theme-color" content="#F4EEE2">
+<meta name="color-scheme" content="light">
+
+<!--
+  PulseBoard landing page · Lodestar UI comparison artifact (with-skill arm)
+
+  CONTEXT PACK (assumed, because this is a fictional product with no supplied brand):
+  - Audience: owner-operators of 1–20 location in-person small businesses (cafés, salons,
+    gyms, local retail, studios) who have no analyst and dislike dashboards.
+  - Job of the page: explain the product in five seconds, show a concrete sample output,
+    state honest pricing/terms, and let a visitor start a 14-day free trial.
+  - Voice: plain-spoken, exact, calm, a little dry. Not hype. No invented logos,
+    testimonials, ratings or customer counts; the demo café is labelled sample data.
+  - Organizing idea: "The Monday Brief" — a newsroom-meets-ledger art direction.
+    Warm paper, ink-green black, one signal orange for action and emphasis, ruled
+    hairlines, numbered departments, tabular data, and a product artefact that looks
+    like a printed weekly briefing rather than a floating glass dashboard.
+  - Signature assets: pulse-waveform mark, serif/italic + accent-underline display type,
+    mono department labels, "sheet" card offsets, Monday brief artefact.
+  - Tokens (DESIGN.md-style):
+      colors: primary #C1451D (action), on-primary #FFF9F0, accent-ink #9A3111 (text),
+              ink #14201B, paper #F4EEE2, paper-2 #FBF7EE, paper-3 #EAE2D1,
+              pine #1E6049 (positive data), amber #7E440B (warning data)
+      type:   display = Iowan Old Style / Sitka Text / Palatino / Georgia stack
+              body    = system UI stack; data/labels = system mono stack
+      rounded: 6px controls, 12px sheets, pill only for deltas
+      spacing: 4px base; sections clamp(64px, 7.5vw, 112px); container 1200px
+  - Anti-goals: no purple/blue gradient hero, no glass cards, no fake logo wall or
+    testimonial, no three equal icon cards, no carousel, no fake urgency, no hidden
+    annual default, no dead links.
+  - Light-only "paper" theme is deliberate (color-scheme: light). Motion is limited
+    to state transitions and is removed under prefers-reduced-motion.
+
+  Assumptions to confirm before production: real company/contact details, real
+  integrations list, final plan names/prices, legal/privacy pages, backend for trial form.
+-->
+
+<style>
+/* ============================================================
+   1. Tokens
+   ============================================================ */
+:root{
+  /* Surfaces & ink */
+  --paper:#F4EEE2;
+  --paper-2:#FBF7EE;
+  --paper-3:#EAE2D1;
+  --sheet:#E3D8C4;
+  --ink:#14201B;
+  --ink-2:#3B4741;
+  --ink-3:#5A665F;
+  --rule:#D6CCB9;
+  --on-ink:#F4EEE2;
+  --on-ink-2:#D9DED6;
+  --on-ink-3:#B7C0B8;
+
+  /* Action & accent */
+  --accent:#C1451D;
+  --accent-strong:#A43714;
+  --accent-deep:#8E2E10;
+  --accent-ink:#9A3111;
+  --accent-soft:#F7E3D7;
+  --accent-light:#FFB18F;
+  --accent-line:#F08A62;
+  --on-accent:#FFF9F0;
+
+  /* Data / status */
+  --pine:#1E6049;
+  --pine-soft:#DDEBE3;
+  --amber:#7E440B;
+  --amber-soft:#F8E3C4;
+  --error:#8E2B0F;
+  --error-bg:#FDF1EA;
+  --field-border:#6B766F;
+
+  /* Type */
+  --font-display:"Iowan Old Style","Sitka Text","Charter","Palatino Linotype","Book Antiqua",Georgia,serif;
+  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,"SF Mono","Cascadia Mono","Segoe UI Mono",Menlo,Consolas,"Liberation Mono",monospace;
+
+  /* Shape & rhythm */
+  --radius-sm:6px;
+  --radius-md:12px;
+  --section-y:clamp(64px,7.5vw,112px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --focus-ring:var(--ink);
+}
+
+/* ============================================================
+   2. Base
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:92px}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:1.0625rem;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+[hidden]{display:none !important}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,p,figure,blockquote,dl,dd{margin:0}
+ul,ol{margin:0;padding:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--ink)}
+::selection{background:var(--accent);color:var(--on-accent)}
+
+h1,h2{
+  font-family:var(--font-display);
+  font-weight:700;
+  letter-spacing:-.022em;
+  line-height:1.02;
+  text-wrap:balance;
+}
+h1 em,h2 em{
+  font-style:italic;
+  text-decoration:underline;
+  text-decoration-color:var(--accent);
+  text-decoration-thickness:.075em;
+  text-underline-offset:.1em;
+  text-decoration-skip-ink:auto;
+}
+h3{
+  font-family:var(--font-display);
+  font-weight:700;
+  letter-spacing:-.012em;
+  line-height:1.18;
+  text-wrap:balance;
+}
+strong{font-weight:700}
+:focus-visible{
+  outline:2.5px solid var(--focus-ring);
+  outline-offset:3px;
+}
+.skip-link{
+  position:fixed;
+  top:10px;
+  left:14px;
+  z-index:200;
+  padding:12px 18px;
+  background:var(--ink);
+  color:var(--paper);
+  font-weight:600;
+  text-decoration:none;
+  border-radius:var(--radius-sm);
+  transform:translateY(-220%);
+  transition:transform .16s var(--ease);
+}
+.skip-link:focus{transform:translateY(0)}
+.sr-only{
+  position:absolute !important;
+  width:1px;height:1px;
+  margin:-1px;padding:0;border:0;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+
+/* ============================================================
+   3. Layout primitives
+   ============================================================ */
+.container{
+  width:100%;
+  max-width:1296px;
+  margin-inline:auto;
+  padding-inline:clamp(20px,3.4vw,48px);
+}
+.section{padding-block:var(--section-y)}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--font-mono);
+  font-size:.75rem;
+  font-weight:600;
+  line-height:1.4;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--accent-ink);
+}
+.eyebrow::before{
+  content:"";
+  flex:none;
+  width:8px;height:8px;
+  background:var(--accent);
+  border-radius:1px;
+}
+.sec-head{
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  gap:20px clamp(32px,5vw,72px);
+  align-items:end;
+  margin-bottom:clamp(36px,4.6vw,60px);
+}
+.sec-head h2{
+  margin-top:16px;
+  font-size:clamp(2.05rem,1.25rem + 2.55vw,3.375rem);
+  max-width:19ch;
+}
+.sec-lede{
+  max-width:46ch;
+  color:var(--ink-2);
+  font-size:1.0625rem;
+  line-height:1.62;
+}
+.sec-lede strong{color:var(--ink)}
+
+/* ============================================================
+   4. Buttons & links
+   ============================================================ */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:48px;
+  padding:12px 22px;
+  border:1.5px solid transparent;
+  border-radius:var(--radius-sm);
+  font-family:var(--font-sans);
+  font-size:1rem;
+  font-weight:600;
+  line-height:1.2;
+  letter-spacing:.005em;
+  text-align:center;
+  text-decoration:none;
+  transition:background-color .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease),transform .1s var(--ease);
+}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn--primary:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+.btn--primary:active{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--paper)}
+.btn--paper{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn--paper:hover{background:#FFFDF8;border-color:#FFFDF8}
+.btn--sm{min-height:44px;padding:9px 17px;font-size:.9375rem}
+.btn--lg{min-height:52px;padding:14px 25px;font-size:1.0625rem}
+.btn--block{width:100%}
+.btn[disabled]{cursor:progress}
+.btn.is-loading{background:var(--accent-strong);border-color:var(--accent-strong)}
+.spinner{
+  display:none;
+  width:16px;height:16px;flex:none;
+  border:2px solid rgba(255,249,240,.38);
+  border-top-color:var(--on-accent);
+  border-radius:50%;
+}
+.btn.is-loading .spinner{display:inline-block;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.link-arrow{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:44px;
+  padding:4px 2px;
+  font-size:1rem;
+  font-weight:600;
+  color:var(--ink);
+  text-decoration:underline;
+  text-decoration-color:var(--accent);
+  text-decoration-thickness:1.5px;
+  text-underline-offset:5px;
+  border-radius:3px;
+  transition:color .16s var(--ease),text-decoration-thickness .16s var(--ease);
+}
+.link-arrow:hover{color:var(--accent-ink);text-decoration-thickness:2.5px}
+.link-arrow .ico{width:18px;height:18px;transition:transform .16s var(--ease)}
+.link-arrow:hover .ico{transform:translateY(2px)}
+.ico{width:18px;height:18px;flex:none}
+.inline-light{
+  color:var(--accent-light);
+  font-weight:600;
+  text-decoration:underline;
+  text-decoration-thickness:1.5px;
+  text-underline-offset:3px;
+  transition:color .16s var(--ease);
+}
+.inline-light:hover{color:#FFD3BC}
+
+/* ============================================================
+   5. Header / masthead
+   ============================================================ */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:60;
+  background:var(--paper);
+  border-top:4px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  min-height:68px;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  min-height:44px;
+  font-family:var(--font-display);
+  font-size:1.5rem;
+  font-weight:700;
+  letter-spacing:-.022em;
+  line-height:1;
+  color:var(--ink);
+  text-decoration:none;
+  border-radius:4px;
+}
+.brand-mark{width:30px;height:30px;flex:none}
+.mark-tile{fill:var(--ink)}
+.mark-pulse{stroke:var(--paper)}
+.site-nav ul{
+  display:flex;
+  align-items:center;
+  gap:2px;
+  list-style:none;
+}
+.site-nav a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 14px;
+  border-radius:4px;
+  color:var(--ink-2);
+  font-size:.9375rem;
+  font-weight:600;
+  text-decoration:none;
+  text-underline-offset:6px;
+  transition:color .15s var(--ease);
+}
+.site-nav a:hover{
+  color:var(--ink);
+  text-decoration:underline;
+  text-decoration-color:var(--accent);
+  text-decoration-thickness:2px;
+}
+.header-actions{display:flex;align-items:center;gap:10px}
+
+/* Mobile nav (native disclosure, no JS required) */
+.mobile-menu{display:none;position:static}
+.mobile-menu summary{
+  list-style:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  padding:0 14px;
+  background:var(--paper-2);
+  color:var(--ink);
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius-sm);
+  font-size:.9375rem;
+  font-weight:600;
+  line-height:1;
+  cursor:pointer;
+  user-select:none;
+}
+.mobile-menu summary::-webkit-details-marker{display:none}
+.mobile-menu summary::marker{content:""}
+.mobile-menu summary .menu-glyph{display:inline-flex;flex-direction:column;gap:3px;width:14px}
+.mobile-menu summary .menu-glyph span{display:block;height:2px;background:currentColor;border-radius:1px;transition:transform .16s var(--ease),opacity .16s var(--ease)}
+.mobile-menu[open] summary{background:var(--ink);color:var(--paper)}
+.mobile-menu[open] summary .menu-glyph span:first-child{transform:translateY(2.5px) rotate(45deg)}
+.mobile-menu[open] summary .menu-glyph span:last-child{transform:translateY(-2.5px) rotate(-45deg)}
+.mobile-panel{
+  position:absolute;
+  top:100%;
+  left:0;right:0;
+  z-index:70;
+  background:var(--paper-2);
+  border-bottom:1.5px solid var(--ink);
+  box-shadow:0 18px 32px rgba(20,32,27,.16);
+  padding:10px clamp(20px,3.4vw,48px) 22px;
+}
+.mobile-panel ul{list-style:none}
+.mobile-panel li + li{border-top:1px solid var(--rule)}
+.mobile-panel a.mobile-link{
+  display:flex;
+  align-items:center;
+  min-height:50px;
+  color:var(--ink);
+  font-family:var(--font-display);
+  font-size:1.25rem;
+  font-weight:700;
+  text-decoration:none;
+}
+.mobile-panel a.mobile-link:hover{color:var(--accent-ink)}
+.mobile-panel .btn{margin-top:14px}
+
+/* ============================================================
+   6. Hero
+   ============================================================ */
+.hero{
+  position:relative;
+  padding-block:clamp(40px,4.6vw,68px) clamp(48px,5.6vw,84px);
+  background:radial-gradient(920px 540px at 90% 18%,rgba(193,69,29,.085),rgba(193,69,29,0) 68%);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(32px,4.2vw,60px);
+  align-items:center;
+}
+.hero h1{
+  margin-top:18px;
+  font-size:clamp(2.6rem,1.3rem + 3.9vw,4.25rem);
+  max-width:14.5ch;
+}
+.hero-lede{
+  margin-top:22px;
+  max-width:47ch;
+  font-size:clamp(1.0625rem,1rem + .3vw,1.1875rem);
+  line-height:1.6;
+  color:var(--ink-2);
+}
+.hero-lede strong{color:var(--ink);font-weight:600}
+.hero-cta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px 22px;
+  margin-top:30px;
+}
+.hero-facts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 20px;
+  margin-top:22px;
+  list-style:none;
+  font-size:.875rem;
+  font-weight:500;
+  color:var(--ink-3);
+}
+.hero-facts li{display:inline-flex;align-items:center;gap:7px;line-height:1.4}
+.hero-facts .ico{width:15px;height:15px;color:var(--pine)}
+
+/* ============================================================
+   7. Brief artefact (the product sample)
+   ============================================================ */
+.hero-art{min-width:0}
+.brief-wrap{
+  position:relative;
+  isolation:isolate;
+  margin:0;
+}
+.brief-wrap::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  transform:translate(10px,10px);
+  background:var(--sheet);
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius-md);
+}
+.brief-card{
+  display:grid;
+  gap:12px;
+  padding:clamp(18px,2vw,26px);
+  background:var(--paper-2);
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius-md);
+}
+.brief-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.brief-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-mono);
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--ink);
+}
+.brief-kicker svg{width:20px;height:20px}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  padding:4px 7px;
+  border:1px solid var(--ink);
+  border-radius:4px;
+  background:var(--paper);
+  font-family:var(--font-mono);
+  font-size:.625rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  line-height:1;
+  text-transform:uppercase;
+  color:var(--ink-2);
+}
+.brief-meta{
+  padding-bottom:11px;
+  border-bottom:1px solid var(--rule);
+  font-family:var(--font-mono);
+  font-size:.7188rem;
+  letter-spacing:.02em;
+  color:var(--ink-3);
+}
+.brief-greeting{
+  font-family:var(--font-display);
+  font-size:1.28rem;
+  font-weight:700;
+  line-height:1.24;
+  letter-spacing:-.01em;
+  text-wrap:balance;
+}
+.brief-summary{
+  margin-top:-4px;
+  font-size:.9375rem;
+  line-height:1.5;
+  color:var(--ink-2);
+}
+.brief-summary strong{color:var(--ink);font-weight:600}
+.b-metrics{
+  display:grid;
+  gap:10px;
+  padding-top:12px;
+  border-top:1px solid var(--rule);
+}
+.b-label{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:.6875rem;
+  font-weight:600;
+  letter-spacing:.09em;
+  line-height:1.4;
+  text-transform:uppercase;
+  color:var(--ink-3);
+}
+.b-main{display:grid;gap:2px}
+.b-main-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:4px 10px;
+}
+.b-big{
+  font-family:var(--font-display);
+  font-size:clamp(2rem,1.55rem + 1.4vw,2.5rem);
+  font-weight:700;
+  line-height:1.02;
+  letter-spacing:-.022em;
+  font-variant-numeric:lining-nums tabular-nums;
+}
+.b-sub{
+  font-size:.7813rem;
+  line-height:1.4;
+  color:var(--ink-3);
+}
+.b-side{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px clamp(8px,1.4vw,16px);
+  padding-top:10px;
+  border-top:1px solid var(--rule);
+}
+.b-side-item{display:grid;gap:2px;min-width:0}
+.b-side-item dt{
+  font-family:var(--font-mono);
+  font-size:.6563rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  line-height:1.35;
+  text-transform:uppercase;
+  color:var(--ink-3);
+}
+.b-side-item dd{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:2px 5px;
+  margin:0;
+}
+.b-side-item dd.b-sub{display:block}
+.b-side-val{
+  font-size:1.0625rem;
+  font-weight:700;
+  line-height:1.25;
+  letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.delta{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:3px 8px;
+  border-radius:999px;
+  font-family:var(--font-sans);
+  font-size:.75rem;
+  font-weight:700;
+  line-height:1.15;
+  letter-spacing:0;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.delta--up{color:var(--pine);background:var(--pine-soft)}
+.delta--down{color:var(--amber);background:var(--amber-soft)}
+.delta--sm{padding:2px 6px;font-size:.6875rem}
+
+/* Chart (CSS bars: crisp labels at every width) */
+.b-chart{display:grid;gap:8px}
+.b-chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.b-chart-range{
+  font-family:var(--font-mono);
+  font-size:.6875rem;
+  color:var(--ink-3);
+  letter-spacing:.03em;
+}
+.chart{display:grid;gap:6px}
+.chart-plot{
+  position:relative;
+  height:136px;
+  margin-left:36px;
+  margin-right:2px;
+}
+.chart-line{
+  position:absolute;
+  left:0;right:0;
+  height:1px;
+  background:var(--rule);
+}
+.chart-line--base{height:1.5px;background:var(--ink)}
+.chart-tick{
+  position:absolute;
+  right:100%;
+  bottom:-6px;
+  margin-right:8px;
+  font-family:var(--font-mono);
+  font-size:.6563rem;
+  line-height:1.2;
+  color:var(--ink-3);
+  white-space:nowrap;
+}
+.chart-bars{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:clamp(6px,2.2vw,15px);
+  height:100%;
+  padding-inline:4px;
+}
+.chart-col{
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  height:100%;
+}
+.chart-bar{
+  display:block;
+  width:min(100%,28px);
+  height:var(--h);
+  background:var(--pine);
+  border-radius:4px 4px 0 0;
+}
+.chart-col.is-high .chart-bar{background:var(--accent)}
+.chart-tag{
+  position:absolute;
+  left:50%;
+  bottom:calc(var(--h) + 4px);
+  transform:translateX(-50%);
+  font-family:var(--font-mono);
+  font-size:.6563rem;
+  font-weight:700;
+  line-height:1.1;
+  color:var(--accent-ink);
+  white-space:nowrap;
+}
+.chart-days{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:clamp(6px,2.2vw,15px);
+  margin-left:36px;
+  margin-right:2px;
+  padding-inline:4px;
+  font-family:var(--font-mono);
+  font-size:.6875rem;
+  line-height:1.2;
+  color:var(--ink-3);
+  text-align:center;
+}
+.chart-days .is-high{color:var(--accent-ink);font-weight:700}
+.b-chart-cap{
+  font-size:.8125rem;
+  line-height:1.45;
+  color:var(--ink-2);
+}
+.b-chart-cap strong{color:var(--ink);font-weight:700}
+
+/* Action slip (shared component) */
+.slip{
+  position:relative;
+  overflow:hidden;
+  padding:13px 15px 14px 18px;
+  background:var(--accent-soft);
+  border-radius:8px;
+}
+.slip::before{
+  content:"";
+  position:absolute;
+  inset-block:0;
+  inset-inline-start:0;
+  width:4px;
+  background:var(--accent);
+}
+.slip-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:2px 12px;
+  font-family:var(--font-mono);
+  font-size:.6875rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  line-height:1.4;
+  text-transform:uppercase;
+  color:var(--accent-ink);
+}
+.slip-head span{
+  font-weight:600;
+  letter-spacing:.04em;
+  color:var(--ink-2);
+}
+.slip-list{
+  display:grid;
+  gap:9px;
+  margin-top:10px;
+  list-style:none;
+}
+.slip-list li{
+  display:grid;
+  grid-template-columns:17px minmax(0,1fr);
+  gap:9px;
+  align-items:start;
+}
+.slip-box{
+  width:16px;height:16px;
+  margin-top:2px;
+  border:1.5px solid var(--ink);
+  border-radius:4px;
+  background:var(--paper-2);
+}
+.slip-act{
+  font-size:.9063rem;
+  font-weight:600;
+  line-height:1.35;
+  color:var(--ink);
+}
+.slip-sub{
+  margin-top:2px;
+  font-size:.7813rem;
+  line-height:1.45;
+  color:var(--ink-2);
+}
+
+/* ============================================================
+   8. Tools band
+   ============================================================ */
+.tools{
+  background:var(--paper-2);
+  border-block:1px solid var(--ink);
+  padding-block:16px;
+}
+.tools-inner{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px clamp(12px,1.6vw,22px);
+}
+.tools-label{
+  flex:none;
+  font-family:var(--font-mono);
+  font-size:.6875rem;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+}
+.tools-list{
+  flex:1 1 520px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:4px 0;
+  list-style:none;
+}
+.tools-list li{
+  display:inline-flex;
+  align-items:center;
+  font-family:var(--font-display);
+  font-size:1rem;
+  font-weight:700;
+  letter-spacing:-.008em;
+  line-height:1.35;
+  color:var(--ink-2);
+  white-space:nowrap;
+}
+.tools-list li:not(:last-child)::after{
+  content:"·";
+  margin-inline:clamp(8px,1.2vw,15px);
+  color:var(--accent);
+  font-weight:700;
+}
+.tools-note{
+  flex:none;
+  font-size:.8125rem;
+  color:var(--ink-3);
+  white-space:nowrap;
+}
+
+/* ============================================================
+   9. Brief section — three numbered departments
+   ============================================================ */
+.brief{background:var(--paper)}
+.brief-rows{list-style:none}
+.brief-row{
+  display:grid;
+  grid-template-columns:64px minmax(0,3.7fr) minmax(0,6.3fr);
+  gap:20px clamp(20px,3vw,48px);
+  align-items:start;
+  padding-block:clamp(28px,3.6vw,44px);
+  border-top:1px solid var(--ink);
+}
+.brief-row:last-child{border-bottom:1px solid var(--ink)}
+.row-num{
+  font-family:var(--font-mono);
+  font-size:.8125rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  line-height:1.6;
+  color:var(--accent-ink);
+  padding-top:4px;
+}
+.row-copy h3{
+  font-size:clamp(1.5rem,1.25rem + .8vw,1.875rem);
+}
+.row-copy p{
+  margin-top:12px;
+  font-size:1rem;
+  line-height:1.62;
+  color:var(--ink-2);
+  max-width:38ch;
+}
+.row-copy .row-note{
+  margin-top:16px;
+  padding-top:12px;
+  border-top:1px solid var(--rule);
+  font-size:.875rem;
+  line-height:1.55;
+  color:var(--ink-3);
+}
+.specimen{
+  min-width:0;
+  padding:clamp(18px,2.2vw,28px);
+  background:var(--paper-2);
+  border:1px solid var(--ink);
+  border-radius:var(--radius-md);
+}
+.specimen-label{
+  font-family:var(--font-mono);
+  font-size:.6875rem;
+  font-weight:700;
+  letter-spacing:.11em;
+  line-height:1.4;
+  text-transform:uppercase;
+  color:var(--ink-3);
+}
+.specimen-quote{
+  margin-top:12px;
+  font-family:var(--font-display);
+  font-size:clamp(1.375rem,1.1rem + .9vw,1.6875rem);
+  font-weight:700;
+  line-height:1.28;
+  letter-spacing:-.012em;
+  text-wrap:pretty;
+}
+.specimen-quote mark{
+  color:inherit;
+  padding-inline:.05em;
+  background:linear-gradient(to top,var(--accent-soft) 0 44%,transparent 44%);
+}
+.specimen-foot{
+  margin-top:14px;
+  font-size:.8125rem;
+  line-height:1.5;
+  color:var(--ink-3);
+}
+.specimen--headline .specimen-foot{
+  padding-top:12px;
+  border-top:1px solid var(--rule);
+  font-family:var(--font-mono);
+  font-size:.6875rem;
+  letter-spacing:.03em;
+}
+.drivers{
+  list-style:none;
+  margin-top:10px;
+}
+.drivers li{
+  padding-block:10px;
+  border-top:1px solid var(--rule);
+}
+.drivers li:first-child{border-top:0;padding-top:4px}
+.d-line{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px 16px;
+}
+.d-name{
+  font-size:.9688rem;
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.4;
+}
+.d-val{
+  flex:none;
+  font-family:var(--font-mono);
+  font-size:.9375rem;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.d-val--up{color:var(--pine)}
+.d-val--down{color:var(--amber)}
+.d-note{
+  margin-top:2px;
+  font-size:.8125rem;
+  line-height:1.5;
+  color:var(--ink-2);
+  max-width:56ch;
+}
+.d-total{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:2px;
+  padding-top:12px !important;
+  border-top:1.5px solid var(--ink) !important;
+  font-size:.9688rem;
+  font-weight:700;
+  color:var(--ink);
+}
+.d-total .d-val{font-size:1.0625rem;color:var(--ink)}
+.specimen--slip{padding:clamp(16px,2vw,24px)}
+.brief-promise{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  max-width:74ch;
+  margin-top:clamp(24px,3vw,36px);
+  margin-left:auto;
+  font-size:.9688rem;
+  line-height:1.6;
+  color:var(--ink-2);
+}
+.brief-promise svg{
+  flex:none;
+  width:30px;height:30px;
+  margin-top:2px;
+  color:var(--accent);
+}
+.brief-promise strong{color:var(--ink)}
+
+/* ============================================================
+   10. How it works
+   ============================================================ */
+.how{
+  background:var(--paper-3);
+  border-block:1px solid var(--ink);
+}
+.how .sec-lede{color:var(--ink-2)}
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(24px,3.2vw,48px);
+  list-style:none;
+}
+.step{
+  padding-top:18px;
+  border-top:1.5px solid var(--ink);
+}
+.step-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:4px 12px;
+  font-family:var(--font-mono);
+  font-size:.6875rem;
+  font-weight:600;
+  letter-spacing:.1em;
+  line-height:1.4;
+  text-transform:uppercase;
+  color:var(--ink-3);
+}
+.step-meta .step-num{font-weight:700;color:var(--accent-ink)}
+.step h3{
+  margin-top:14px;
+  font-size:clamp(1.375rem,1.2rem + .6vw,1.625rem);
+  max-width:18ch;
+}
+.step p{
+  margin-top:10px;
+  font-size:1rem;
+  line-height:1.62;
+  color:var(--ink-2);
+  max-width:40ch;
+}
+
+/* ============================================================
+   11. Pricing & terms
+   ============================================================ */
+.pricing{background:var(--paper)}
+.plans{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);
+  gap:clamp(22px,2.8vw,42px);
+  align-items:stretch;
+}
+.plan{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  min-width:0;
+}
+.plan--side{
+  padding-block:26px;
+  border-top:2px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+}
+.plan--feature{
+  position:relative;
+  overflow:hidden;
+  padding:30px clamp(20px,2.2vw,30px) 28px;
+  background:var(--ink);
+  color:var(--on-ink);
+  border-radius:var(--radius-md);
+  --focus-ring:#FFE0CC;
+}
+.plan--feature::before{
+  content:"";
+  position:absolute;
+  inset-inline:0;
+  top:0;
+  height:4px;
+  background:var(--accent-line);
+}
+.plan-badge{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:-4px;
+  font-family:var(--font-mono);
+  font-size:.6875rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  line-height:1.4;
+  text-transform:uppercase;
+  color:var(--accent-light);
+}
+.plan-badge::before{
+  content:"";
+  flex:none;
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--accent-line);
+}
+.plan-name{
+  font-family:var(--font-display);
+  font-size:1.75rem;
+  font-weight:700;
+  line-height:1.1;
+  letter-spacing:-.018em;
+}
+.plan-for{
+  margin-top:6px;
+  font-size:.9375rem;
+  line-height:1.5;
+  color:var(--ink-2);
+  max-width:34ch;
+}
+.plan-price-wrap{
+  padding-bottom:16px;
+  border-bottom:1px solid var(--rule);
+}
+.plan-price{
+  display:flex;
+  align-items:baseline;
+  gap:2px;
+  font-family:var(--font-display);
+  font-size:clamp(2.9rem,2.3rem + 1.7vw,3.55rem);
+  font-weight:700;
+  line-height:.95;
+  letter-spacing:-.03em;
+  font-variant-numeric:lining-nums tabular-nums;
+}
+.plan-cur{
+  align-self:flex-start;
+  margin-top:.2em;
+  font-size:.52em;
+  line-height:1;
+}
+.plan-per{
+  margin-left:4px;
+  font-family:var(--font-sans);
+  font-size:.9375rem;
+  font-weight:600;
+  letter-spacing:0;
+  color:var(--ink-3);
+}
+.plan-bill{
+  margin-top:8px;
+  font-size:.875rem;
+  font-weight:600;
+  line-height:1.4;
+  color:var(--ink-2);
+}
+.plan-annual{
+  margin-top:4px;
+  font-size:.875rem;
+  line-height:1.5;
+  color:var(--ink-2);
+}
+.plan-annual strong{font-weight:700;color:var(--ink)}
+.plan-features{
+  flex:1 1 auto;
+  display:grid;
+  gap:2px;
+  align-content:start;
+  list-style:none;
+}
+.plan-features li{
+  display:grid;
+  grid-template-columns:20px minmax(0,1fr);
+  gap:9px;
+  align-items:start;
+  padding-block:6px;
+  font-size:.9375rem;
+  line-height:1.5;
+  color:var(--ink-2);
+}
+.plan-features .ico{width:18px;height:18px;margin-top:3px;color:var(--pine)}
+.plan-features li.plan-feat-lead{
+  grid-template-columns:minmax(0,1fr);
+  padding-bottom:10px;
+  margin-bottom:4px;
+  border-bottom:1px dashed var(--rule);
+  font-weight:600;
+  color:var(--ink);
+}
+.plan-features li.plan-feat-lead + li{padding-top:4px}
+.plan-cta{width:100%;margin-top:2px}
+
+/* Feature (dark) plan colour roles */
+.plan--feature .plan-for,
+.plan--feature .plan-bill,
+.plan--feature .plan-annual{color:var(--on-ink-2)}
+.plan--feature .plan-annual strong{color:var(--on-ink)}
+.plan--feature .plan-per{color:var(--on-ink-3)}
+.plan--feature .plan-price-wrap{border-color:rgba(244,238,226,.22)}
+.plan--feature .plan-features li{color:var(--on-ink-2)}
+.plan--feature .plan-features .ico{color:var(--accent-light)}
+.plan--feature .plan-features li.plan-feat-lead{color:var(--on-ink);border-color:rgba(244,238,226,.24)}
+
+/* Terms & definitions */
+.terms{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px clamp(28px,4vw,60px);
+  margin-top:clamp(32px,4vw,52px);
+  padding-top:26px;
+  border-top:1.5px solid var(--ink);
+}
+.terms h3{
+  font-size:1.3125rem;
+  margin-bottom:12px;
+}
+.plain-list{
+  list-style:none;
+  display:grid;
+  gap:10px;
+}
+.plain-list li{
+  position:relative;
+  padding-inline-start:17px;
+  font-size:.9063rem;
+  line-height:1.6;
+  color:var(--ink-2);
+  max-width:54ch;
+}
+.plain-list li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.66em;
+  width:5px;height:5px;
+  background:var(--accent);
+  border-radius:1px;
+}
+.plain-list strong{color:var(--ink);font-weight:600}
+
+/* ============================================================
+   12. FAQ
+   ============================================================ */
+.faq{
+  background:var(--paper-2);
+  border-block:1px solid var(--ink);
+}
+.faq-grid{
+  display:grid;
+  grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:clamp(32px,5vw,76px);
+  align-items:start;
+}
+.faq-intro h2{
+  margin-top:16px;
+  font-size:clamp(2.05rem,1.25rem + 2.55vw,3.375rem);
+  max-width:16ch;
+}
+.faq-intro .sec-lede{margin-top:22px}
+.faq-intro .sec-lede a{
+  color:var(--accent-ink);
+  font-weight:600;
+  text-decoration:underline;
+  text-decoration-thickness:1.5px;
+  text-underline-offset:3px;
+  overflow-wrap:anywhere;
+}
+.faq-intro .sec-lede a:hover{color:var(--ink)}
+.faq-list{border-bottom:1px solid var(--ink)}
+.faq-item{border-top:1px solid var(--ink)}
+.faq-item summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  min-height:64px;
+  padding:18px 0;
+  list-style:none;
+  cursor:pointer;
+  font-family:var(--font-display);
+  font-size:clamp(1.125rem,1.02rem + .42vw,1.3125rem);
+  font-weight:700;
+  line-height:1.32;
+  letter-spacing:-.008em;
+  color:var(--ink);
+  border-radius:3px;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::marker{content:""}
+.faq-item summary:hover .faq-q{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.faq-icon{
+  position:relative;
+  flex:none;
+  width:28px;height:28px;
+  border:1.5px solid var(--ink);
+  border-radius:50%;
+  transition:background-color .16s var(--ease),border-color .16s var(--ease);
+}
+.faq-icon::before,.faq-icon::after{
+  content:"";
+  position:absolute;
+  left:50%;top:50%;
+  background:var(--ink);
+  border-radius:1px;
+  transition:transform .16s var(--ease),background-color .16s var(--ease);
+}
+.faq-icon::before{width:12px;height:2px;transform:translate(-50%,-50%)}
+.faq-icon::after{width:2px;height:12px;transform:translate(-50%,-50%)}
+.faq-item[open] .faq-icon{background:var(--ink)}
+.faq-item[open] .faq-icon::before{background:var(--paper)}
+.faq-item[open] .faq-icon::after{transform:translate(-50%,-50%) scaleY(0);background:var(--paper)}
+.faq-a{padding:0 46px 22px 0;max-width:66ch}
+.faq-a p{color:var(--ink-2);font-size:1rem;line-height:1.65}
+.faq-a p + p{margin-top:10px}
+.faq-a strong{color:var(--ink);font-weight:600}
+
+/* ============================================================
+   13. Start / trial form
+   ============================================================ */
+.start{
+  position:relative;
+  overflow:clip;
+  background:var(--ink);
+  color:var(--on-ink);
+  padding-bottom:clamp(64px,7vw,104px);
+  --focus-ring:#FFE0CC;
+}
+.start-pulse{
+  display:block;
+  width:100%;
+  height:44px;
+  color:var(--accent-line);
+  margin-bottom:clamp(28px,3.8vw,52px);
+}
+.start-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.9fr);
+  gap:clamp(36px,5.5vw,84px);
+  align-items:center;
+}
+.start-copy .eyebrow{color:var(--accent-light)}
+.start-copy .eyebrow::before{background:var(--accent-line)}
+.start h2{
+  margin-top:16px;
+  color:var(--on-ink);
+  font-size:clamp(2.3rem,1.35rem + 3.1vw,3.9rem);
+  max-width:14ch;
+}
+.start h2 em{text-decoration-color:var(--accent-line)}
+.start-lede{
+  margin-top:20px;
+  max-width:46ch;
+  font-size:clamp(1.0625rem,1rem + .35vw,1.1875rem);
+  line-height:1.6;
+  color:var(--on-ink-2);
+}
+.start-facts{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px 22px;
+  margin-top:26px;
+  list-style:none;
+}
+.start-facts li{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  font-size:.9375rem;
+  line-height:1.45;
+  color:var(--on-ink-2);
+}
+.start-facts .ico{width:17px;height:17px;margin-top:2px;color:var(--accent-light)}
+.start-help{
+  margin-top:26px;
+  max-width:46ch;
+  font-size:.9375rem;
+  line-height:1.6;
+  color:var(--on-ink-3);
+}
+.trial-card{
+  min-width:0;
+  padding:clamp(22px,2.5vw,34px);
+  background:var(--paper-2);
+  color:var(--ink);
+  border-radius:var(--radius-md);
+  box-shadow:10px 10px 0 var(--accent);
+  --focus-ring:var(--ink);
+}
+.trial-card .eyebrow{color:var(--accent-ink)}
+.trial-card .eyebrow::before{background:var(--accent)}
+.trial-form{display:grid;gap:14px}
+.trial-title{
+  font-family:var(--font-display);
+  font-size:clamp(1.65rem,1.4rem + .7vw,1.95rem);
+  font-weight:700;
+  line-height:1.12;
+  letter-spacing:-.018em;
+  margin-top:2px;
+}
+.trial-title:focus{outline:none}
+.trial-sub{
+  margin-top:-4px;
+  margin-bottom:2px;
+  font-size:.9375rem;
+  line-height:1.55;
+  color:var(--ink-2);
+  max-width:40ch;
+}
+.field{display:grid;gap:6px}
+.field label{
+  font-size:.875rem;
+  font-weight:600;
+  line-height:1.3;
+  color:var(--ink);
+}
+.field input,
+.field select{
+  width:100%;
+  min-height:48px;
+  padding:10px 14px;
+  background:#FFFDF8;
+  color:var(--ink);
+  border:1.5px solid var(--field-border);
+  border-radius:var(--radius-sm);
+  font-family:var(--font-sans);
+  font-size:1rem;
+  font-weight:500;
+  line-height:1.4;
+  transition:border-color .15s var(--ease),background-color .15s var(--ease);
+}
+.field input:hover,
+.field select:hover{border-color:var(--ink-2)}
+.field input:focus-visible,
+.field select:focus-visible{
+  outline:2.5px solid var(--ink);
+  outline-offset:1px;
+  border-color:var(--ink);
+}
+.field input[aria-invalid="true"]{
+  border-color:var(--error);
+  background:var(--error-bg);
+}
+.select-wrap{position:relative}
+.select-wrap select{
+  appearance:none;
+  -webkit-appearance:none;
+  padding-right:42px;
+  cursor:pointer;
+}
+.select-chev{
+  position:absolute;
+  right:14px;
+  top:50%;
+  width:16px;height:16px;
+  margin-top:-8px;
+  pointer-events:none;
+  color:var(--ink-2);
+}
+.field-hint{
+  font-size:.8125rem;
+  line-height:1.45;
+  color:var(--ink-3);
+}
+.field-error{
+  display:flex;
+  gap:7px;
+  align-items:flex-start;
+  font-size:.8438rem;
+  font-weight:600;
+  line-height:1.45;
+  color:var(--error);
+}
+.field-error::before{
+  content:"!";
+  flex:none;
+  width:16px;height:16px;
+  margin-top:1px;
+  border-radius:50%;
+  background:var(--error);
+  color:var(--on-accent);
+  font-family:var(--font-sans);
+  font-size:.6875rem;
+  font-weight:700;
+  line-height:16px;
+  text-align:center;
+}
+.trial-form .btn--block{min-height:52px;margin-top:4px}
+.trial-fine{
+  font-size:.8125rem;
+  line-height:1.55;
+  color:var(--ink-2);
+}
+.demo-note{
+  padding-top:12px;
+  border-top:1px dashed var(--rule);
+  font-size:.7813rem;
+  line-height:1.5;
+  color:var(--ink-3);
+}
+.demo-note strong{color:var(--ink-2);font-weight:700}
+.trial-success{display:grid;gap:12px;justify-items:start}
+.success-mark{
+  display:grid;
+  place-items:center;
+  width:46px;height:46px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--on-accent);
+}
+.success-mark svg{width:22px;height:22px}
+.success-next{
+  display:grid;
+  gap:8px;
+  width:100%;
+  margin-top:2px;
+  list-style:none;
+}
+.success-next li{
+  position:relative;
+  padding-inline-start:21px;
+  font-size:.9063rem;
+  line-height:1.5;
+  color:var(--ink-2);
+}
+.success-next li::before{
+  content:"";
+  position:absolute;
+  left:3px;
+  top:.55em;
+  width:6px;height:6px;
+  background:var(--accent);
+  border-radius:1px;
+}
+.success-next strong{color:var(--ink);font-weight:600}
+.trial-success .demo-note{width:100%}
+.trial-success .btn{margin-top:4px}
+
+/* ============================================================
+   14. Footer
+   ============================================================ */
+.site-footer{
+  background:var(--ink);
+  color:var(--on-ink-2);
+  padding-block:clamp(44px,5vw,64px) 28px;
+  --focus-ring:#FFE0CC;
+}
+.site-footer .brand{color:var(--on-ink)}
+.site-footer .mark-tile{fill:var(--paper)}
+.site-footer .mark-pulse{stroke:var(--ink)}
+.footer-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,.65fr) minmax(0,1fr);
+  gap:32px clamp(28px,4vw,64px);
+  padding-bottom:36px;
+  border-bottom:1px solid rgba(244,238,226,.18);
+}
+.footer-brand p{
+  margin-top:14px;
+  max-width:34ch;
+  font-size:.9375rem;
+  line-height:1.6;
+  color:var(--on-ink-2);
+}
+.footer-brand .footer-mail{
+  display:inline-block;
+  margin-top:4px;
+  font-size:.9375rem;
+}
+.footer-h{
+  margin-bottom:10px;
+  font-family:var(--font-mono);
+  font-size:.6875rem;
+  font-weight:700;
+  letter-spacing:.12em;
+  line-height:1.4;
+  text-transform:uppercase;
+  color:var(--on-ink-3);
+}
+.footer-nav ul,
+.footer-notes ul{list-style:none}
+.footer-nav a{
+  display:inline-flex;
+  align-items:center;
+  min-height:40px;
+  padding-block:6px;
+  color:var(--on-ink);
+  font-size:.9688rem;
+  text-decoration:none;
+  text-underline-offset:4px;
+}
+.footer-nav a:hover{
+  text-decoration:underline;
+  text-decoration-color:var(--accent-line);
+  text-decoration-thickness:2px;
+}
+.footer-notes li{
+  display:flex;
+  gap:10px;
+  padding-block:4px;
+  font-size:.9375rem;
+  line-height:1.5;
+  color:var(--on-ink-2);
+}
+.footer-notes li::before{
+  content:"";
+  flex:none;
+  width:5px;height:5px;
+  margin-top:9px;
+  background:var(--accent-line);
+  border-radius:1px;
+}
+.footer-base{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px 28px;
+  padding-top:22px;
+  font-size:.8125rem;
+  line-height:1.55;
+  color:var(--on-ink-3);
+}
+.footer-disclosure{flex:1 1 380px;max-width:64ch}
+.footer-tag{white-space:nowrap;color:var(--on-ink-2)}
+
+/* ============================================================
+   15. Responsive
+   ============================================================ */
+@media (max-width:1000px){
+  .plans{
+    grid-template-columns:minmax(0,1fr);
+    gap:20px;
+    max-width:640px;
+    margin-inline:auto;
+  }
+  .plan--side{
+    padding:24px clamp(20px,3vw,26px);
+    background:var(--paper-2);
+    border:1px solid var(--ink);
+    border-radius:var(--radius-md);
+  }
+  .plan--feature{padding:30px clamp(20px,3vw,28px) 28px}
+}
+@media (max-width:960px){
+  .start-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .trial-card{max-width:600px}
+  .start-facts{max-width:520px}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-brand{grid-column:1 / -1}
+}
+@media (max-width:940px){
+  .site-nav{display:none}
+  .mobile-menu{display:block}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .hero-copy{max-width:660px}
+  .hero-art{width:100%;max-width:580px;margin-inline:auto}
+  .hero h1{max-width:15ch}
+}
+@media (max-width:900px){
+  .sec-head{grid-template-columns:minmax(0,1fr);align-items:start}
+  .sec-head h2{max-width:22ch}
+  .faq-grid{grid-template-columns:minmax(0,1fr)}
+  .faq-intro h2{max-width:20ch}
+  .brief-row{
+    grid-template-columns:44px minmax(0,1fr);
+    gap:14px 16px;
+  }
+  .row-num{padding-top:6px}
+  .row-copy{grid-column:2}
+  .specimen{grid-column:2}
+  .row-copy p{max-width:56ch}
+}
+@media (max-width:840px){
+  .steps{grid-template-columns:minmax(0,1fr);gap:28px}
+  .step h3{max-width:26ch}
+  .step p{max-width:58ch}
+  .terms{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+@media (max-width:620px){
+  .footer-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .start-facts{grid-template-columns:minmax(0,1fr)}
+  .brief-promise{margin-left:0}
+}
+@media (max-width:560px){
+  .header-cta{display:none}
+  .header-inner{min-height:62px}
+  .site-header{border-top-width:4px}
+  .hero{padding-top:32px}
+  .hero-cta{gap:10px 18px}
+  .hero-cta .btn--lg{width:100%}
+  .hero-cta .link-arrow{min-height:44px}
+  .faq-a{padding-right:0}
+  .trial-card{box-shadow:6px 6px 0 var(--accent)}
+  .tools-note{white-space:normal}
+  .specimen-quote{font-size:1.3125rem}
+  .brief-row{grid-template-columns:minmax(0,1fr);gap:12px}
+  .row-copy,.specimen{grid-column:1}
+  .row-num{padding-top:0}
+  .b-side{gap:8px 10px}
+  .b-side-item dd:not(.b-sub){flex-direction:column;align-items:flex-start;gap:3px}
+}
+@media (max-width:400px){
+  .b-side{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .b-side-val{font-size:1rem}
+  .chart-plot{height:124px;margin-left:32px}
+  .chart-days{margin-left:32px}
+  .brief-wrap::before{transform:translate(6px,6px)}
+  .plan--feature,.plan--side{padding-inline:18px}
+  .footer-tag{white-space:normal}
+  .brand{font-size:1.375rem}
+}
+
+/* ============================================================
+   16. Motion, contrast & forced-colors preferences
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+  .btn:active{transform:none}
+}
+@media (prefers-contrast:more){
+  :root{
+    --ink-2:#26302B;
+    --ink-3:#3F4A44;
+    --rule:#8E8676;
+  }
+  .plan--feature .plan-for,
+  .plan--feature .plan-bill,
+  .plan--feature .plan-annual,
+  .plan--feature .plan-features li{color:#F4EEE2}
+  .brief-card,.specimen,.plan--side{border-width:2px}
+}
+@media (forced-colors:active){
+  .btn,.brief-card,.specimen,.trial-card,.plan--side,.plan--feature,.tag,.mobile-menu summary,
+  .field input,.field select{border:1px solid ButtonText}
+  .chart-bar{background:CanvasText;forced-color-adjust:none}
+  .chart-col.is-high .chart-bar{background:Highlight;forced-color-adjust:none}
+  .eyebrow::before,.plan-badge::before,.plain-list li::before,.footer-notes li::before{background:CanvasText}
+}
+</style>
+</head>
+
+<body id="top">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="PulseBoard — back to top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect class="mark-tile" width="32" height="32" rx="8"></rect>
+        <path class="mark-pulse" d="M6.5 17.5h4.2l2.4-7 3.8 11.5 2.6-8 1 3.5h5" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <span>PulseBoard</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul role="list">
+        <li><a href="#brief">The brief</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--primary btn--sm header-cta" href="#start" data-plan="mainstreet">Start free trial</a>
+      <details class="mobile-menu" id="mobile-menu">
+        <summary>
+          <span class="menu-glyph" aria-hidden="true"><span></span><span></span></span>
+          Menu
+        </summary>
+        <div class="mobile-panel">
+          <nav aria-label="Mobile">
+            <ul role="list">
+              <li><a class="mobile-link" href="#brief">The brief</a></li>
+              <li><a class="mobile-link" href="#how">How it works</a></li>
+              <li><a class="mobile-link" href="#pricing">Pricing</a></li>
+              <li><a class="mobile-link" href="#faq">Questions</a></li>
+            </ul>
+          </nav>
+          <a class="btn btn--primary btn--block" href="#start" data-plan="mainstreet">Start 14-day free trial</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">For cafés, shops, salons &amp; studios</p>
+        <h1 id="hero-title">Know what changed in your business <em>last week.</em></h1>
+        <p class="hero-lede">
+          PulseBoard reads your sales, foot traffic, bookings and ad spend — then writes one plain-English Monday brief:
+          <strong>what moved, why it moved, and what to do about it</strong> before Friday.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn--primary btn--lg" href="#start" data-plan="mainstreet">Start 14-day free trial</a>
+          <a class="link-arrow" href="#brief">
+            See a sample brief
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v11.4M5.8 11.2L10 15.4l4.2-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </a>
+        </div>
+        <ul class="hero-facts" role="list">
+          <li>
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            No card required
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            10-minute setup
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Export your data anytime
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-art">
+        <figure class="brief-wrap">
+          <figcaption class="sr-only">Sample Monday brief for Fern &amp; Field Café. All figures are illustrative sample data.</figcaption>
+          <div class="brief-card">
+            <div class="brief-top">
+              <span class="brief-kicker">
+                <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                  <rect class="mark-tile" width="32" height="32" rx="8"></rect>
+                  <path class="mark-pulse" d="M6.5 17.5h4.2l2.4-7 3.8 11.5 2.6-8 1 3.5h5" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                Monday brief
+              </span>
+              <span class="tag">Sample data</span>
+            </div>
+
+            <p class="brief-meta">Fern &amp; Field Café · Week of Mar 16–22, 2026</p>
+
+            <p class="brief-greeting">Morning, Maya. Here’s what moved at Fern &amp; Field Café.</p>
+            <p class="brief-summary">Revenue rose <strong>12.4%</strong> to <strong>$18,420</strong> — your best week since December, carried by Thursday’s tasting event.</p>
+
+            <div class="b-metrics">
+              <div class="b-main">
+                <span class="b-label">Net revenue</span>
+                <div class="b-main-row">
+                  <span class="b-big">$18,420</span>
+                  <span class="delta delta--up"><span aria-hidden="true">↑</span><span class="sr-only">up</span> 12.4%</span>
+                </div>
+                <span class="b-sub">vs. $16,386 last week</span>
+              </div>
+
+              <dl class="b-side">
+                <div class="b-side-item">
+                  <dt>Foot traffic</dt>
+                  <dd>
+                    <span class="b-side-val">1,284</span>
+                    <span class="delta delta--up delta--sm"><span aria-hidden="true">↑</span><span class="sr-only">up</span> 8.1%</span>
+                  </dd>
+                  <dd class="b-sub">was 1,188</dd>
+                </div>
+                <div class="b-side-item">
+                  <dt>Avg. ticket</dt>
+                  <dd>
+                    <span class="b-side-val">$14.35</span>
+                    <span class="delta delta--up delta--sm"><span aria-hidden="true">↑</span><span class="sr-only">up</span> 4.0%</span>
+                  </dd>
+                  <dd class="b-sub">was $13.79</dd>
+                </div>
+                <div class="b-side-item">
+                  <dt>Returning</dt>
+                  <dd>
+                    <span class="b-side-val">38%</span>
+                    <span class="delta delta--down delta--sm"><span aria-hidden="true">↓</span><span class="sr-only">down</span> 3.1 pts</span>
+                  </dd>
+                  <dd class="b-sub">was 41.1%</dd>
+                </div>
+              </dl>
+            </div>
+
+            <figure class="b-chart">
+              <figcaption class="b-chart-head">
+                <span class="b-label">Daily net revenue</span>
+                <span class="b-chart-range">Mon–Sun</span>
+              </figcaption>
+              <div class="chart" role="img" aria-label="Bar chart of daily net revenue, March 16 to 22: Monday $2,380; Tuesday $2,560; Wednesday $2,310; Thursday $3,120, the week's high; Friday $2,840; Saturday $2,960; Sunday $2,250.">
+                <div class="chart-plot" aria-hidden="true">
+                  <span class="chart-line" style="bottom:83.33%"><span class="chart-tick">$3k</span></span>
+                  <span class="chart-line" style="bottom:41.67%"><span class="chart-tick">$1.5k</span></span>
+                  <span class="chart-line chart-line--base" style="bottom:0"><span class="chart-tick">$0</span></span>
+                  <div class="chart-bars">
+                    <div class="chart-col" style="--h:66.1%"><span class="chart-bar"></span></div>
+                    <div class="chart-col" style="--h:71.1%"><span class="chart-bar"></span></div>
+                    <div class="chart-col" style="--h:64.2%"><span class="chart-bar"></span></div>
+                    <div class="chart-col is-high" style="--h:86.7%"><span class="chart-bar"></span><span class="chart-tag">$3,120</span></div>
+                    <div class="chart-col" style="--h:78.9%"><span class="chart-bar"></span></div>
+                    <div class="chart-col" style="--h:82.2%"><span class="chart-bar"></span></div>
+                    <div class="chart-col" style="--h:62.5%"><span class="chart-bar"></span></div>
+                  </div>
+                </div>
+                <div class="chart-days" aria-hidden="true">
+                  <span>Mon</span><span>Tue</span><span>Wed</span><span class="is-high">Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                </div>
+              </div>
+              <p class="b-chart-cap">Thursday’s tasting event added <strong>$1,640</strong> — the week’s high at $3,120.</p>
+            </figure>
+
+            <div class="slip">
+              <p class="slip-head">Do this next <span>2 items · $340 at stake</span></p>
+              <ul class="slip-list" role="list">
+                <li>
+                  <span class="slip-box" aria-hidden="true"></span>
+                  <div>
+                    <p class="slip-act">Reorder oat milk by Wednesday.</p>
+                    <p class="slip-sub">3 days of stock left at this week’s pace; last Thursday you ran out at 11:20&nbsp;a.m.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="slip-box" aria-hidden="true"></span>
+                  <div>
+                    <p class="slip-act">Move $60 of Saturday’s ad budget to Thursday.</p>
+                    <p class="slip-sub">Saturday cost $9.40 per visit; event nights averaged $3.10.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOOLS BAND ================= -->
+  <section class="tools" aria-label="Works with the tools you already use">
+    <div class="container tools-inner">
+      <p class="tools-label">Pulls from</p>
+      <ul class="tools-list" role="list">
+        <li>Square</li>
+        <li>Clover</li>
+        <li>Stripe</li>
+        <li>Shopify</li>
+        <li>Toast</li>
+        <li>Google Business Profile</li>
+        <li>Meta Ads</li>
+        <li>Xero</li>
+        <li>QuickBooks</li>
+      </ul>
+      <p class="tools-note">+ 14 more · read-only</p>
+    </div>
+  </section>
+
+  <!-- ================= 01 · THE BRIEF ================= -->
+  <section class="section brief" id="brief" aria-labelledby="brief-h">
+    <div class="container">
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow">01 — What lands on Monday</p>
+          <h2 id="brief-h">A briefing, not another <em>dashboard.</em></h2>
+        </div>
+        <p class="sec-lede">
+          Most analytics tools hand you charts and wish you luck. PulseBoard reads across your tools and writes the three things you actually need: what changed, what caused it, and what to do next.
+        </p>
+      </header>
+
+      <ol class="brief-rows" role="list">
+        <li class="brief-row">
+          <span class="row-num" aria-hidden="true">01</span>
+          <div class="row-copy">
+            <h3>The headline</h3>
+            <p>What changed, in one sentence, with the number behind it. No chart-reading required.</p>
+            <p class="row-note">Every figure links to the sales, bookings or spend that made it.</p>
+          </div>
+          <div class="specimen specimen--headline">
+            <p class="specimen-label">Excerpt · Revenue line</p>
+            <p class="specimen-quote">“Revenue rose <mark>12.4%</mark> to $18,420 — your best week since December, carried by Thursday’s tasting event.”</p>
+            <p class="specimen-foot">Net sales after refunds · Mar 16–22 vs. Mar 9–15</p>
+          </div>
+        </li>
+
+        <li class="brief-row">
+          <span class="row-num" aria-hidden="true">02</span>
+          <div class="row-copy">
+            <h3>The reason</h3>
+            <p>PulseBoard lines up foot traffic, bookings, promotions and events across your tools to show what actually drove the number.</p>
+            <p class="row-note">Estimates compare each day with your usual pattern for that weekday — and every brief shows the math.</p>
+          </div>
+          <div class="specimen">
+            <p class="specimen-label">Where the extra $2,034 came from</p>
+            <ul class="drivers" role="list">
+              <li>
+                <div class="d-line"><span class="d-name">Thursday tasting event</span><span class="d-val d-val--up">+$1,640</span></div>
+                <p class="d-note">46 extra visits; hourly sales ran 52% above a normal Thursday.</p>
+              </li>
+              <li>
+                <div class="d-line"><span class="d-name">Saturday market closing early</span><span class="d-val d-val--down">−$310</span></div>
+                <p class="d-note">The last two hours ran 41% below a normal Saturday.</p>
+              </li>
+              <li>
+                <div class="d-line"><span class="d-name">Rest of the week</span><span class="d-val d-val--up">+$704</span></div>
+                <p class="d-note">Tuesday and Friday each ran about 6% ahead of your usual pace.</p>
+              </li>
+              <li class="d-total"><span>Net change vs. last week</span><span class="d-val">+$2,034</span></li>
+            </ul>
+            <p class="specimen-foot">Estimated by comparing hourly sales and traffic with a typical week.</p>
+          </div>
+        </li>
+
+        <li class="brief-row">
+          <span class="row-num" aria-hidden="true">03</span>
+          <div class="row-copy">
+            <h3>The next move</h3>
+            <p>One or two specific actions, ranked by dollars at stake — not a to-do list you have to interpret.</p>
+            <p class="row-note">Mark an action done or dismiss it. Next week’s brief remembers what you told it.</p>
+          </div>
+          <div class="specimen specimen--slip">
+            <div class="slip">
+              <p class="slip-head">Do this next <span>2 items · $340 at stake</span></p>
+              <ul class="slip-list" role="list">
+                <li>
+                  <span class="slip-box" aria-hidden="true"></span>
+                  <div>
+                    <p class="slip-act">Reorder oat milk by Wednesday.</p>
+                    <p class="slip-sub">3 days of stock left at this week’s pace; last Thursday you ran out at 11:20&nbsp;a.m. A normal week’s buffer is 5 days.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="slip-box" aria-hidden="true"></span>
+                  <div>
+                    <p class="slip-act">Move $60 of Saturday’s ad budget to Thursday.</p>
+                    <p class="slip-sub">Saturday cost $9.40 per visit; event nights averaged $3.10. Same spend, roughly 24 more visits.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <p class="specimen-foot">Each action says what it’s worth and how we know. If the data can’t support a recommendation, it doesn’t appear.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="brief-promise">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="none" stroke="currentColor" stroke-width="2"></rect>
+          <path d="M7 17.5h4.2l2.4-7 3.8 11.5 2.6-8 1 3.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span><strong>No guessed reasons.</strong> When the numbers can’t explain a change with confidence, the brief says so instead of inventing a story.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= 02 · HOW IT WORKS ================= -->
+  <section class="section how" id="how" aria-labelledby="how-h">
+    <div class="container">
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow">02 — How it works</p>
+          <h2 id="how-h">From till to first brief in about <em>ten minutes.</em></h2>
+        </div>
+        <p class="sec-lede">
+          No implementation call, no analyst, no second spreadsheet to maintain. Connect what you already use and answer four quick questions about how your week usually runs.
+        </p>
+      </header>
+
+      <ol class="steps" role="list">
+        <li class="step">
+          <p class="step-meta"><span class="step-num">Step 1</span><span>About 6 minutes</span></p>
+          <h3>Connect your till, calendar and ads.</h3>
+          <p>One-click, read-only links for Square, Clover, Stripe, Shopify, Toast, Google Business Profile and Meta Ads. Most owners connect three sources in under six minutes.</p>
+        </li>
+        <li class="step">
+          <p class="step-meta"><span class="step-num">Step 2</span><span>About 4 minutes</span></p>
+          <h3>Tell us what a good week looks like.</h3>
+          <p>Four questions: your busiest days, a weekly revenue target, rough margins and the events you already track. Change any answer later; the next brief adapts.</p>
+        </li>
+        <li class="step">
+          <p class="step-meta"><span class="step-num">Step 3</span><span>Mondays, 7:00&nbsp;a.m.</span></p>
+          <h3>Read Monday’s brief — or peek right away.</h3>
+          <p>Your first brief lands in your inbox and on your phone at 7:00&nbsp;a.m. Monday. Right after setup, you can preview last week’s numbers while the rest of your history syncs.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 03 · PRICING ================= -->
+  <section class="section pricing" id="pricing" aria-labelledby="pricing-h">
+    <div class="container">
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow">03 — Pricing &amp; terms</p>
+          <h2 id="pricing-h">Flat pricing, written in <em>plain English.</em></h2>
+        </div>
+        <p class="sec-lede">
+          Every plan starts with 14 days free. Monthly and annual prices are shown side by side — no toggle, no “contact us”, no surprise renewal. Prices are in U.S. dollars, per business, before local sales tax.
+        </p>
+      </header>
+
+      <div class="plans">
+        <!-- Corner -->
+        <article class="plan plan--side" aria-labelledby="plan-corner">
+          <div class="plan-head">
+            <h3 class="plan-name" id="plan-corner">Corner</h3>
+            <p class="plan-for">For one location that wants the weekly picture without the spreadsheet.</p>
+          </div>
+          <div class="plan-price-wrap">
+            <p class="plan-price"><span class="plan-cur">$</span>29<span class="plan-per">/mo</span></p>
+            <p class="plan-bill">billed monthly</p>
+            <p class="plan-annual">or <strong>$24/mo</strong> billed annually — <strong>$288</strong> once a year</p>
+          </div>
+          <ul class="plan-features" role="list">
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              1 location · 3 data sources
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Monday-morning weekly brief
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Pace alerts when a day runs 20% off
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              1 owner + 2 staff logins
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              13 months of history
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              One-click CSV export
+            </li>
+          </ul>
+          <a class="btn btn--ghost plan-cta" href="#start" data-plan="corner">Start 14-day trial<span class="sr-only"> — Corner plan</span></a>
+        </article>
+
+        <!-- Main Street (recommended) -->
+        <article class="plan plan--feature" aria-labelledby="plan-main">
+          <p class="plan-badge">Recommended for 2–5 locations</p>
+          <div class="plan-head">
+            <h3 class="plan-name" id="plan-main">Main Street</h3>
+            <p class="plan-for">For growing shops with more than one till or a second site.</p>
+          </div>
+          <div class="plan-price-wrap">
+            <p class="plan-price"><span class="plan-cur">$</span>69<span class="plan-per">/mo</span></p>
+            <p class="plan-bill">billed monthly</p>
+            <p class="plan-annual">or <strong>$58/mo</strong> billed annually — <strong>$696</strong> once a year</p>
+          </div>
+          <ul class="plan-features" role="list">
+            <li class="plan-feat-lead">Everything in Corner, plus:</li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Up to 5 locations · 10 data sources
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Daily brief, every morning at 7:00
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Side-by-side location comparison
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              5 owner + 10 staff logins
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              3 years of history
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Same-day email support, Mon–Sat
+            </li>
+          </ul>
+          <a class="btn btn--paper plan-cta" href="#start" data-plan="mainstreet">Start 14-day trial<span class="sr-only"> — Main Street plan</span></a>
+        </article>
+
+        <!-- Group -->
+        <article class="plan plan--side" aria-labelledby="plan-group">
+          <div class="plan-head">
+            <h3 class="plan-name" id="plan-group">Group</h3>
+            <p class="plan-for">For owner-operators with a handful of sites and one bottom line.</p>
+          </div>
+          <div class="plan-price-wrap">
+            <p class="plan-price"><span class="plan-cur">$</span>149<span class="plan-per">/mo</span></p>
+            <p class="plan-bill">billed monthly</p>
+            <p class="plan-annual">or <strong>$124/mo</strong> billed annually — <strong>$1,488</strong> once a year</p>
+          </div>
+          <ul class="plan-features" role="list">
+            <li class="plan-feat-lead">Everything in Main Street, plus:</li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Up to 20 locations · unlimited sources
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              One rolled-up brief across every location
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Weekly targets by location
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Scheduled CSV &amp; Google Sheets exports
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              30-minute onboarding call
+            </li>
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Named support contact
+            </li>
+          </ul>
+          <a class="btn btn--ghost plan-cta" href="#start" data-plan="group">Start 14-day trial<span class="sr-only"> — Group plan</span></a>
+        </article>
+      </div>
+
+      <div class="terms">
+        <div>
+          <h3>Trial, billing and cancellation — plainly.</h3>
+          <ul class="plain-list" role="list">
+            <li><strong>14 days free on every plan.</strong> No card up front. We remind you on day 12 before anything changes.</li>
+            <li><strong>Choosing after the trial:</strong> pick monthly or annual before day 14. Monthly plans renew monthly; annual plans renew once a year, from the day you add a card.</li>
+            <li><strong>Cancel in Settings → Billing, in two clicks.</strong> No phone call, no “are you sure?” loop. You keep access through the end of the period you’ve paid for.</li>
+            <li><strong>More than 20 locations?</strong> Email <a href="mailto:hello@pulseboard.example" style="color:var(--accent-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px">hello@pulseboard.example</a> and we’ll quote a group plan within one business day.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What counts as what.</h3>
+          <ul class="plain-list" role="list">
+            <li><strong>Data source:</strong> one connected account — your Square till, one Stripe account, one Meta Ads account. Reconnecting the same account doesn’t use a second slot.</li>
+            <li><strong>Owner login:</strong> full access to billing, connections and settings. <strong>Staff login:</strong> can read briefs and mark actions done — nothing else.</li>
+            <li><strong>Location:</strong> one trading address or booking calendar. A coffee cart with its own till counts as its own location.</li>
+            <li><strong>History:</strong> starts the day you first connect a source. 13 months on Corner, 3 years on Main Street, unlimited on Group while you’re subscribed.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 · FAQ ================= -->
+  <section class="section faq" id="faq" aria-labelledby="faq-h">
+    <div class="container faq-grid">
+      <header class="faq-intro">
+        <p class="eyebrow">04 — Questions</p>
+        <h2 id="faq-h">The questions owners ask before connecting their <em>till.</em></h2>
+        <p class="sec-lede">
+          If yours isn’t here, email <a href="mailto:hello@pulseboard.example">hello@pulseboard.example</a>. A person on the team replies within one business day.
+        </p>
+      </header>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary><span class="faq-q">Where does the data come from?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a">
+            <p>From the tools you already use. PulseBoard connects read-only to your point-of-sale, booking system, ad accounts and Google Business Profile. A Square connection brings in item-level sales and refunds, for example; Meta Ads brings in spend and results. We never see card numbers, and we can’t move money, issue refunds or change a campaign.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary><span class="faq-q">What does “read-only” mean in practice?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a">
+            <p>We can read your numbers; we can’t change, charge, refund or post anything. You can disconnect any source in Settings → Connections, or revoke PulseBoard’s access from the provider’s own dashboard, at any time. Disconnecting stops future syncs; your past briefs stay until you delete them.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary><span class="faq-q">How accurate is the “why”?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a">
+            <p>Every explanation shows its work. When we credit a change to an event or a promotion, we compare that day’s hourly sales and traffic with your normal pattern for the same weekday, and show the estimate plus the numbers behind it. If we can’t explain a move with confidence, the brief says so instead of guessing.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary><span class="faq-q">I’m not a numbers person. Will I actually use this?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a">
+            <p>That’s who it’s for. The Monday brief is written in plain English and fits on one phone screen; the only figure you have to read is the top line. Every number has a one-line definition, and you can tap through to the sales behind it whenever you’re curious.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary><span class="faq-q">What if I have more than one location?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a">
+            <p>Main Street covers up to five locations and Group covers up to 20. Each location gets its own brief, and both plans add a combined view so you can compare shops or read the whole business at a glance. Running more than 20 sites? Email us for a quote.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary><span class="faq-q">Can I cancel or take my data with me?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a">
+            <p>Yes. Cancel in Settings → Billing in two clicks — no call, no retention offer, no guilt-trip survey. You keep access through the end of the period you paid for. Export everything to CSV or Google Sheets at any time, and we delete your data within 30 days of cancellation unless you ask us to keep it.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary><span class="faq-q">Does PulseBoard work for online-only shops?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a">
+            <p>It can, but it’s built for businesses whose week happens in person — cafés, salons, gyms, repair shops, studios and local retail. We don’t do abandoned-cart emails or warehouse forecasting. If you sell mostly through Shopify, you’ll get the most from PulseBoard when you also have a counter, studio or bookings to read.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA + TRIAL FORM ================= -->
+  <section class="start" id="start" aria-labelledby="start-h">
+    <svg class="start-pulse" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 26H360L380 26L394 11L410 41L426 17L440 26H792L812 26L826 8L842 44L858 18L874 26H1440" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+
+    <div class="container start-grid">
+      <div class="start-copy">
+        <p class="eyebrow">Start this week</p>
+        <h2 id="start-h">Next Monday, know exactly <em>what moved.</em></h2>
+        <p class="start-lede">
+          Connect your tools before Friday and your first brief lands Monday at 7:00&nbsp;a.m. Fourteen days free, every feature in your plan, no card up front.
+        </p>
+        <ul class="start-facts" role="list">
+          <li>
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            14 days free — no card required
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Read-only connections; disconnect anytime
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Export all your data whenever you like
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.4 10.6l3.6 3.6 7.6-8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Cancel in two clicks from Billing
+          </li>
+        </ul>
+        <p class="start-help">
+          Questions before you sign up? Email <a class="inline-light" href="mailto:hello@pulseboard.example">hello@pulseboard.example</a> — a person replies within one business day.
+        </p>
+      </div>
+
+      <div class="trial-card">
+        <form class="trial-form" id="trial-form" action="#start" novalidate aria-labelledby="trial-title">
+          <p class="eyebrow">14-day free trial</p>
+          <h3 class="trial-title" id="trial-title" tabindex="-1">Start your free trial.</h3>
+          <p class="trial-sub">Tell us where to send your sign-in link. It takes about 20 seconds.</p>
+
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="email-error">
+            <p class="field-error" id="email-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="business">Business name</label>
+            <input id="business" name="business" type="text" autocomplete="organization" required aria-describedby="business-hint business-error">
+            <p class="field-hint" id="business-hint">This goes at the top of your brief — you can change it later.</p>
+            <p class="field-error" id="business-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="plan">Plan</label>
+            <div class="select-wrap">
+              <select id="plan" name="plan" aria-describedby="plan-hint">
+                <option value="corner">Corner — $29/mo</option>
+                <option value="mainstreet" selected>Main Street — $69/mo</option>
+                <option value="group">Group — $149/mo</option>
+              </select>
+              <svg class="select-chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <p class="field-hint" id="plan-hint">Corner covers 1 location, Main Street up to 5, Group up to 20. You won’t be billed until day 14 — and only if you choose to continue.</p>
+          </div>
+
+          <button class="btn btn--primary btn--block" id="trial-submit" type="submit">
+            <span class="spinner" aria-hidden="true"></span><span class="btn-label">Create my account</span>
+          </button>
+
+          <p class="trial-fine">No card required. We’ll email a one-time sign-in link — no password to invent. Your 14 days start when you connect your first tool.</p>
+          <p class="demo-note"><strong>Design demo:</strong> this form checks your entries and shows the next step, but nothing is sent or stored.</p>
+        </form>
+
+        <div class="trial-success" id="trial-success" hidden>
+          <span class="success-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M5.5 12.6l4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+          <h3 class="trial-title" id="success-title" tabindex="-1">Check your inbox.</h3>
+          <p class="trial-sub">We sent a sign-in link to <strong id="success-email">you@yourbusiness.com</strong>. Open it to connect your first tool — Square, Clover, Stripe or whatever sits on your counter.</p>
+          <ul class="success-next" role="list">
+            <li><strong>Connect a tool</strong> — about 6 minutes, read-only from the first click.</li>
+            <li><strong>Preview last week’s numbers</strong> while the rest of your history syncs.</li>
+            <li><strong>Your first brief</strong> lands the next morning at 7:00&nbsp;a.m.</li>
+          </ul>
+          <p class="demo-note"><strong>Design demo:</strong> no email was sent and no account was created.</p>
+          <button class="btn btn--ghost btn--block" id="trial-reset" type="button">Start over</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="sr-only" id="plan-status" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="PulseBoard — back to top">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect class="mark-tile" width="32" height="32" rx="8"></rect>
+            <path class="mark-pulse" d="M6.5 17.5h4.2l2.4-7 3.8 11.5 2.6-8 1 3.5h5" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>PulseBoard</span>
+        </a>
+        <p>Plain-English analytics for the people who run the place.</p>
+        <a class="footer-mail inline-light" href="mailto:hello@pulseboard.example">hello@pulseboard.example</a>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <h2 class="footer-h">On this page</h2>
+        <ul role="list">
+          <li><a href="#brief">The Monday brief</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">Questions</a></li>
+          <li><a href="#start">Start free trial</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-notes">
+        <h2 class="footer-h">Good to know</h2>
+        <ul role="list">
+          <li>Read-only connections; disconnect anytime</li>
+          <li>One-click CSV export of all your data</li>
+          <li>Cancel in two clicks from Settings → Billing</li>
+          <li>Support replies within one business day</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-base">
+      <p>© 2026 PulseBoard, Inc.</p>
+      <p class="footer-disclosure">PulseBoard is a fictional product built as a public design example. Fern &amp; Field Café, Maya, and every figure on this page are sample data.</p>
+      <p class="footer-tag">Made for the people who run the place.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Mobile menu: close on link click, outside click, Escape ---------- */
+  var menu = document.getElementById('mobile-menu');
+  if (menu) {
+    var menuSummary = menu.querySelector('summary');
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) { menu.open = false; }
+    });
+    document.addEventListener('click', function (e) {
+      if (menu.open && !menu.contains(e.target)) { menu.open = false; }
+    });
+    menu.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menuSummary.focus();
+      }
+    });
+  }
+
+  /* ---------- Trial CTAs: preselect plan, announce it, move context to the form ---------- */
+  var planSelect = document.getElementById('plan');
+  var planStatus = document.getElementById('plan-status');
+  var trialTitle = document.getElementById('trial-title');
+  var form = document.getElementById('trial-form');
+  var success = document.getElementById('trial-success');
+  var planNames = { corner: 'Corner', mainstreet: 'Main Street', group: 'Group' };
+  var planLinks = document.querySelectorAll('a[data-plan]');
+
+  for (var i = 0; i < planLinks.length; i++) {
+    planLinks[i].addEventListener('click', function () {
+      var plan = this.getAttribute('data-plan');
+      if (planSelect && plan && planNames[plan]) { planSelect.value = plan; }
+      if (planStatus && planNames[plan]) {
+        planStatus.textContent = planNames[plan] + ' plan selected in the free-trial form.';
+      }
+      if (trialTitle && form && !form.hidden) {
+        window.setTimeout(function () {
+          trialTitle.focus({ preventScroll: true });
+        }, reduceMotion.matches ? 0 : 420);
+      }
+    });
+  }
+
+  /* ---------- Trial form: validate, loading, success, reset ---------- */
+  if (form && success) {
+    var emailInput = document.getElementById('email');
+    var businessInput = document.getElementById('business');
+    var emailError = document.getElementById('email-error');
+    var businessError = document.getElementById('business-error');
+    var submitBtn = document.getElementById('trial-submit');
+    var submitLabel = submitBtn.querySelector('.btn-label');
+    var successTitle = document.getElementById('success-title');
+    var successEmail = document.getElementById('success-email');
+    var resetBtn = document.getElementById('trial-reset');
+    var pending = false;
+
+    var setError = function (input, el, message) {
+      el.textContent = message;
+      el.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+    };
+    var clearError = function (input, el) {
+      el.textContent = '';
+      el.hidden = true;
+      input.removeAttribute('aria-invalid');
+    };
+
+    emailInput.addEventListener('input', function () {
+      if (emailInput.getAttribute('aria-invalid') === 'true') { clearError(emailInput, emailError); }
+    });
+    businessInput.addEventListener('input', function () {
+      if (businessInput.getAttribute('aria-invalid') === 'true') { clearError(businessInput, businessError); }
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (pending) { return; }
+
+      var email = emailInput.value.trim();
+      var business = businessInput.value.trim();
+      var valid = true;
+
+      if (!email) {
+        setError(emailInput, emailError, 'Enter your email so we can send your sign-in link.');
+        valid = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        setError(emailInput, emailError, 'That email looks incomplete. Check for a typo — it should look like maya@fernandfield.com.');
+        valid = false;
+      } else {
+        clearError(emailInput, emailError);
+      }
+
+      if (!business) {
+        setError(businessInput, businessError, 'Add your business name — it goes at the top of your brief.');
+        valid = false;
+      } else {
+        clearError(businessInput, businessError);
+      }
+
+      if (!valid) {
+        (emailInput.getAttribute('aria-invalid') === 'true' ? emailInput : businessInput).focus();
+        return;
+      }
+
+      pending = true;
+      submitBtn.disabled = true;
+      submitBtn.classList.add('is-loading');
+      submitBtn.setAttribute('aria-busy', 'true');
+      submitLabel.textContent = 'Creating your account…';
+
+      window.setTimeout(function () {
+        form.hidden = true;
+        success.hidden = false;
+        successEmail.textContent = email;
+        successTitle.focus();
+
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('is-loading');
+        submitBtn.removeAttribute('aria-busy');
+        submitLabel.textContent = 'Create my account';
+        pending = false;
+      }, reduceMotion.matches ? 150 : 900);
+    });
+
+    resetBtn.addEventListener('click', function () {
+      success.hidden = true;
+      form.hidden = false;
+      form.reset();
+      if (planSelect) { planSelect.value = 'mainstreet'; }
+      clearError(emailInput, emailError);
+      clearError(businessInput, businessError);
+      emailInput.focus();
+    });
+  }
+})();
+</script>
+</body>
+</html>
