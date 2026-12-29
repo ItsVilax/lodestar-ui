@@ -1,0 +1,2724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tidewater — Make room for the lean months</title>
+  <meta name="description" content="Tidewater is the money app for freelancers. It sets aside tax the moment you get paid and forecasts lean months before they arrive.">
+  <meta name="theme-color" content="#F3EEE3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230B1F29'/%3E%3Ccircle cx='22.4' cy='9.6' r='2.5' fill='%23F06B47'/%3E%3Cpath d='M4.5 18.6C6.2 15.9 8.3 15.9 10 18.6c1.7 2.7 3.8 2.7 5.5 0 1.7-2.7 3.8-2.7 5.5 0 1.7 2.7 3.8 2.7 5.5 0' fill='none' stroke='%239CE7D4' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M4.5 23.3C6.2 21.1 8.3 21.1 10 23.3c1.7 2.2 3.8 2.2 5.5 0 1.7-2.2 3.8-2.2 5.5 0 1.7 2.2 3.8 2.2 5.5 0' fill='none' stroke='%23F3EEE3' stroke-width='1.9' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E">
+  <style>
+    /* ============================================================
+       Tidewater — design tokens
+       ============================================================ */
+    :root {
+      --ink: #0B1F29;
+      --ink-2: #12333F;
+      --paper: #F3EEE3;
+      --cream: #FBF8F1;
+      --faq-bg: #F8F4EB;
+      --seafoam: #E7EFE9;
+      --white: #FFFDF8;
+      --muted: #465C63;
+      --dark-muted: #B9CACC;
+      --dark-faint: #93A9AD;
+      --dark-line: rgba(243, 238, 227, .14);
+      --line: rgba(11, 31, 41, .14);
+      --line-strong: rgba(11, 31, 41, .26);
+      --teal: #0D5A60;
+      --teal-deep: #0C4A50;
+      --mint: #9CE7D4;
+      --mint-soft: #DDF3EC;
+      --coral: #F06B47;
+      --coral-ink: #BE3D1A;
+      --coral-hover: #A53415;
+      --closing-bg: #081A22;
+
+      --serif: "Palatino Linotype", Palatino, "Iowan Old Style", "Book Antiqua", Georgia, serif;
+      --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Mono", "SF Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+      --container: 1240px;
+      --gutter: 40px;
+      --section-pad: 110px;
+      --ease: cubic-bezier(.22, .7, .28, 1);
+    }
+
+    /* ============================================================
+       Base
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-padding-top: 96px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+    body {
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+    /* a whisper of paper grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      pointer-events: none;
+      opacity: .028;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+    img, svg { display: block; }
+    a { color: inherit; }
+    ul, ol { padding: 0; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    strong, b { font-weight: 600; }
+    [hidden] { display: none !important; }
+    ::selection { background: var(--mint); color: var(--ink); }
+
+    :focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+    .forecast :focus-visible,
+    .start :focus-visible,
+    .site-footer :focus-visible {
+      outline-color: var(--mint);
+    }
+
+    .container {
+      width: min(100% - (var(--gutter) * 2), var(--container));
+      margin-inline: auto;
+    }
+    .section { padding: var(--section-pad) 0; }
+    .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon { width: 18px; height: 18px; flex: none; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -100px;
+      z-index: 700;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--cream);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 12px 24px -10px rgba(11, 31, 41, .5);
+    }
+    .skip-link:focus { top: 12px; }
+
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
+    h2 em {
+      font-style: italic;
+      font-weight: inherit;
+      color: var(--coral-ink);
+    }
+    .forecast h2 em { color: var(--coral); }
+    .start h2 em { color: var(--mint); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font: 600 11.5px/1.2 var(--mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+      opacity: .65;
+    }
+    .forecast .eyebrow,
+    .start .eyebrow { color: var(--mint); }
+
+    .lead {
+      font-size: 17px;
+      line-height: 1.66;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       Buttons & links
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 14px 24px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 15.5px;
+      font-weight: 650;
+      line-height: 1.1;
+      letter-spacing: -.005em;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform .2s var(--ease), background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease);
+    }
+    .btn .icon { width: 18px; height: 18px; transition: transform .2s var(--ease); }
+    .btn-primary {
+      background: var(--coral-ink);
+      color: #FFF8EE;
+      box-shadow: 0 12px 26px -14px rgba(190, 61, 26, .75), inset 0 1px 0 rgba(255, 255, 255, .18);
+    }
+    .btn-primary:hover {
+      background: var(--coral-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px -14px rgba(190, 61, 26, .8), inset 0 1px 0 rgba(255, 255, 255, .18);
+    }
+    .btn-primary:hover .icon { transform: translateX(3px); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-lg {
+      min-height: 56px;
+      padding: 17px 28px;
+      font-size: 16px;
+    }
+    .btn-block { width: 100%; }
+
+    .quiet-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 2px;
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 5px;
+      text-decoration-color: rgba(11, 31, 41, .32);
+      transition: color .2s var(--ease), text-decoration-color .2s var(--ease);
+    }
+    .quiet-link:hover { color: var(--coral-ink); text-decoration-color: currentColor; }
+    .quiet-link-icon {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      transition: transform .2s var(--ease), border-color .2s var(--ease);
+    }
+    .quiet-link:hover .quiet-link-icon { transform: translateY(2px); border-color: currentColor; }
+    .quiet-link-icon .icon { width: 14px; height: 14px; }
+
+    /* ============================================================
+       Header / navigation
+       ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(243, 238, 227, .88);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(11, 31, 41, .09);
+    }
+    .nav-wrap {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 80px;
+      column-gap: 24px;
+    }
+    .brand {
+      grid-column: 1;
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 4px 0;
+      text-decoration: none;
+      color: var(--ink);
+      border-radius: 10px;
+    }
+    .brand-mark { width: 32px; height: 32px; flex: none; }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.022em;
+      padding-bottom: 2px;
+    }
+    .desktop-nav {
+      grid-column: 2;
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+    .desktop-nav a {
+      position: relative;
+      padding: 8px 0;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #2D454C;
+      text-decoration: none;
+      transition: color .2s var(--ease);
+    }
+    .desktop-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1.5px;
+      background: var(--coral-ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform .25s var(--ease);
+    }
+    .desktop-nav a:hover { color: var(--ink); }
+    .desktop-nav a:hover::after { transform: scaleX(1); }
+    .nav-actions {
+      grid-column: 3;
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 1px solid rgba(11, 31, 41, .34);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+      color: var(--ink);
+      transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease);
+    }
+    .nav-cta .icon { width: 15px; height: 15px; }
+    .nav-cta:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--cream);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu { display: none; position: relative; }
+    .mobile-menu summary {
+      list-style: none;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(11, 31, 41, .3);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .mobile-menu summary::-webkit-details-marker { display: none; }
+    .menu-lines { position: relative; display: block; width: 18px; height: 12px; }
+    .menu-lines span {
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 1.8px;
+      border-radius: 2px;
+      background: var(--ink);
+      transition: transform .2s var(--ease);
+    }
+    .menu-lines span:first-child { top: 2px; }
+    .menu-lines span:last-child { bottom: 2px; }
+    .mobile-menu[open] .menu-lines span:first-child { transform: translateY(3.1px) rotate(45deg); }
+    .mobile-menu[open] .menu-lines span:last-child { transform: translateY(-3.1px) rotate(-45deg); }
+    .mobile-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 12px);
+      width: min(292px, calc(100vw - 32px));
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 28px 50px -18px rgba(11, 31, 41, .38);
+    }
+    .mobile-panel > a:not(.btn) {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 550;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .mobile-panel > a:not(.btn):hover { background: rgba(11, 31, 41, .06); }
+    .mobile-panel .btn { margin-top: 8px; min-height: 48px; }
+
+    /* ============================================================
+       Hero
+       ============================================================ */
+    .hero {
+      position: relative;
+      padding: 58px 0 100px;
+      overflow: clip;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 1040px;
+      height: 1040px;
+      right: -310px;
+      top: -260px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle at center, transparent 0 46px, rgba(13, 90, 96, .055) 46px 47px);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      right: 20px;
+      top: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(156, 231, 212, .42) 0%, rgba(156, 231, 212, 0) 68%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+      align-items: center;
+      gap: 56px;
+    }
+    .hero-copy { min-width: 0; }
+    .hero h1 {
+      margin-top: 22px;
+      font-size: clamp(3.4rem, 5vw, 4.55rem);
+      line-height: .98;
+      letter-spacing: -.028em;
+      color: var(--ink);
+    }
+    .hl {
+      position: relative;
+      display: inline-block;
+      font-style: italic;
+      color: var(--coral-ink);
+      white-space: nowrap;
+    }
+    .hl .scribble {
+      position: absolute;
+      left: 2%;
+      bottom: -.14em;
+      width: 97%;
+      height: .17em;
+      color: var(--coral);
+      overflow: visible;
+      pointer-events: none;
+    }
+    .hero-sub {
+      margin-top: 26px;
+      max-width: 36em;
+      font-size: clamp(1.04rem, 1.28vw, 1.17rem);
+      line-height: 1.62;
+      color: #3E555C;
+      text-wrap: pretty;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 24px;
+      margin-top: 34px;
+    }
+    .hero-fine {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 9px;
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .dot-sep { opacity: .55; }
+
+    /* Hero product composition */
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+    }
+    .visual-backdrop {
+      position: absolute;
+      top: 22px;
+      right: -20px;
+      bottom: 12px;
+      left: 46px;
+      border-radius: 34px;
+      background:
+        repeating-radial-gradient(ellipse at 18% 108%, transparent 0 27px, rgba(156, 231, 212, .18) 27px 28px),
+        linear-gradient(155deg, #126269 0%, #0C4B52 75%);
+      transform: rotate(2.3deg);
+      box-shadow: 0 34px 60px -34px rgba(11, 31, 41, .55);
+      pointer-events: none;
+    }
+    .app-card {
+      position: relative;
+      z-index: 2;
+      padding: 26px 26px 58px;
+      border-radius: 24px;
+      background: var(--white);
+      border: 1px solid rgba(11, 31, 41, .1);
+      box-shadow: 0 38px 70px -36px rgba(11, 31, 41, .55), 0 4px 14px rgba(11, 31, 41, .07);
+    }
+    .app-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .app-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .app-glyph {
+      display: grid;
+      place-items: center;
+      width: 25px;
+      height: 25px;
+      border-radius: 8px;
+      background: var(--ink);
+    }
+    .app-glyph svg { width: 21px; height: 21px; }
+    .app-date {
+      display: none;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font: 500 11px/1.2 var(--mono);
+      color: var(--muted);
+    }
+    .tax-block { margin-top: 22px; }
+    .app-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .app-label {
+      font: 600 10.5px/1.2 var(--mono);
+      letter-spacing: .1em;
+      color: var(--muted);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: #0B4F47;
+      font-size: 11px;
+      font-weight: 650;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .status-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #128A70;
+    }
+    .tax-figure {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      margin-top: 10px;
+      font: 600 50px/1 var(--mono);
+      letter-spacing: -.055em;
+      color: var(--ink);
+    }
+    .tax-figure .cents {
+      font-size: 23px;
+      font-weight: 500;
+      letter-spacing: -.03em;
+      color: var(--muted);
+    }
+    .tax-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .tax-meta span:last-child { font-family: var(--mono); font-weight: 600; color: var(--ink); }
+    .progress {
+      position: relative;
+      height: 8px;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: #EDE6D8;
+      overflow: hidden;
+    }
+    .progress span {
+      display: block;
+      width: 89%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--coral-ink), var(--coral));
+    }
+    .tax-foot {
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .tax-foot strong { color: var(--ink); }
+    .app-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 18px;
+      padding: 15px 0;
+      border-top: 1px solid rgba(11, 31, 41, .09);
+      border-bottom: 1px solid rgba(11, 31, 41, .09);
+    }
+    .mini-stat { min-width: 0; }
+    .mini-stat + .mini-stat {
+      padding-left: 20px;
+      border-left: 1px solid rgba(11, 31, 41, .09);
+    }
+    .mini-label {
+      display: block;
+      font: 600 9.5px/1.2 var(--mono);
+      letter-spacing: .1em;
+      color: var(--muted);
+    }
+    .mini-stat strong {
+      display: block;
+      margin-top: 5px;
+      font: 600 22px/1.1 var(--mono);
+      letter-spacing: -.045em;
+      color: var(--ink);
+    }
+    .mini-stat small {
+      display: block;
+      margin-top: 3px;
+      font-size: 11.5px;
+      line-height: 1.3;
+      color: var(--muted);
+    }
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+      margin-top: 19px;
+    }
+    .chart-title { font-size: 13px; font-weight: 650; color: var(--ink); }
+    .chart-range { font: 500 10.5px/1.3 var(--mono); color: var(--muted); }
+
+    /* Shared chart primitives (HTML overlays + non-scaling SVG line) */
+    .chart { position: relative; margin-top: 13px; }
+    .chart-plot {
+      position: relative;
+      height: var(--plot-h, 130px);
+      border-bottom: 1px solid rgba(11, 31, 41, .09);
+    }
+    .chart-gridlines { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .gridline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(11, 31, 41, .07);
+    }
+    .chart-svg {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .lean-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 45%;
+      width: 27%;
+      z-index: 1;
+      border-radius: 9px;
+      background: rgba(240, 107, 69, .12);
+    }
+    .band-label {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font: 700 8px/1 var(--mono);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: #7E2D17;
+      white-space: nowrap;
+    }
+    .cushion-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 62.5%;
+      z-index: 2;
+      border-top: 1.5px dashed rgba(11, 31, 41, .3);
+    }
+    .cushion-label {
+      position: absolute;
+      right: 2px;
+      top: -17px;
+      padding: 2px 5px;
+      border-radius: 999px;
+      background: var(--white);
+      font: 500 9px/1.2 var(--mono);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .cushion-label-short { display: none; }
+    .pt {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      z-index: 4;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1.8px solid var(--teal);
+      transform: translate(-50%, -50%);
+    }
+    .pt--low {
+      width: 11px;
+      height: 11px;
+      z-index: 5;
+      background: var(--coral-ink);
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 4px rgba(190, 61, 26, .16);
+    }
+    .pt-label {
+      position: absolute;
+      z-index: 6;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFF8EE;
+      font: 600 9.5px/1 var(--mono);
+      letter-spacing: -.01em;
+      white-space: nowrap;
+      transform: translate(-50%, calc(-100% - 13px));
+    }
+    .pt-label::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -4px;
+      transform: translateX(-50%);
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 4px solid var(--ink);
+    }
+    .chart-x {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      margin-top: 9px;
+      text-align: center;
+      font: 500 10px/1.2 var(--mono);
+      color: var(--muted);
+    }
+    .chart-x .is-low { color: var(--coral-ink); font-weight: 700; }
+    .chart--hero { --plot-h: 130px; }
+
+    /* Floating product notifications */
+    .toast {
+      position: absolute;
+      z-index: 5;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      width: 246px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--white);
+      border: 1px solid rgba(11, 31, 41, .1);
+      box-shadow: 0 22px 40px -22px rgba(11, 31, 41, .52), 0 2px 8px rgba(11, 31, 41, .06);
+    }
+    .toast--reserve { top: -42px; right: 8px; width: 240px; }
+    .toast--forecast { bottom: -46px; left: 4px; width: 252px; }
+    .toast-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+    }
+    .toast-icon .icon { width: 17px; height: 17px; }
+    .toast--reserve .toast-icon { background: #FBE7DE; color: var(--coral-ink); }
+    .toast--forecast .toast-icon { background: var(--mint-soft); color: var(--teal); }
+    .toast-kicker {
+      font: 700 9.5px/1.2 var(--mono);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .toast-title {
+      margin-top: 3px;
+      font-size: 13px;
+      font-weight: 650;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .toast-sub {
+      margin-top: 2px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       Trust strip
+       ============================================================ */
+    .trust {
+      border-top: 1px solid rgba(11, 31, 41, .12);
+      border-bottom: 1px solid rgba(11, 31, 41, .12);
+      background: var(--paper);
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 246px minmax(0, 1fr);
+      align-items: center;
+      gap: 48px;
+      padding: 26px 0;
+    }
+    .trust-note {
+      font: 500 11px/1.65 var(--mono);
+      letter-spacing: .085em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .trust-note strong { color: var(--ink); font-weight: 700; }
+    .logo-row {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 30px;
+      color: #3A5057;
+      min-width: 0;
+    }
+    .logo-row li { white-space: nowrap; }
+    .logo-aster { font-size: 13px; font-weight: 800; letter-spacing: .14em; }
+    .logo-northline { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
+    .logo-fieldnote { font-family: var(--mono); font-size: 14.5px; font-weight: 600; letter-spacing: -.035em; }
+    .logo-mercer { font-family: var(--serif); font-size: 16.5px; letter-spacing: .08em; }
+    .logo-juniper { font-size: 16.5px; font-weight: 500; letter-spacing: -.01em; }
+    .logo-fold { font-size: 18px; font-weight: 800; letter-spacing: -.045em; }
+
+    /* ============================================================
+       How it works
+       ============================================================ */
+    .how {
+      background: var(--seafoam);
+      padding: 112px 0 118px;
+    }
+    .how-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      align-items: start;
+      gap: 84px;
+    }
+    .how h2 {
+      margin-top: 20px;
+      font-size: clamp(2.15rem, 3.65vw, 3.2rem);
+      line-height: 1.06;
+      letter-spacing: -.022em;
+    }
+    .how .lead { margin-top: 22px; max-width: 45ch; }
+    .split-card {
+      margin-top: 36px;
+      max-width: 474px;
+      padding: 21px 23px 19px;
+      border-radius: 20px;
+      background: var(--cream);
+      border: 1px solid rgba(11, 31, 41, .11);
+      box-shadow: 0 26px 40px -32px rgba(11, 31, 41, .38);
+    }
+    .split-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+    .split-title {
+      font: 700 10px/1.3 var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .split-tag {
+      font: 500 10px/1.3 var(--mono);
+      color: var(--teal);
+      white-space: nowrap;
+    }
+    .split-rows { margin-top: 17px; display: grid; gap: 10px; }
+    .split-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .split-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .split-dot--tax { background: var(--coral-ink); }
+    .split-dot--cushion { background: var(--teal); }
+    .split-dot--yours { background: var(--ink); }
+    .split-amount {
+      margin-left: auto;
+      font: 600 13.5px/1.2 var(--mono);
+      letter-spacing: -.02em;
+    }
+    .split-sub { color: var(--muted); }
+    .split-bar {
+      display: flex;
+      gap: 3px;
+      height: 9px;
+      margin-top: 15px;
+    }
+    .split-bar span { display: block; border-radius: 999px; }
+    .split-bar .seg-tax { flex: 28; background: var(--coral-ink); }
+    .split-bar .seg-cushion { flex: 12.5; background: var(--teal); }
+    .split-bar .seg-yours { flex: 59.5; background: var(--ink); }
+    .split-note {
+      margin-top: 12px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .steps { list-style: none; }
+    .step {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 18px;
+      padding: 28px 0 32px;
+      border-top: 1px solid rgba(11, 31, 41, .17);
+    }
+    .step:last-child { padding-bottom: 0; }
+    .step-num {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 42px;
+      line-height: .92;
+      letter-spacing: -.03em;
+      color: var(--coral-ink);
+    }
+    .step h3 {
+      font-size: 27px;
+      line-height: 1.14;
+      letter-spacing: -.012em;
+    }
+    .step p {
+      margin-top: 10px;
+      max-width: 57ch;
+      font-size: 16px;
+      line-height: 1.66;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       Forecast + proof (dark)
+       ============================================================ */
+    .forecast {
+      position: relative;
+      overflow: clip;
+      padding: 116px 0 122px;
+      color: var(--paper);
+      background:
+        radial-gradient(900px 480px at 92% -8%, rgba(156, 231, 212, .12), transparent 64%),
+        radial-gradient(760px 480px at -4% 108%, rgba(240, 107, 69, .1), transparent 65%),
+        var(--ink);
+    }
+    .forecast .lead { color: #B9CACC; }
+    .forecast-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+      align-items: end;
+      gap: 64px;
+      margin-bottom: 46px;
+    }
+    .forecast h2 {
+      margin-top: 20px;
+      font-size: clamp(2.25rem, 3.8vw, 3.35rem);
+      line-height: 1.04;
+      letter-spacing: -.024em;
+      color: var(--cream);
+    }
+    .forecast-head .lead { padding-bottom: 4px; max-width: 48ch; font-size: 16.5px; }
+
+    .forecast-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, .92fr);
+      align-items: start;
+      gap: 40px;
+    }
+    .board {
+      position: relative;
+      min-width: 0;
+      padding: 30px 32px 26px;
+      border-radius: 26px;
+      border: 1px solid rgba(243, 238, 227, .12);
+      background:
+        radial-gradient(520px 320px at 96% 0%, rgba(156, 231, 212, .14), transparent 64%),
+        linear-gradient(155deg, #12333F 0%, #0C232E 80%);
+      box-shadow: 0 40px 80px -42px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 255, 255, .06);
+    }
+    .board-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .board-kicker {
+      font: 600 10.5px/1.3 var(--mono);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--mint);
+    }
+    .board-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border: 1px solid rgba(243, 238, 227, .14);
+      border-radius: 999px;
+      background: rgba(8, 26, 34, .35);
+      font: 500 10.5px/1.2 var(--mono);
+      color: #C5D5D7;
+      white-space: nowrap;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 3px rgba(156, 231, 212, .16);
+    }
+    .board h3 {
+      margin-top: 15px;
+      font-size: clamp(1.75rem, 2.55vw, 2.25rem);
+      line-height: 1.08;
+      letter-spacing: -.022em;
+      color: var(--cream);
+    }
+    .board h3 em { font-style: italic; color: var(--coral); font-weight: inherit; }
+    .board-sub {
+      margin-top: 10px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--dark-muted);
+    }
+    .board-sub strong { color: var(--cream); font-weight: 650; }
+
+    .chart--board {
+      --plot-h: 234px;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      column-gap: 12px;
+      margin-top: 24px;
+    }
+    .chart-y { position: relative; height: var(--plot-h); }
+    .chart-y span {
+      position: absolute;
+      right: 0;
+      transform: translateY(-50%);
+      font: 500 10px/1 var(--mono);
+      color: var(--dark-faint);
+    }
+    .chart-main { min-width: 0; }
+    .chart--board .chart-plot { border-bottom-color: rgba(243, 238, 227, .14); }
+    .chart--board .gridline { background: rgba(243, 238, 227, .08); }
+    .chart--board .lean-band { background: rgba(240, 107, 69, .13); border-radius: 11px; }
+    .chart--board .band-label { top: 9px; font-size: 9.5px; letter-spacing: .11em; color: var(--coral); }
+    .chart--board .cushion-line { border-top-color: rgba(243, 238, 227, .36); }
+    .chart--board .cushion-label { top: -18px; right: 4px; padding: 3px 7px; background: #102B36; color: var(--dark-muted); font-size: 10px; }
+    .chart--board .pt { width: 9px; height: 9px; background: #0D2530; border-color: var(--mint); }
+    .chart--board .pt--low { width: 12px; height: 12px; background: var(--coral); border-color: var(--cream); box-shadow: 0 0 0 4px rgba(240, 107, 69, .22); }
+    .chart--board .pt-label { padding: 7px 11px; background: var(--mint); color: var(--ink); font-size: 10px; }
+    .chart--board .pt-label::after { border-top-color: var(--mint); }
+    .chart--board .chart-x { margin-top: 11px; font-size: 10.5px; color: var(--dark-faint); }
+    .chart--board .chart-x .is-low { color: var(--coral); }
+
+    .board-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--dark-line);
+    }
+    .board-meta span {
+      display: block;
+      font: 600 9.5px/1.3 var(--mono);
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      color: var(--dark-faint);
+    }
+    .board-meta strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--cream);
+    }
+    .board-meta .is-good { color: var(--mint); }
+
+    .proof { min-width: 0; }
+    .proof-label {
+      margin-bottom: 14px;
+      font: 600 10.5px/1.3 var(--mono);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--mint);
+    }
+    .quote-card {
+      padding: 27px 28px 25px;
+      border-radius: 22px;
+      background: var(--cream);
+      color: var(--ink);
+      box-shadow: 0 28px 50px -30px rgba(0, 0, 0, .6);
+    }
+    .quote-card blockquote {
+      font-family: var(--serif);
+      font-size: 21.5px;
+      line-height: 1.4;
+      letter-spacing: -.008em;
+      color: var(--ink);
+    }
+    .quote-card blockquote::before {
+      content: "“";
+      display: block;
+      height: 25px;
+      font-family: var(--serif);
+      font-size: 58px;
+      line-height: .9;
+      color: var(--coral-ink);
+    }
+    .quote-card figcaption {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(11, 31, 41, .11);
+    }
+    .avatar {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--mint);
+      color: var(--ink);
+      font: 700 12px/1 var(--mono);
+      letter-spacing: .02em;
+    }
+    .quote-person { display: block; font-size: 14px; line-height: 1.35; }
+    .quote-role { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+
+    .stats { margin-top: 24px; }
+    .stat {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      gap: 16px;
+      align-items: baseline;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--dark-line);
+    }
+    .stat:first-child { border-top: 1px solid var(--dark-line); }
+    .stat dt {
+      font-family: var(--serif);
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: -.03em;
+      color: var(--cream);
+      white-space: nowrap;
+    }
+    .stat dd {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--dark-muted);
+    }
+    .proof-note {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--dark-line);
+      font-size: 11.5px;
+      line-height: 1.62;
+      color: var(--dark-faint);
+    }
+
+    /* ============================================================
+       Pricing
+       ============================================================ */
+    .pricing { padding: 112px 0 100px; }
+    .section-head--center {
+      max-width: 730px;
+      margin: 0 auto 46px;
+      text-align: center;
+    }
+    .section-head--center h2 {
+      margin-top: 20px;
+      font-size: clamp(2.15rem, 3.65vw, 3.2rem);
+      line-height: 1.06;
+      letter-spacing: -.022em;
+      text-wrap: balance;
+    }
+    .section-head--center .lead {
+      margin: 18px auto 0;
+      max-width: 55ch;
+      font-size: 16.5px;
+    }
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 28px;
+      padding: 4px;
+      border-radius: 999px;
+      background: #E7E0D2;
+      border: 1px solid rgba(11, 31, 41, .08);
+    }
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1;
+      color: #3D5359;
+      transition: background-color .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease);
+    }
+    .toggle-btn:hover { color: var(--ink); }
+    .toggle-btn.is-active {
+      background: var(--ink);
+      color: var(--cream);
+      box-shadow: 0 8px 18px -10px rgba(11, 31, 41, .55);
+    }
+    .toggle-btn .save {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--ink);
+      font: 700 10px/1 var(--mono);
+      letter-spacing: .02em;
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 24px;
+    }
+    .plan {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 30px 30px 32px;
+      border-radius: 24px;
+      background: var(--cream);
+      border: 1px solid rgba(11, 31, 41, .13);
+      box-shadow: 0 24px 40px -36px rgba(11, 31, 41, .35);
+    }
+    .plan--featured {
+      background:
+        radial-gradient(300px 220px at 100% 0%, rgba(156, 231, 212, .16), transparent 68%),
+        var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+      box-shadow: 0 34px 60px -30px rgba(11, 31, 41, .55);
+    }
+    .plan-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 30px;
+    }
+    .plan-name { font-size: 30px; line-height: 1; letter-spacing: -.012em; }
+    .plan--featured .plan-name { color: var(--cream); }
+    .plan-badge {
+      display: inline-block;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--ink);
+      font: 700 9.5px/1 var(--mono);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .plan-for {
+      margin-top: 12px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .plan--featured .plan-for { color: var(--dark-muted); }
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .price-amount {
+      font-family: var(--serif);
+      font-size: 62px;
+      line-height: .9;
+      letter-spacing: -.035em;
+      color: var(--ink);
+      font-variant-numeric: lining-nums;
+    }
+    .plan--featured .price-amount { color: var(--cream); }
+    .price-period { font-size: 13.5px; font-weight: 500; color: var(--muted); }
+    .plan--featured .price-period { color: var(--dark-muted); }
+    .plan-billing {
+      margin-top: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .plan--featured .plan-billing { color: var(--dark-muted); }
+    .plan-cta { width: 100%; margin-top: 22px; min-height: 50px; }
+    .btn-outline {
+      border-color: rgba(11, 31, 41, .3);
+      background: transparent;
+      color: var(--ink);
+    }
+    .btn-outline:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--cream);
+      transform: translateY(-1px);
+    }
+    .btn-outline:hover .icon { transform: translateX(3px); }
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(11, 31, 41, .12);
+    }
+    .plan--featured .plan-features { border-top-color: var(--dark-line); }
+    .plan-features li {
+      display: grid;
+      grid-template-columns: 19px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: #263F46;
+    }
+    .plan-features .icon {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      color: var(--teal);
+    }
+    .plan--featured .plan-features li { color: #E8E3D8; }
+    .plan--featured .plan-features .icon { color: var(--mint); }
+    .plans-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 28px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      text-align: center;
+    }
+    .plans-note .icon { width: 16px; height: 16px; color: var(--teal); }
+
+    /* ============================================================
+       FAQ
+       ============================================================ */
+    .faq {
+      background: var(--faq-bg);
+      border-top: 1px solid rgba(11, 31, 41, .07);
+      padding: 108px 0 112px;
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+      align-items: start;
+      gap: 88px;
+    }
+    .faq h2 {
+      margin-top: 20px;
+      font-size: clamp(2.1rem, 3.3vw, 2.95rem);
+      line-height: 1.07;
+      letter-spacing: -.022em;
+    }
+    .faq .lead { margin-top: 20px; max-width: 35ch; }
+    .contact-card {
+      margin-top: 34px;
+      max-width: 36ch;
+      padding-top: 22px;
+      border-top: 1px solid rgba(11, 31, 41, .15);
+    }
+    .contact-label {
+      font: 700 10.5px/1.3 var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .contact-text {
+      margin-top: 10px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .contact-text a {
+      color: var(--ink);
+      font-weight: 650;
+      text-decoration: underline;
+      text-decoration-color: var(--coral);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
+    .contact-text a:hover { color: var(--coral-ink); }
+
+    .faq-list { border-top: 1px solid rgba(11, 31, 41, .17); }
+    .faq-item { border-bottom: 1px solid rgba(11, 31, 41, .17); }
+    .faq-item summary {
+      position: relative;
+      display: block;
+      padding: 22px 54px 22px 0;
+      list-style: none;
+      cursor: pointer;
+      font-size: 17.5px;
+      font-weight: 650;
+      line-height: 1.4;
+      letter-spacing: -.006em;
+      color: var(--ink);
+      transition: color .2s var(--ease);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { color: var(--teal); }
+    .faq-icon {
+      position: absolute;
+      right: 2px;
+      top: 50%;
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(11, 31, 41, .26);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      transition: transform .24s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease);
+    }
+    .faq-icon::before,
+    .faq-icon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border-radius: 2px;
+      background: var(--ink);
+      transform: translate(-50%, -50%);
+      transition: background-color .2s var(--ease);
+    }
+    .faq-icon::before { width: 12px; height: 1.7px; }
+    .faq-icon::after { width: 1.7px; height: 12px; }
+    .faq-item[open] .faq-icon {
+      background: var(--ink);
+      border-color: var(--ink);
+      transform: translateY(-50%) rotate(45deg);
+    }
+    .faq-item[open] .faq-icon::before,
+    .faq-item[open] .faq-icon::after { background: var(--cream); }
+    .faq-answer {
+      max-width: 67ch;
+      padding: 0 54px 24px 0;
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    /* ============================================================
+       Start / sign-up
+       ============================================================ */
+    .start {
+      position: relative;
+      overflow: clip;
+      padding: 104px 0 96px;
+      background: var(--closing-bg);
+      color: var(--paper);
+    }
+    .start::before {
+      content: "";
+      position: absolute;
+      right: -240px;
+      top: -280px;
+      width: 780px;
+      height: 780px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle at center, transparent 0 38px, rgba(156, 231, 212, .07) 38px 39px);
+      pointer-events: none;
+    }
+    .start::after {
+      content: "";
+      position: absolute;
+      left: -180px;
+      bottom: -320px;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 107, 69, .14) 0%, rgba(240, 107, 69, 0) 66%);
+      pointer-events: none;
+    }
+    .start .container { position: relative; z-index: 1; }
+    .start-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      align-items: center;
+      gap: 80px;
+    }
+    .start h2 {
+      margin-top: 20px;
+      font-size: clamp(2.35rem, 4vw, 3.55rem);
+      line-height: 1.04;
+      letter-spacing: -.025em;
+      color: var(--cream);
+      text-wrap: balance;
+    }
+    .start-copy > p {
+      margin-top: 20px;
+      max-width: 47ch;
+      font-size: 16.5px;
+      line-height: 1.66;
+      color: #B9CACC;
+    }
+    .start-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 28px;
+    }
+    .start-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: #E7E2D7;
+    }
+    .start-list .icon { width: 18px; height: 18px; margin-top: 1px; color: var(--mint); }
+
+    .signup-card {
+      width: 100%;
+      max-width: 488px;
+      justify-self: end;
+      padding: 32px 32px 28px;
+      border-radius: 24px;
+      background: var(--cream);
+      color: var(--ink);
+      box-shadow: 0 36px 70px -32px rgba(0, 0, 0, .65);
+    }
+    .signup-card h3 {
+      font-size: 28px;
+      line-height: 1.1;
+      letter-spacing: -.015em;
+    }
+    .signup-intro {
+      margin-top: 9px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .trial-form { margin-top: 22px; }
+    .field + .field { margin-top: 16px; }
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 650;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      height: 50px;
+      padding: 0 15px;
+      border: 1px solid rgba(11, 31, 41, .25);
+      border-radius: 12px;
+      background: #FFFDF9;
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.2;
+      transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+    }
+    .field input::placeholder { color: #607277; opacity: 1; }
+    .field input:hover,
+    .field select:hover { border-color: rgba(11, 31, 41, .42); }
+    .field input:focus-visible,
+    .field select:focus-visible {
+      outline: 3px solid var(--teal);
+      outline-offset: 2px;
+      border-color: var(--teal);
+    }
+    .select-wrap { position: relative; }
+    .select-wrap select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 42px;
+      cursor: pointer;
+    }
+    .select-wrap .icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .trial-form .btn { margin-top: 20px; min-height: 52px; }
+    .form-fine {
+      margin-top: 13px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .form-success {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 4px 0 2px;
+    }
+    .form-success[hidden] { display: none; }
+    .form-success:focus { outline: none; }
+    .success-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--mint);
+      color: var(--ink);
+    }
+    .success-icon .icon { width: 24px; height: 24px; }
+    .form-success h3 { margin-top: 18px; }
+    .form-success p {
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+    .form-success p strong { color: var(--ink); }
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 12px;
+      padding: 4px 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: underline;
+      text-decoration-color: var(--coral);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
+    .link-btn:hover { color: var(--coral-ink); }
+    @media (prefers-reduced-motion: no-preference) {
+      .form-success:not([hidden]) { animation: rise .35s var(--ease) both; }
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    /* ============================================================
+       Footer
+       ============================================================ */
+    .site-footer {
+      padding: 48px 0 32px;
+      background: var(--closing-bg);
+      color: #C3D0D2;
+      border-top: 1px solid rgba(243, 238, 227, .12);
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, .8fr) minmax(0, 1fr);
+      gap: 56px;
+      padding-bottom: 38px;
+    }
+    .brand--footer { color: var(--cream); }
+    .brand--footer .brand-name { font-size: 26px; }
+    .footer-tagline {
+      margin-top: 15px;
+      max-width: 32ch;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #B9CACC;
+    }
+    .footer-heading {
+      margin-bottom: 15px;
+      font: 600 10.5px/1.3 var(--mono);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--mint);
+    }
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: #C3D0D2;
+    }
+    .footer-list a {
+      text-decoration: none;
+      color: #DCE5E4;
+      border-radius: 4px;
+      transition: color .2s var(--ease);
+    }
+    .footer-list a:hover {
+      color: var(--mint);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+    .footer-legal {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(243, 238, 227, .12);
+      font-size: 11.5px;
+      line-height: 1.66;
+      color: #95ABAE;
+    }
+    .footer-legal p { max-width: 112ch; }
+    .footer-copy { color: #B6C6C8; }
+
+    /* ============================================================
+       Responsive
+       ============================================================ */
+    @media (max-width: 1120px) {
+      :root { --gutter: 32px; }
+      .how-grid { gap: 56px; }
+      .faq-grid { gap: 56px; }
+      .start-grid { gap: 52px; }
+      .plan { padding: 28px 24px 30px; }
+      .stat { grid-template-columns: 98px minmax(0, 1fr); gap: 12px; }
+      .stat dt { font-size: 34px; }
+    }
+
+    @media (max-width: 1040px) {
+      .hero { padding: 58px 0 108px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 76px; }
+      .hero-copy { max-width: 660px; }
+      .hero-visual { width: 100%; max-width: 600px; margin-inline: auto; }
+      .hero-sub { max-width: 40em; }
+
+      .how-grid { grid-template-columns: minmax(0, 1fr); gap: 50px; }
+      .how-intro { max-width: 660px; }
+      .steps { max-width: 760px; }
+
+      .forecast-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+      .proof { max-width: 640px; }
+
+      .start-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+      .start-copy { max-width: 640px; }
+      .signup-card { justify-self: start; max-width: 520px; }
+
+      .footer-top { grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr) minmax(0, 1fr); gap: 36px; }
+    }
+
+    @media (max-width: 980px) {
+      .section { padding: 88px 0; }
+      .how { padding: 92px 0 96px; }
+      .forecast { padding: 92px 0 96px; }
+      .pricing { padding: 92px 0 86px; }
+      .faq { padding: 88px 0 92px; }
+      .start { padding: 88px 0 82px; }
+
+      .forecast-head { grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; margin-bottom: 38px; }
+      .forecast-head .lead { max-width: 58ch; }
+
+      .plans { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; gap: 20px; }
+      .plan { padding: 30px 28px 32px; }
+      .plan-for { min-height: 0; }
+
+      .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+      .faq .lead { max-width: 52ch; }
+      .contact-card { max-width: 44ch; }
+    }
+
+    @media (max-width: 880px) {
+      .desktop-nav { display: none; }
+      .mobile-menu { display: block; }
+      .nav-wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+      .nav-actions { margin-left: auto; }
+      .trust-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px 0; }
+      .logo-row { justify-content: flex-start; gap: 14px 30px; }
+      .footer-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 40px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 720px) {
+      :root { --gutter: 20px; --section-pad: 76px; }
+      html { scroll-padding-top: 84px; }
+      .site-header .brand-mark { width: 30px; height: 30px; }
+      .brand-name { font-size: 23px; }
+
+      .hero { padding: 36px 0 78px; }
+      .hero::before { width: 680px; height: 680px; right: -260px; top: -180px; }
+      .hero::after { width: 460px; height: 460px; right: -120px; top: 120px; }
+      .hero h1 { margin-top: 18px; font-size: clamp(2.45rem, 11.2vw, 3.75rem); }
+      .hero-sub { margin-top: 20px; font-size: 16.5px; line-height: 1.62; }
+      .hero-cta-row { margin-top: 28px; gap: 12px; align-items: stretch; }
+      .hero-cta-row .btn-lg { width: 100%; }
+      .hero-cta-row .quiet-link { align-self: flex-start; }
+      .hero-fine { margin-top: 16px; font-size: 12.5px; gap: 4px 8px; }
+
+      .hero-grid { gap: 64px; }
+      .hero-visual { display: flex; flex-direction: column; gap: 12px; }
+      .visual-backdrop { display: none; }
+      .app-card {
+        padding: 20px 20px 24px;
+        border-radius: 20px;
+        box-shadow: 0 26px 48px -30px rgba(11, 31, 41, .42), 0 3px 10px rgba(11, 31, 41, .06);
+      }
+      .app-date { display: inline-block; }
+      .tax-block { margin-top: 18px; }
+      .tax-figure { font-size: 44px; }
+      .tax-figure .cents { font-size: 21px; }
+      .app-stats { margin-top: 16px; padding: 13px 0; }
+      .mini-stat + .mini-stat { padding-left: 14px; }
+      .mini-label { font-size: 9px; }
+      .mini-stat strong { font-size: 19px; }
+      .mini-stat small { font-size: 11px; }
+      .chart--hero { --plot-h: 120px; }
+      .chart-head { margin-top: 16px; }
+      .band-label { font-size: 7.5px; top: 5px; letter-spacing: .07em; }
+      .cushion-label { font-size: 8.5px; top: -16px; right: 0; }
+      .pt-label { font-size: 9px; padding: 5px 8px; }
+      .chart-x { font-size: 9.5px; }
+      .toast {
+        position: static;
+        width: 100%;
+        padding: 12px 14px;
+        box-shadow: 0 14px 28px -22px rgba(11, 31, 41, .45), 0 2px 6px rgba(11, 31, 41, .05);
+      }
+
+      .trust-note { font-size: 10.5px; }
+      .logo-row { gap: 12px 24px; }
+
+      .how { padding-top: 80px; padding-bottom: 84px; }
+      .how h2 { margin-top: 16px; }
+      .split-card { margin-top: 28px; padding: 19px 18px 17px; }
+      .split-row { font-size: 13.5px; }
+      .steps { margin-top: 2px; }
+      .step { grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 24px 0 26px; }
+      .step-num { font-size: 33px; }
+      .step h3 { font-size: 23px; }
+      .step p { margin-top: 8px; font-size: 15.5px; line-height: 1.64; }
+
+      .forecast { padding-top: 80px; padding-bottom: 84px; }
+      .forecast h2 { margin-top: 16px; }
+      .board { padding: 22px 18px 20px; border-radius: 20px; }
+      .board-top { gap: 8px; flex-wrap: wrap; }
+      .board-kicker { font-size: 9.5px; letter-spacing: .11em; }
+      .board-live { font-size: 9.5px; padding: 5px 9px; }
+      .board h3 { margin-top: 13px; font-size: clamp(1.6rem, 7vw, 1.9rem); }
+      .board-sub { font-size: 13.5px; }
+      .chart--board { --plot-h: 188px; grid-template-columns: 28px minmax(0, 1fr); column-gap: 8px; margin-top: 20px; }
+      .chart-y span { font-size: 9px; }
+      .chart--board .band-label { top: 6px; font-size: 8px; letter-spacing: .06em; }
+      .chart--board .cushion-label { top: -15px; left: 2px; right: auto; padding: 2px 5px; font-size: 8.5px; }
+      .chart--board .cushion-label-long { display: none; }
+      .chart--board .cushion-label-short { display: inline; }
+      .chart--board .pt-label { padding: 5px 8px; font-size: 9px; }
+      .chart--board .chart-x { font-size: 9.5px; margin-top: 9px; }
+      .board-meta { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 18px; padding-top: 6px; }
+      .board-meta div {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(243, 238, 227, .09);
+      }
+      .board-meta div:last-child { border-bottom: 0; padding-bottom: 0; }
+      .board-meta strong { margin-top: 0; text-align: right; font-size: 13px; }
+
+      .quote-card { padding: 22px 20px 20px; border-radius: 20px; }
+      .quote-card blockquote { font-size: 19.5px; }
+      .quote-card blockquote::before { height: 21px; font-size: 52px; }
+      .stat { grid-template-columns: 86px minmax(0, 1fr); gap: 12px; padding: 14px 0; }
+      .stat dt { font-size: 32px; }
+      .stat dd { font-size: 13px; }
+      .proof-note { margin-top: 20px; padding-top: 14px; font-size: 11px; }
+
+      .section-head--center { margin-bottom: 36px; }
+      .section-head--center h2 { margin-top: 16px; }
+      .section-head--center .lead { margin-top: 14px; font-size: 15.5px; }
+      .billing-toggle { margin-top: 22px; }
+      .toggle-btn { padding: 10px 14px; font-size: 13.5px; }
+      .plan { padding: 26px 22px 28px; border-radius: 22px; }
+      .plan-name { font-size: 28px; }
+      .price-amount { font-size: 56px; }
+      .plan-features li { font-size: 14px; }
+
+      .faq h2 { margin-top: 16px; }
+      .faq .lead { margin-top: 16px; }
+      .contact-card { margin-top: 26px; }
+      .faq-item summary { padding: 18px 46px 18px 0; font-size: 16.5px; }
+      .faq-icon { width: 28px; height: 28px; right: 0; }
+      .faq-answer { padding: 0 0 20px; font-size: 15px; line-height: 1.65; }
+
+      .start { padding: 78px 0 72px; }
+      .start h2 { margin-top: 16px; }
+      .start-copy > p { margin-top: 16px; font-size: 15.5px; }
+      .start-list { margin-top: 22px; gap: 9px; }
+      .signup-card { padding: 24px 20px 22px; border-radius: 20px; }
+      .signup-card h3 { font-size: 25px; }
+
+      .site-footer { padding: 38px 0 28px; }
+      .footer-legal { font-size: 11px; }
+    }
+
+    @media (max-width: 560px) {
+      .nav-cta { display: none; }
+      .trust-grid { padding: 22px 0; }
+      .logo-row { gap: 12px 22px; }
+      .logo-northline { font-size: 19px; }
+      .logo-juniper { font-size: 15px; }
+      .logo-fold { font-size: 16.5px; }
+      .footer-top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .footer-brand { grid-column: auto; }
+      .footer-top { padding-bottom: 30px; }
+    }
+
+    @media (max-width: 400px) {
+      .board { padding-left: 15px; padding-right: 15px; }
+      .app-card { padding-left: 17px; padding-right: 17px; }
+      .tax-figure { font-size: 41px; }
+      .plan { padding-left: 19px; padding-right: 19px; }
+      .toggle-btn { padding-left: 12px; padding-right: 12px; }
+      .toggle-btn .save { font-size: 9px; padding: 4px 6px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Inline icon sprite -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-arrow" viewBox="0 0 20 20">
+      <path d="M3.5 10h12M10.4 4.7 15.8 10l-5.4 5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 20 20">
+      <path d="M10 3.5v12M4.7 10.4 10 15.8l5.3-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 20 20">
+      <path d="m4.8 7.5 5.2 5.2 5.2-5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 20 20">
+      <path d="m4.3 10.4 3.5 3.5 7.9-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="10" cy="10" r="8.3" fill="none" stroke="currentColor" stroke-width="1.35" opacity=".45"/>
+    </symbol>
+    <symbol id="icon-check-plain" viewBox="0 0 20 20">
+      <path d="m4.3 10.4 3.5 3.5 7.9-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-check-badge" viewBox="0 0 24 24">
+      <path d="m6.2 12.5 4 4 7.8-8.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 20 20">
+      <rect x="4.2" y="8.8" width="11.6" height="8.2" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M6.8 8.8V6.6a3.2 3.2 0 0 1 6.4 0v2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="10" cy="12.8" r="1.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-wave" viewBox="0 0 20 20">
+      <path d="M2.4 7c2.5 0 2.5-2.3 5-2.3s2.5 2.3 5 2.3 2.5-2.3 5-2.3M2.4 12.4c2.5 0 2.5-2.3 5-2.3s2.5 2.3 5 2.3 2.5-2.3 5-2.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="Tidewater — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="16" fill="#0B1F29"/>
+          <circle cx="22.4" cy="9.6" r="2.5" fill="#F06B47"/>
+          <path d="M4.5 18.6C6.2 15.9 8.3 15.9 10 18.6c1.7 2.7 3.8 2.7 5.5 0 1.7-2.7 3.8-2.7 5.5 0 1.7 2.7 3.8 2.7 5.5 0" fill="none" stroke="#9CE7D4" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M4.5 23.3C6.2 21.1 8.3 21.1 10 23.3c1.7 2.2 3.8 2.2 5.5 0 1.7-2.2 3.8-2.2 5.5 0 1.7 2.2 3.8 2.2 5.5 0" fill="none" stroke="#F3EEE3" stroke-width="1.9" stroke-linecap="round" opacity=".6"/>
+        </svg>
+        <span class="brand-name">Tidewater</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#how-it-works">How it works</a>
+        <a href="#forecast">Forecast</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-cta" href="#start">Start free <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg></a>
+        <details class="mobile-menu">
+          <summary aria-label="Open navigation menu">
+            <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+          </summary>
+          <nav class="mobile-panel" aria-label="Mobile">
+            <a href="#how-it-works">How it works</a>
+            <a href="#forecast">Forecast</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <a class="btn btn-primary" href="#start">Start 30 days free <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg></a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================================================
+         Hero
+         ============================================================ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Built for uneven income</p>
+          <h1 id="hero-title">Make room for the <br><span class="hl">lean months.<svg class="scribble" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 9.5C45 3.5 78 12 118 8.5 158 5 192 2.5 232 8.5c22 3.2 42 1.2 65-2" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></span></h1>
+          <p class="hero-sub">Tidewater is the money app for freelancers. Every time a client pays you, we tuck away what you'll owe in taxes—and forecast the slower months ahead, so a quiet February never becomes a crisis.</p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary btn-lg" href="#start">Start 30 days free <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg></a>
+            <a class="quiet-link" href="#forecast">See the forecast <span class="quiet-link-icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#icon-arrow-down"/></svg></span></a>
+          </div>
+          <p class="hero-fine">
+            <span>No credit card required</span>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <span>4-minute setup</span>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <span>Cancel anytime</span>
+          </p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-backdrop"></div>
+
+          <div class="app-card">
+            <div class="app-top">
+              <div class="app-id">
+                <span class="app-glyph">
+                  <svg viewBox="0 0 32 32" focusable="false">
+                    <path d="M5 17.5c2.5 0 2.5-2.4 5-2.4s2.5 2.4 5 2.4 2.5-2.4 5-2.4 2.5 2.4 5 2.4" fill="none" stroke="#9CE7D4" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M5 23c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" fill="none" stroke="#F3EEE3" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+                  </svg>
+                </span>
+                <span>Overview</span>
+              </div>
+              <span class="app-date">Oct 2026</span>
+            </div>
+
+            <div class="tax-block">
+              <div class="app-label-row">
+                <span class="app-label">SET ASIDE FOR TAXES</span>
+                <span class="status-pill">On track</span>
+              </div>
+              <div class="tax-figure">$14,280<span class="cents">.00</span></div>
+              <div class="tax-meta"><span>of $16,100 projected for 2026</span><span>89%</span></div>
+              <div class="progress"><span></span></div>
+              <p class="tax-foot">Next estimated payment <strong>$8,450</strong> · due Jan 15</p>
+            </div>
+
+            <div class="app-stats">
+              <div class="mini-stat">
+                <span class="mini-label">SAFE TO SPEND</span>
+                <strong>$3,940</strong>
+                <small>through Oct 31</small>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-label">CUSHION</span>
+                <strong>$2,600</strong>
+                <small>6 weeks of runway</small>
+              </div>
+            </div>
+
+            <div class="chart-head">
+              <span class="chart-title">Cash horizon</span>
+              <span class="chart-range">Nov – Apr · after tax &amp; bills</span>
+            </div>
+
+            <div class="chart chart--hero">
+              <div class="chart-plot">
+                <div class="chart-gridlines">
+                  <span class="gridline" style="top:25%"></span>
+                  <span class="gridline" style="top:50%"></span>
+                  <span class="gridline" style="top:75%"></span>
+                </div>
+                <div class="lean-band"><span class="band-label">Lean stretch</span></div>
+                <div class="cushion-line"><span class="cushion-label">Cushion · $3k</span></div>
+                <svg class="chart-svg" viewBox="0 0 600 200" preserveAspectRatio="none" focusable="false">
+                  <defs>
+                    <linearGradient id="heroAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#0D5A60" stop-opacity=".26"/>
+                      <stop offset="1" stop-color="#0D5A60" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 55 L50 55 C85 55 115 27.5 150 27.5 C185 27.5 215 72.5 250 72.5 C285 72.5 315 142.25 350 142.25 C385 142.25 415 100 450 100 C485 100 515 45 550 45 L600 45 L600 200 L0 200 Z" fill="url(#heroAreaGrad)"/>
+                  <path d="M0 55 L50 55 C85 55 115 27.5 150 27.5 C185 27.5 215 72.5 250 72.5 C285 72.5 315 142.25 350 142.25 C385 142.25 415 100 450 100 C485 100 515 45 550 45 L600 45" fill="none" stroke="#0D5A60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                </svg>
+                <span class="pt" style="left:8.333%; top:27.5%"></span>
+                <span class="pt" style="left:25%; top:13.75%"></span>
+                <span class="pt" style="left:41.667%; top:36.25%"></span>
+                <span class="pt pt--low" style="left:58.333%; top:71.125%"></span>
+                <span class="pt" style="left:75%; top:50%"></span>
+                <span class="pt" style="left:91.667%; top:22.5%"></span>
+                <span class="pt-label" style="left:58.333%; top:71.125%">Feb 18 · $2,310</span>
+              </div>
+              <div class="chart-x">
+                <span>Nov</span><span>Dec</span><span>Jan</span><span class="is-low">Feb</span><span>Mar</span><span>Apr</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="toast toast--reserve">
+            <span class="toast-icon">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-down"/></svg>
+            </span>
+            <div>
+              <p class="toast-kicker">Auto-reserve</p>
+              <p class="toast-title">+$1,274 moved to Tax</p>
+              <p class="toast-sub">Acme Co. invoice · just now</p>
+            </div>
+          </div>
+
+          <div class="toast toast--forecast">
+            <span class="toast-icon">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-wave"/></svg>
+            </span>
+            <div>
+              <p class="toast-kicker">Lean-month heads-up</p>
+              <p class="toast-title">February is tracking 18% light.</p>
+              <p class="toast-sub">Cushion plan: $90/week · on track</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="sr-only">Product preview: A Tidewater dashboard for October 2026 shows $14,280 set aside for taxes, $3,940 safe to spend, and $2,600 in a Cushion. The projected cash horizon through April dips below the $3,000 cushion line in February to $2,310. A notification shows a $1,274 auto-reserve from an Acme Co. invoice, and another says February is tracking 18% light with a $90 per week Cushion plan on track.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Trust strip
+         ============================================================ -->
+    <section class="trust" aria-label="Trusted by freelancers and solo studios">
+      <div class="container trust-grid">
+        <p class="trust-note">Trusted by <strong>8,400+</strong> freelancers &amp; solo studios</p>
+        <ul class="logo-row" aria-label="Teams using Tidewater">
+          <li class="logo-aster">ASTER &amp; CO.</li>
+          <li class="logo-northline">Northline</li>
+          <li class="logo-fieldnote">fieldnote_</li>
+          <li class="logo-mercer">MERCER</li>
+          <li class="logo-juniper">Juniper Press</li>
+          <li class="logo-fold">fold&amp;co</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         How it works
+         ============================================================ -->
+    <section class="how" id="how-it-works" aria-labelledby="how-title">
+      <div class="container how-grid">
+        <div class="how-intro">
+          <p class="eyebrow">How Tidewater works</p>
+          <h2 id="how-title">Self-employment math, <em>quietly handled.</em></h2>
+          <p class="lead">No spreadsheet to babysit. No guessing what's safe to spend. Tidewater sits beside your bank account and does the unglamorous arithmetic of irregular income—automatically.</p>
+
+          <aside class="split-card" aria-label="Example: where a $4,000 invoice goes">
+            <div class="split-head">
+              <span class="split-title">Where a $4,000 invoice goes</span>
+              <span class="split-tag">Example · 28% tax rate</span>
+            </div>
+            <div class="split-rows">
+              <div class="split-row">
+                <span class="split-dot split-dot--tax"></span>
+                <span>Tax reserve</span>
+                <span class="split-amount">$1,120</span>
+              </div>
+              <div class="split-row">
+                <span class="split-dot split-dot--cushion"></span>
+                <span>Cushion <span class="split-sub">· 12.5%</span></span>
+                <span class="split-amount">$500</span>
+              </div>
+              <div class="split-row">
+                <span class="split-dot split-dot--yours"></span>
+                <span>Yours to spend</span>
+                <span class="split-amount">$2,380</span>
+              </div>
+            </div>
+            <div class="split-bar" aria-hidden="true">
+              <span class="seg-tax"></span><span class="seg-cushion"></span><span class="seg-yours"></span>
+            </div>
+            <p class="split-note">Tax rate and cushion share are yours to set. Change them whenever life changes.</p>
+          </aside>
+        </div>
+
+        <ol class="steps" role="list">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">01</span>
+            <div>
+              <h3>Every deposit knows its job.</h3>
+              <p>Connect the account where clients pay you. When an invoice lands, Tidewater reads your income, state, and tagged deductions, then moves the tax slice into a separate Tax bucket the same day.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">02</span>
+            <div>
+              <h3>The next 90 days, mapped as a range.</h3>
+              <p>We learn your recurring bills and seasonal rhythm, then project the months ahead as a range. If February is shaping up light, you'll know in October—while there's still time to book work or trim a cost.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">03</span>
+            <div>
+              <h3>A cushion builds without willpower.</h3>
+              <p>Set a weekly amount or let Tidewater size one from your history. Strong months quietly top it up; slow weeks draw from it automatically—so your checking balance stays boringly predictable.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Forecast + proof
+         ============================================================ -->
+    <section class="forecast" id="forecast" aria-labelledby="forecast-title">
+      <div class="container">
+        <div class="forecast-head">
+          <div>
+            <p class="eyebrow">The forecast</p>
+            <h2 id="forecast-title">See the dip <br><em>before</em> you're in it.</h2>
+          </div>
+          <p class="lead">Most budgeting apps assume every month looks like the last one. Tidewater reads your actual rhythm—retainers, project lulls, annual renewals—and shows a 90-day cash range, with a heads-up while there's still time to act.</p>
+        </div>
+
+        <div class="forecast-grid">
+          <div class="board" aria-hidden="true">
+            <div class="board-top">
+              <span class="board-kicker">Cash horizon · 90 days</span>
+              <span class="board-live"><span class="live-dot"></span>Updated today, 9:42 AM</span>
+            </div>
+            <h3>February is tracking <em>18% light.</em></h3>
+            <p class="board-sub">Low point: <strong>$2,310</strong> on Feb 18 — <strong>$690</strong> below your $3,000 cushion line.</p>
+
+            <div class="chart chart--board">
+              <div class="chart-y">
+                <span style="top:0">$8k</span>
+                <span style="top:25%">$6k</span>
+                <span style="top:50%">$4k</span>
+                <span style="top:75%">$2k</span>
+                <span style="top:100%">$0</span>
+              </div>
+              <div class="chart-main">
+                <div class="chart-plot">
+                  <div class="chart-gridlines">
+                    <span class="gridline" style="top:25%"></span>
+                    <span class="gridline" style="top:50%"></span>
+                    <span class="gridline" style="top:75%"></span>
+                  </div>
+                  <div class="lean-band"><span class="band-label">Lean stretch · 5 wks</span></div>
+                  <div class="cushion-line"><span class="cushion-label"><span class="cushion-label-long">Cushion line · $3,000</span><span class="cushion-label-short">$3k line</span></span></div>
+                  <svg class="chart-svg" viewBox="0 0 600 200" preserveAspectRatio="none" focusable="false">
+                    <defs>
+                      <linearGradient id="boardAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#9CE7D4" stop-opacity=".32"/>
+                        <stop offset="1" stop-color="#9CE7D4" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0 55 L50 55 C85 55 115 27.5 150 27.5 C185 27.5 215 72.5 250 72.5 C285 72.5 315 142.25 350 142.25 C385 142.25 415 100 450 100 C485 100 515 45 550 45 L600 45 L600 200 L0 200 Z" fill="url(#boardAreaGrad)"/>
+                    <path d="M0 55 L50 55 C85 55 115 27.5 150 27.5 C185 27.5 215 72.5 250 72.5 C285 72.5 315 142.25 350 142.25 C385 142.25 415 100 450 100 C485 100 515 45 550 45 L600 45" fill="none" stroke="#9CE7D4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                  <span class="pt" style="left:8.333%; top:27.5%"></span>
+                  <span class="pt" style="left:25%; top:13.75%"></span>
+                  <span class="pt" style="left:41.667%; top:36.25%"></span>
+                  <span class="pt pt--low" style="left:58.333%; top:71.125%"></span>
+                  <span class="pt" style="left:75%; top:50%"></span>
+                  <span class="pt" style="left:91.667%; top:22.5%"></span>
+                  <span class="pt-label" style="left:58.333%; top:71.125%">Feb 18 · $2,310</span>
+                </div>
+                <div class="chart-x">
+                  <span>Nov</span><span>Dec</span><span>Jan</span><span class="is-low">Feb</span><span>Mar</span><span>Apr</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="board-meta">
+              <div><span>Lean stretch</span><strong>Jan 28 – Mar 6</strong></div>
+              <div><span>Projected low</span><strong>Feb 18 · $2,310</strong></div>
+              <div><span>Cushion plan</span><strong class="is-good">$90/week · on track</strong></div>
+            </div>
+          </div>
+          <p class="sr-only">Product forecast preview: February is tracking 18 percent below plan, with a projected low of $2,310 on February 18, $690 under the member's $3,000 cushion line. The lean stretch runs from January 28 to March 6. A $90 per week Cushion plan is on track.</p>
+
+          <div class="proof">
+            <p class="proof-label">From the members</p>
+            <figure class="quote-card">
+              <blockquote>Tidewater caught a six-week gap between a retainer ending and a big project starting. It told me in November. I moved $90 a week into Cushion and never touched my credit card.</blockquote>
+              <figcaption>
+                <span class="avatar" aria-hidden="true">MR</span>
+                <span>
+                  <span class="quote-person"><strong>Maya R.</strong></span>
+                  <span class="quote-role">Brand designer · Austin, TX</span>
+                </span>
+              </figcaption>
+            </figure>
+
+            <dl class="stats">
+              <div class="stat">
+                <dt>89%</dt>
+                <dd>of members say they worry less about money after three months with Tidewater.</dd>
+              </div>
+              <div class="stat">
+                <dt>±8%</dt>
+                <dd>average error on 30-day cash forecasts for members with six-plus months of history.</dd>
+              </div>
+              <div class="stat">
+                <dt>$47M</dt>
+                <dd>moved into Tax buckets by Tidewater members in 2025.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <p class="proof-note">Member survey conducted January 2026 (n=1,284, self-reported). Forecast accuracy based on 412,000 projected versus actual 30-day balances, Jan–Dec 2025. Forecasts are estimates, not guarantees.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Pricing
+         ============================================================ -->
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-head--center">
+          <p class="eyebrow">Pricing</p>
+          <h2 id="pricing-title">Simple pricing that survives a <em>slow month.</em></h2>
+          <p class="lead">No percentage of your income, no per-invoice fees. Every paid plan starts with 30 days free—no card required.</p>
+
+          <div class="billing-toggle" role="group" aria-label="Billing period">
+            <button type="button" class="toggle-btn is-active" data-billing="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" class="toggle-btn" data-billing="annual" aria-pressed="false">Annual <span class="save">Save 25%</span></button>
+          </div>
+          <p class="sr-only" id="billing-announce" aria-live="polite"></p>
+        </div>
+
+        <div class="plans">
+          <article class="plan" aria-labelledby="plan-drift">
+            <div class="plan-head">
+              <h3 class="plan-name" id="plan-drift">Drift</h3>
+            </div>
+            <p class="plan-for">For side projects and first invoices.</p>
+            <div class="plan-price">
+              <span class="price-amount" data-monthly="$0" data-annual="$0">$0</span>
+              <span class="price-period">/ month</span>
+            </div>
+            <p class="plan-billing" data-monthly="Free forever. No card required." data-annual="Free forever. No card required.">Free forever. No card required.</p>
+            <a class="btn btn-outline plan-cta" href="#start" data-plan="drift">Start free <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg></a>
+            <ul class="plan-features">
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>1 connected income account</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Automatic 25% tax reserve</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>30-day cash forecast</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Quarterly tax email reminders</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>1 Cushion goal</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>CSV export &amp; full data ownership</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Email support within 2 business days</span></li>
+            </ul>
+          </article>
+
+          <article class="plan plan--featured" aria-labelledby="plan-steady">
+            <div class="plan-head">
+              <h3 class="plan-name" id="plan-steady">Steady</h3>
+              <span class="plan-badge">Most popular</span>
+            </div>
+            <p class="plan-for">For full-time freelancers with uneven months.</p>
+            <div class="plan-price">
+              <span class="price-amount" data-monthly="$16" data-annual="$12">$16</span>
+              <span class="price-period">/ month</span>
+            </div>
+            <p class="plan-billing" data-monthly="Billed monthly. 30 days free." data-annual="$144 billed yearly. 30 days free.">Billed monthly. 30 days free.</p>
+            <a class="btn btn-primary plan-cta" href="#start" data-plan="steady">Start 30 days free <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg></a>
+            <ul class="plan-features">
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Unlimited income accounts</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Federal + state tax estimates</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>90-day forecast &amp; lean-month alerts</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Custom reserve rules by client</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Cushion auto-save</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Receipt &amp; deduction tagging</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>CSV &amp; PDF export for your accountant</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Email support within 1 business day</span></li>
+            </ul>
+          </article>
+
+          <article class="plan" aria-labelledby="plan-anchor">
+            <div class="plan-head">
+              <h3 class="plan-name" id="plan-anchor">Anchor</h3>
+            </div>
+            <p class="plan-for">For LLCs, studios, and shared money.</p>
+            <div class="plan-price">
+              <span class="price-amount" data-monthly="$32" data-annual="$24">$32</span>
+              <span class="price-period">/ month</span>
+            </div>
+            <p class="plan-billing" data-monthly="Billed monthly. 30 days free." data-annual="$288 billed yearly. 30 days free.">Billed monthly. 30 days free.</p>
+            <a class="btn btn-outline plan-cta" href="#start" data-plan="anchor">Start 30 days free <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg></a>
+            <ul class="plan-features">
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Everything in Steady</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Up to 3 businesses or LLCs</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>S-corp salary &amp; distribution tracking</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Multi-state tax rules</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>“What if?” scenario planner</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Shared access for up to 4 people</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Priority chat support</span></li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>45-minute onboarding call</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="plans-note">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-lock"/></svg>
+          <span>Every plan includes read-only bank connections, 256-bit encryption, and one-click data export.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FAQ
+         ============================================================ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-intro">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Questions, <em>answered plainly.</em></h2>
+          <p class="lead">Money and taxes arrive with enough fine print. Here's the short version on how Tidewater handles the rest.</p>
+          <div class="contact-card">
+            <p class="contact-label">Still deciding?</p>
+            <p class="contact-text">Email a real person at <a href="mailto:hello@tidewater.finance">hello@tidewater.finance</a>. We answer within one business day, usually faster.</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How does Tidewater calculate my tax set-aside?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">We build a running estimate from your projected annual income, filing status, state, and the deductions you tag. Every deposit updates the math, and the default target runs 2–4% above your estimated bill so a strong December doesn't leave you short. You can see the breakdown, override the percentage, or set rules per client. Tidewater is a planning tool, not tax advice.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does it work with multiple income streams?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">Yes. Connect multiple bank accounts or import from Stripe, PayPal, and Venmo Business. Each deposit is treated as income, and you can set different reserve rules by client or source—say, 30% for consulting and 25% for royalties. Anchor also tracks multiple LLCs and S-corp salary runs.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How accurate is the lean-month forecast?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">For members with at least six months of history, our 30-day projections land within 8% of actual balances on average. We show a range rather than a single number, with the reasons behind it: recurring bills, the last 12 months of deposits, and invoices you've marked as expected. It's a planning aid, not a promise.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does Tidewater actually move my money?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">Only where you tell us to. You connect the checking account clients pay into and a savings account for your buckets. Tidewater calculates each transfer and initiates it through our partner bank, Harborline Bank, N.A.; you can pause any rule or reverse a transfer from your dashboard. Tidewater is not a bank and never holds your funds.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens in a slow month?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">That's what Cushion is for. Choose a weekly amount or let Tidewater suggest one; stronger months fill it, and slow weeks draw from it so you don't have to reach for a card. If a month comes in under forecast, we recalculate your safe-to-spend and reserve rate automatically.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is my bank data secure?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">Bank connections are read-only and tokenized through our aggregation partner—we never see or store your login credentials. Data is encrypted in transit and at rest with AES-256, and we don't sell your personal information. You can export or delete your data at any time.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I switch plans or cancel anytime?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer">Anytime, in two clicks. Monthly plans stop at the end of the billing month; annual plans stay active until the end of the year. Downgrading to Drift keeps your history and Tax bucket. New annual plans also come with a 30-day full refund if Tidewater isn't a fit.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Start / sign-up
+         ============================================================ -->
+    <section class="start" id="start" aria-labelledby="start-title">
+      <div class="container start-grid">
+        <div class="start-copy">
+          <p class="eyebrow">Start your free trial</p>
+          <h2 id="start-title">Let the next slow month be a <em>plan</em>, not a panic.</h2>
+          <p>Set up in about four minutes. Connect your bank, confirm your tax rate, and Tidewater will be watching the horizon before your next invoice lands.</p>
+          <ul class="start-list">
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check-plain"/></svg><span>30 days free on Steady and Anchor</span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check-plain"/></svg><span>No card required today</span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check-plain"/></svg><span>Read-only bank connections · cancel in two clicks</span></li>
+          </ul>
+        </div>
+
+        <div class="signup-card">
+          <h3>Start your free trial</h3>
+          <p class="signup-intro">Tell us where to send your setup link. Most people finish in under four minutes.</p>
+
+          <form class="trial-form" id="trial-form" action="#start" method="get">
+            <div class="field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@studio.com" aria-describedby="form-fine" required>
+            </div>
+            <div class="field">
+              <label for="plan">Plan</label>
+              <div class="select-wrap">
+                <select id="plan" name="plan">
+                  <option value="drift">Drift — free</option>
+                  <option value="steady" selected>Steady — most popular</option>
+                  <option value="anchor">Anchor — for LLCs &amp; studios</option>
+                </select>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"/></svg>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Start 30 days free <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"/></svg></button>
+            <p class="form-fine" id="form-fine">We'll send a setup link and a receipt when your trial ends. No spam, and your data is never sold.</p>
+          </form>
+
+          <div class="form-success" id="form-success" role="status" tabindex="-1" hidden>
+            <span class="success-icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#icon-check-badge"/></svg></span>
+            <h3>You're in.</h3>
+            <p id="success-message"></p>
+            <button type="button" class="link-btn" id="reset-form">Use a different email</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       Footer
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="#top" aria-label="Tidewater — back to top">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <circle cx="16" cy="16" r="16" fill="#9CE7D4"/>
+              <circle cx="22.4" cy="9.6" r="2.5" fill="#BE3D1A"/>
+              <path d="M4.5 18.6C6.2 15.9 8.3 15.9 10 18.6c1.7 2.7 3.8 2.7 5.5 0 1.7-2.7 3.8-2.7 5.5 0 1.7 2.7 3.8 2.7 5.5 0" fill="none" stroke="#0B1F29" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M4.5 23.3C6.2 21.1 8.3 21.1 10 23.3c1.7 2.2 3.8 2.2 5.5 0 1.7-2.2 3.8-2.2 5.5 0 1.7 2.2 3.8 2.2 5.5 0" fill="none" stroke="#0B1F29" stroke-width="1.9" stroke-linecap="round" opacity=".55"/>
+            </svg>
+            <span class="brand-name">Tidewater</span>
+          </a>
+          <p class="footer-tagline">Calm money for independent work. Built for people who don't get paid on the 1st and the 15th.</p>
+        </div>
+
+        <nav aria-label="Footer">
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-list">
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#forecast">Forecast</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="footer-heading">Talk to a person</h2>
+          <ul class="footer-list">
+            <li><a href="mailto:hello@tidewater.finance">hello@tidewater.finance</a></li>
+            <li>Monday–Friday, 9am–6pm ET</li>
+            <li>Replies within one business day</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <p>Tidewater is a financial technology company, not a bank. Banking services and transfer accounts are provided by Harborline Bank, N.A., Member FDIC. Tidewater is not a tax advisor; tax estimates are for planning only, and forecasts are projections—not guarantees—of future results.</p>
+        <p class="footer-copy">© 2026 Tidewater Labs, Inc. · All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Mobile navigation ---------- */
+      var menu = document.querySelector('.mobile-menu');
+      if (menu) {
+        var menuSummary = menu.querySelector('summary');
+        menu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () { menu.open = false; });
+        });
+        document.addEventListener('click', function (event) {
+          if (menu.open && !menu.contains(event.target)) { menu.open = false; }
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && menu.open) {
+            menu.open = false;
+            if (menuSummary) { menuSummary.focus(); }
+          }
+        });
+      }
+
+      /* ---------- Billing toggle ---------- */
+      var billingButtons = Array.prototype.slice.call(document.querySelectorAll('.billing-toggle .toggle-btn'));
+      var priceAmounts = Array.prototype.slice.call(document.querySelectorAll('.price-amount'));
+      var billingNotes = Array.prototype.slice.call(document.querySelectorAll('.plan-billing'));
+      var billingAnnounce = document.getElementById('billing-announce');
+
+      function setBilling(period) {
+        billingButtons.forEach(function (button) {
+          var active = button.getAttribute('data-billing') === period;
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        priceAmounts.forEach(function (el) {
+          var value = el.getAttribute('data-' + period);
+          if (value) { el.textContent = value; }
+        });
+        billingNotes.forEach(function (el) {
+          var note = el.getAttribute('data-' + period);
+          if (note) { el.textContent = note; }
+        });
+        if (billingAnnounce) {
+          billingAnnounce.textContent = period === 'annual'
+            ? 'Showing annual prices, billed yearly. Save 25 percent.'
+            : 'Showing monthly prices.';
+        }
+      }
+
+      billingButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          setBilling(button.getAttribute('data-billing'));
+        });
+      });
+
+      /* ---------- Pricing CTA → preselect plan in sign-up form ---------- */
+      var planSelect = document.getElementById('plan');
+      document.querySelectorAll('a[data-plan]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (planSelect) { planSelect.value = link.getAttribute('data-plan'); }
+        });
+      });
+
+      /* ---------- Demo sign-up form ---------- */
+      var form = document.getElementById('trial-form');
+      var success = document.getElementById('form-success');
+      var successMessage = document.getElementById('success-message');
+      var emailInput = document.getElementById('email');
+      var resetButton = document.getElementById('reset-form');
+      var planLabels = {
+        drift: 'Drift (free)',
+        steady: 'Steady',
+        anchor: 'Anchor'
+      };
+
+      if (form && success && successMessage && emailInput) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var email = emailInput.value.trim();
+          var planKey = planSelect ? planSelect.value : 'steady';
+          var planLabel = planLabels[planKey] || 'Steady';
+          if (planKey === 'drift') {
+            successMessage.textContent = 'We\u2019ve sent a setup link to ' + email + ' for the free Drift plan. From there, connecting your bank takes about four minutes.';
+          } else {
+            successMessage.textContent = 'We\u2019ve sent a setup link to ' + email + ' for the ' + planLabel + ' plan. Your 30-day trial begins when you connect a bank\u2014no card needed today.';
+          }
+          form.hidden = true;
+          success.hidden = false;
+          success.focus();
+        });
+
+        if (resetButton) {
+          resetButton.addEventListener('click', function () {
+            success.hidden = true;
+            form.hidden = false;
+            emailInput.focus();
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

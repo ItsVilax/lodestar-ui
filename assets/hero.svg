@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-labelledby="title desc">
+  <title id="title">Lodestar UI — The guiding star for interface decisions</title>
+  <desc id="desc">Lodestar UI: a cross-platform UX/UI design knowledge base for AI agents. 38 deep-dive references and 2 source maps, checked December 2026.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070f26"/>
+      <stop offset="0.55" stop-color="#0c1a3e"/>
+      <stop offset="1" stop-color="#15295b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f6cb63" stop-opacity="0.32"/>
+      <stop offset="0.55" stop-color="#f6cb63" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#f6cb63" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe6a3"/>
+      <stop offset="0.5" stop-color="#f6cb63"/>
+      <stop offset="1" stop-color="#d9a43a"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6cb63" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#f6cb63" stop-opacity="0.12"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#cfe0ff" fill-opacity="0.16"/>
+    </pattern>
+    <clipPath id="card">
+      <rect x="8" y="8" width="1264" height="424" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect x="8" y="8" width="1264" height="424" fill="url(#bg)"/>
+    <rect x="8" y="8" width="1264" height="424" fill="url(#dots)"/>
+    <circle cx="1010" cy="220" r="285" fill="url(#glow)"/>
+
+    <!-- faint constellation / orbit lines -->
+    <g fill="none" stroke="#8fa9dd" stroke-opacity="0.13" stroke-width="1">
+      <circle cx="1010" cy="220" r="212"/>
+      <circle cx="1010" cy="220" r="160" stroke-dasharray="2 9"/>
+      <path d="M1010 8v424M798 220h424" stroke-opacity="0.08"/>
+      <path d="M690 66 L930 330" stroke-opacity="0.06"/>
+    </g>
+    <g fill="#f6cb63" fill-opacity="0.55">
+      <circle cx="806" cy="88" r="2.4"/>
+      <circle cx="1188" cy="128" r="2"/>
+      <circle cx="1134" cy="362" r="2.2"/>
+      <circle cx="858" cy="356" r="1.8"/>
+      <circle cx="900" cy="58" r="1.5"/>
+      <circle cx="284" cy="386" r="1.8"/>
+    </g>
+
+    <!-- compass star -->
+    <g transform="translate(1010 220)">
+      <!-- outer ring with tick marks -->
+      <circle r="196" fill="none" stroke="url(#ring)" stroke-width="2"/>
+      <g stroke="#f6cb63" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round">
+        <path d="M0 -220v-16"/>
+        <path d="M0 220v16"/>
+        <path d="M-220 0h-16"/>
+        <path d="M220 0h16"/>
+        <path d="M-155 -155l-11 -11" stroke-opacity="0.28"/>
+        <path d="M155 -155l11 -11" stroke-opacity="0.28"/>
+        <path d="M-155 155l-11 11" stroke-opacity="0.28"/>
+        <path d="M155 155l11 11" stroke-opacity="0.28"/>
+      </g>
+      <!-- 8-point star: cardinal long points + diagonal short points -->
+      <g fill="url(#gold)">
+        <path d="M0 -168 L27 -27 L168 0 L27 27 L0 168 L-27 27 L-168 0 L-27 -27 Z"/>
+        <path d="M0 0 L96 -96 L28 -24 Z" opacity="0.92"/>
+        <path d="M0 0 L96 96 L24 28 Z" opacity="0.92"/>
+        <path d="M0 0 L-96 96 L-28 24 Z" opacity="0.92"/>
+        <path d="M0 0 L-96 -96 L-24 -28 Z" opacity="0.92"/>
+      </g>
+      <!-- facets for a little depth -->
+      <g fill="#0b1737" fill-opacity="0.16">
+        <path d="M0 0 L0 168 L27 27 Z"/>
+        <path d="M0 0 L-168 0 L-27 -27 Z"/>
+        <path d="M0 0 L0 -168 L-27 -27 Z"/>
+        <path d="M0 0 L168 0 L27 27 Z"/>
+      </g>
+      <circle r="34" fill="#0a1533" stroke="url(#gold)" stroke-width="5"/>
+      <circle r="10" fill="#fdf7e7"/>
+    </g>
+
+    <!-- text block -->
+    <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+      <text x="72" y="112" fill="#f6cb63" font-size="15" font-weight="700" letter-spacing="3.2">AGENT SKILL · UX / UI DESIGN</text>
+      <text x="68" y="211" fill="#fdf7e7" font-family="Georgia, 'Times New Roman', serif" font-size="96" font-weight="700" letter-spacing="-2.5">Lodestar UI</text>
+      <text x="72" y="261" fill="#f4d27a" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-style="italic">The guiding star for interface decisions.</text>
+      <text x="72" y="301" fill="#c1cfea" font-size="18">A cross-platform UX/UI design knowledge base for AI agents.</text>
+      <text x="72" y="327" fill="#93a8d2" font-size="16">Apple HIG · Material 3 · Fluent 2 · Web &amp; WCAG 2.2 · Craft &amp; anti-slop · Agentic UX</text>
+    </g>
+
+    <!-- fact pills -->
+    <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600">
+      <g transform="translate(72 358)">
+        <rect width="118" height="34" rx="17" fill="#f6cb63" fill-opacity="0.12" stroke="#f6cb63" stroke-opacity="0.45"/>
+        <text x="59" y="22" text-anchor="middle" fill="#f8d98b">40 references</text>
+      </g>
+      <g transform="translate(202 358)">
+        <rect width="160" height="34" rx="17" fill="#f6cb63" fill-opacity="0.12" stroke="#f6cb63" stroke-opacity="0.45"/>
+        <text x="80" y="22" text-anchor="middle" fill="#f8d98b">WCAG 2.2 AA floor</text>
+      </g>
+      <g transform="translate(374 358)">
+        <rect width="198" height="34" rx="17" fill="#f6cb63" fill-opacity="0.12" stroke="#f6cb63" stroke-opacity="0.45"/>
+        <text x="99" y="22" text-anchor="middle" fill="#f8d98b">Sources checked Dec 2026</text>
+      </g>
+    </g>
+  </g>
+  <rect x="8.5" y="8.5" width="1263" height="423" rx="27.5" fill="none" stroke="#f6cb63" stroke-opacity="0.22"/>
+</svg>

@@ -29,10 +29,10 @@ Design an approval flow for an AI agent that can send emails.
 ## Contents
 
 - `skills/lodestar-ui/SKILL.md` — core operating model, laws, playbooks, decision shortcuts, red flags.
-- `skills/lodestar-ui/references/` — 14 deep-dive references (platforms, accessibility, visual design, patterns, writing, AI UX, research, design systems, checklists, sources).
+- `skills/lodestar-ui/references/` — 38 deep-dive references + 2 source maps (platforms, accessibility, visual craft, patterns, writing, AI UX, research, design systems, domain guides, checklists, sources).
 
 No scripts, hooks, MCP servers, or network access are required at runtime. The skill only contributes Markdown instructions.
 
 ## Source & license
 
-[github.com/ItsVilax/lodestar-ui](https://github.com/ItsVilax/lodestar-ui) · MIT © 2026 ItsVilax
+[github.com/ItsVilax/lodestar-ui](https://github.com/ItsVilax/lodestar-ui) — full docs, real before/after examples and translations. MIT © 2026 ItsVilax
